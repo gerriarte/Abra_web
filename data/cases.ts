@@ -594,6 +594,72 @@ export const CASES_DATA: Record<string, CaseStudy> = {
     },
     heroImage: '/incap/incap-hero.webp',
     images: ['/incap/incap-despues.webp', '/incap/incap-antes.webp'],
-  }
+  },
+  'pliego': {
+    id: 'pliego-case-001',
+    client: 'Pliego',
+    clientUrl: '/pliego',
+    sector: 'Gráficas e imprentas · Colombia',
+    sectorEn: 'Printing & graphic arts · Colombia',
+    industry: 'Gráficas e imprentas',
+    industryEn: 'Printing & graphic arts',
+    role: 'Producto y desarrollo',
+    roleEn: 'Product & development',
+    title: 'Cotizador con margen real para gráficas e imprentas',
+    brandDescription: 'Pliego es un cotizador para gráficas e imprentas en Colombia. Calcula el precio sugerido, muestra el margen con un semáforo antes de enviar y genera el PDF con el logo, el consecutivo y el IVA de la gráfica.',
+    situation: 'Cotizar en una gráfica dependía de una sola persona. El precio se armaba a ojo o con un markup, el margen se perdía, el IVA se escribía a mano y no quedaba registro de lo que se cotizó, a quién ni qué se cerró.',
+    painTag: 'Dolor: cotizar a mano',
+    painTagEn: 'Pain: quoting by hand',
+    painPoints: [
+      'Dependencia de una o dos personas: cuando no están, nadie puede dar un precio.',
+      'Precio a ojo, que no siempre refleja el costo real.',
+      'Sin registro de lo cotizado, ni de lo ganado o perdido.',
+    ],
+    painPointsEn: [
+      'Dependence on one or two people: when they are out, nobody can give a price.',
+      'Prices set by eye, which do not always reflect the real cost.',
+      'No record of what was quoted, or what was won or lost.',
+    ],
+    task: 'Un cotizador que calcule el precio sugerido con el margen objetivo, avise antes de enviar una cotización por debajo del mínimo y genere un PDF con la marca, el consecutivo y el IVA de la gráfica, sin que el equipo comercial vea costos.',
+    strategyPillars: [
+      { number: '01', title: 'Precio con margen real', description: 'El sistema calcula el precio sugerido con el margen objetivo y avisa si queda por debajo del mínimo.' },
+      { number: '02', title: 'Marca en cada PDF', description: 'Logo, colores, consecutivo e IVA automáticos en cada cotización.' },
+      { number: '03', title: 'Costos solo para el dueño', description: 'El equipo comercial cotiza sin ver costos ni márgenes. La regla la aplica el servidor, no solo la pantalla.' },
+    ],
+    strategyPillarsEn: [
+      { number: '01', title: 'Real-margin pricing', description: 'The system calculates the suggested price with the target margin and warns if it falls below the minimum.' },
+      { number: '02', title: 'Your brand on every PDF', description: 'Logo, colors, quote number and VAT automatic on every quote.' },
+      { number: '03', title: 'Costs for the owner only', description: 'The sales team quotes without seeing costs or margins. The server enforces the rule, not just the screen.' },
+    ],
+    action: 'Desarrollamos Pliego como producto de A:BRA: precio sugerido en vivo al escribir la cantidad, semáforo de margen en verde, amarillo y rojo, aprobación con registro de cada decisión, PDF con marca, consecutivo e IVA, envío por WhatsApp con un enlace que no muestra costos, historial de ganadas y perdidas con motivo, ficha de clientes y exportación CSV para el administrador.',
+    actionEn: 'We developed Pliego as an A:BRA product: suggested price live as the quantity is entered, a margin traffic light in green, yellow and red, approvals with a record of each decision, a PDF with brand, quote number and VAT, sharing by WhatsApp with a link that hides costs, a history of won and lost quotes with the reason, client records and CSV export for the administrator.',
+    results: [
+      { label: 'Usuarios activos por gráfica', value: '5' },
+      { label: 'Estados de margen', value: '3' },
+      { label: 'Pasos de la cotización', value: '5' },
+    ],
+    resultsEn: [
+      { label: 'Active users per print shop', value: '5' },
+      { label: 'Margin states', value: '3' },
+      { label: 'Quoting steps', value: '5' },
+    ],
+    metaDescription: 'Caso Pliego: cotizador para gráficas e imprentas con precio sugerido, semáforo de margen y PDF con marca, consecutivo e IVA.',
+    metaDescriptionEn: 'Pliego case study: a quoting tool for print shops with suggested pricing, a margin traffic light and PDFs with brand, quote number and VAT.',
+    projectDetails: {
+      year: '2026',
+      services: ['Producto digital', 'Cotizador y precio con margen', 'PDF con marca', 'Aprobaciones y trazabilidad'],
+      team: [],
+    },
+    projectDetailsEn: {
+      year: '2026',
+      services: ['Digital product', 'Quoting and margin pricing', 'Branded PDF', 'Approvals and traceability'],
+      team: [],
+    },
+    heroImage: '/pliego-landing/media/escena-1-precio-en-vivo-poster.png',
+    images: [
+      '/pliego-landing/media/escena-2-semaforo-poster.png',
+      '/pliego-landing/media/escena-5-cierre-perdida-poster.png',
+    ],
+  },
 };
 
