@@ -4,7 +4,8 @@ import Problem from '@/components/sections/Problem';
 import Services from '@/components/sections/Services';
 import Method from '@/components/sections/Method';
 import ClientCases from '@/components/sections/ClientCases';
-import HowToStart from '@/components/sections/HowToStart';
+import ForWhom from '@/components/sections/ForWhom';
+import Book from '@/components/sections/Book';
 import Founder from '@/components/sections/Founder';
 import Laboratory from '@/components/sections/Laboratory';
 import { PartnerShowcase } from '@/components/sections/PartnerShowcase';
@@ -29,10 +30,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Problem />
         <Services />
         <Method />
+        <ForWhom />
         <ClientCases />
-        <HowToStart />
-        <Founder />
+        <Book />
         <Laboratory />
+        <Founder />
         <PartnerShowcase />
         <Contact />
       </div>

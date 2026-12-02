@@ -202,7 +202,7 @@ La mayoría de las agencias te venden estrategia que nunca tuvieron que ejecutar
 **Gerardo Riarte. Growth, IA y producto en un mismo perfil.**
 
 **Body:**
-A:BRA nació de una obsesión personal: combinar marketing digital con desarrollo técnico real, en una época donde la IA finalmente lo hace posible. Soy **Gerardo Riarte**, argentino radicado en Bogotá. Más de una década diseñando estrategias de growth para marcas en Latinoamérica, desarrollando productos web y plataformas SaaS, y aplicando IA al marketing antes de que fuera tendencia. Ese cruce —growth + ingeniería + IA— es la base del A:BRA Loop.
+A:BRA nació de una obsesión personal: combinar marketing digital con desarrollo técnico real, en una época donde la IA finalmente lo hace posible. Soy **Gerardo Riarte**, argentino radicado en Bogotá. Más de 15 años diseñando estrategias de growth para marcas en Latinoamérica, desarrollando productos web y plataformas SaaS, y aplicando IA al marketing antes de que fuera tendencia. Ese cruce —growth + ingeniería + IA— es la base del A:BRA Loop.
 
 **CTAs:**
 - `Conocer mi trabajo personal →` (linkea a `gerardoriarte.com`)
@@ -546,7 +546,7 @@ Meta:  Studio híbrido que combina growth, IA y desarrollo de producto.
 **Claim:** **Hago crecer negocios combinando marketing, IA y código.**
 
 **Subheadline:**
-Argentino radicado en Bogotá. Más de una década diseñando estrategias de growth para marcas de Latinoamérica, construyendo productos digitales y aplicando IA al marketing antes de que fuera tendencia.
+Argentino radicado en Bogotá. Más de 15 años diseñando estrategias de growth para marcas de Latinoamérica, construyendo productos digitales y aplicando IA al marketing antes de que fuera tendencia.
 
 ### Bloque "Sobre mí"
 

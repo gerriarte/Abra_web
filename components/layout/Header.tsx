@@ -116,6 +116,16 @@ export default function Header() {
               {/* pt-5 bridges the gap so the menu stays open while the cursor moves down */}
               <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-5 opacity-0 transition-all duration-300 group-hover/services:visible group-hover/services:opacity-100 group-focus-within/services:visible group-focus-within/services:opacity-100">
                 <div className="min-w-[220px] rounded-xl border border-white/10 bg-background/95 p-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+                  {locale === 'es' ? (
+                    <Link
+                      href="/es/servicios"
+                      className={`block rounded-lg px-4 py-3 ${NAV_TEXT} hover:bg-white/[0.04] hover:text-aqua ${
+                        pathname === '/es/servicios' ? 'text-aqua' : NAV_IDLE
+                      }`}
+                    >
+                      {t('allServices')}
+                    </Link>
+                  ) : null}
                   <Link
                     href={`/${locale}/judgment-audit`}
                     className={`block rounded-lg px-4 py-3 ${NAV_TEXT} hover:bg-white/[0.04] hover:text-aqua ${

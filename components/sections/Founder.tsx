@@ -10,7 +10,6 @@ export default function Founder() {
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <SectionHead eyebrow={t('eyebrow')} title={t.rich('title', mutedTag)} />
         <div className="abra-reveal flex max-w-3xl flex-col gap-10">
-          {/* TODO(ger): confirmar "más de una década" en el texto del fundador. */}
           <p className="abra-lead abra-lead--lg max-w-none">{t('body')}</p>
           <div className="abra-actions">
             <ButtonLink href={`/${locale}/gerardo-riarte`}>{t('ctaPersonal')}</ButtonLink>
@@ -20,6 +19,11 @@ export default function Founder() {
             <ButtonLink href="https://instagram.com/gerardoriarte" variant="ghost" arrow="↗" external>
               {t('ctaInstagram')}
             </ButtonLink>
+            {locale === 'es' && t.has('ctaMultiasking') ? (
+              <ButtonLink href="https://www.youtube.com/@Multitasking-podcast" variant="ghost" arrow="↗" external>
+                {t('ctaMultiasking')}
+              </ButtonLink>
+            ) : null}
           </div>
         </div>
       </div>

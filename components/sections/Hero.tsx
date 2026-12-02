@@ -33,7 +33,7 @@ export default function Hero() {
             <ButtonLink href={CAL_BOOKING_URL} external>
               {t('ctaPrimary')}
             </ButtonLink>
-            <ButtonLink href={`/${locale}/judgment-audit`} variant="ghost">
+            <ButtonLink href={locale === 'es' ? '/es/judgment-audit/autodiagnostico' : `/${locale}/judgment-audit`} variant="ghost">
               {t('ctaSecondary')}
             </ButtonLink>
           </div>

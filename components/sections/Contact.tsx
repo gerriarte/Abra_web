@@ -22,11 +22,6 @@ export default function Contact() {
               {t('ctaPrimary')}
             </ButtonLink>
           </div>
-          {/* TODO(ger): subir /public/A-BRA-Loop.pdf — el archivo no existe en el repo (el link ya estaba roto antes del rediseño). */}
-          <a href="/A-BRA-Loop.pdf" download className="abra-link">
-            {t('ctaPdf')}
-            <span aria-hidden="true">↓</span>
-          </a>
         </div>
 
         <div className="abra-reveal mx-auto mt-20 max-w-4xl">

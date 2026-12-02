@@ -11,15 +11,14 @@ const NON_ASCII = /[^\x20-\x7E]/;
 
 /** Home 2×2 grid. Copy lives in messages (home.cases.items.<slug>); images come from data/cases. */
 const HOME_CASES: { slug: string; image?: string; position?: string }[] = [
+  { slug: 'nougram' },
+  { slug: 'monyte' },
+  { slug: 'securitas' },
   // TODO(ger): validar el período del "+200% tráfico web" de Ruta Teatro.
   // La captura es una página completa (1920×4410): se muestra desde arriba.
   { slug: 'ruta-teatro', position: 'object-top' },
-  // /incap/incap-hero.webp (heroImage en data/cases) no existe en /public; usamos la captura del sitio nuevo.
-  { slug: 'incap', image: '/incap/incap-despues.webp' },
   // TODO(ger): el "+15% crecimiento mensual" de Differente, ¿es de ventas o de tráfico?
   { slug: 'different-coffee' },
-  // TODO(ger): definir la métrica de Bestune (hoy la tarjeta va sin métrica).
-  { slug: 'bestune' },
 ];
 
 export default function ClientCases() {

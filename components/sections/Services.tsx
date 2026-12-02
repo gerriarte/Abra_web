@@ -20,16 +20,18 @@ export default function Services() {
               </div>
               <h3 className="abra-h3 text-2xl md:text-[28px]">{service.title}</h3>
               <p className="abra-text abra-text--strong">{service.body}</p>
-              <div className="mt-auto flex flex-col gap-3 border-t border-white/[0.08] pt-5">
-                <Label muted>{t('includesLabel')}</Label>
-                <ul className="flex flex-wrap gap-2">
-                  {service.includes.map((item) => (
-                    <li key={item} className="abra-pill">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {service.includes.length > 0 ? (
+                <div className="mt-auto flex flex-col gap-3 border-t border-white/[0.08] pt-5">
+                  <Label muted>{t('includesLabel')}</Label>
+                  <ul className="flex flex-wrap gap-2">
+                    {service.includes.map((item) => (
+                      <li key={item} className="abra-pill">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </article>
           ))}
         </div>

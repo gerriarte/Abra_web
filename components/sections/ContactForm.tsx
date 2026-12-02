@@ -11,7 +11,7 @@ type RequiredField = 'fullName' | 'email';
 
 export default function ContactForm() {
   const t = useTranslations('contact.form');
-  const services = (useTranslations('home.services').raw('items') as { title: string }[]).map((s) => s.title);
+  const services = t.raw('serviceOptions') as string[];
   const uid = useId();
   const [step, setStep] = useState(1);
   const [data, setData] = useState({
