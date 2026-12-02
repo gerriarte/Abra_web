@@ -7,19 +7,21 @@ export default function Hero() {
   const t = useTranslations('home.hero');
   const locale = useLocale();
   const capabilities = t.raw('capabilities') as string[];
-  const phases = (useTranslations('home.method').raw('phases') as { name: string }[]).map((p) => p.name);
+  const phases = useTranslations('home.method').raw('phases') as { name: string; title: string }[];
 
   return (
     <section
       id="hero"
       className="relative flex min-h-[100svh] items-end overflow-hidden pt-28 pb-14 lg:items-center lg:pb-24"
     >
-      {/* Loop spiral on the right (desktop only: on mobile the copy fills the screen).
+      {/* The Loop across the full width (desktop only: on mobile the copy fills the screen).
           Absolutely positioned, so it can't shift layout. */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="abra-float absolute right-[2%] top-1/2 hidden w-[min(46vw,640px)] -translate-y-1/2 lg:block">
+      <div className="pointer-events-none absolute inset-0 hidden lg:flex lg:items-center" aria-hidden="true">
+        <div className="h-[min(100%,720px)] w-full">
           <HeroLoop phases={phases} />
         </div>
+      </div>
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {/* Mobile: dark from the bottom, where the copy sits. Desktop: dark from the left. */}
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#020C17_42%,rgba(2,12,23,0.6)_64%,rgba(2,12,23,0)_85%)] lg:bg-[linear-gradient(90deg,#020C17_0%,rgba(2,12,23,0.7)_32%,rgba(2,12,23,0)_55%)]" />
       </div>
