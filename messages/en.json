@@ -46,7 +46,13 @@
       "invalidEmail": "Check the email format.",
       "servicesTitle": "How can we help?",
       "availabilityTitle": "When is a good time to talk?",
-      "step": "Step {current} of {total}"
+      "step": "Step {current} of {total}",
+      "serviceOptions": [
+        "Strategy",
+        "Development",
+        "Data & AI",
+        "Growth"
+      ]
     }
   },
   "projects": {

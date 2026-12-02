@@ -46,7 +46,13 @@
       "invalidEmail": "Revisá el formato del correo.",
       "servicesTitle": "¿En qué te podemos ayudar?",
       "availabilityTitle": "¿Cuándo te viene bien hablar?",
-      "step": "Paso {current} de {total}"
+      "step": "Paso {current} de {total}",
+      "serviceOptions": [
+        "Diagnóstico gratuito",
+        "Sprint de criterio",
+        "Herramientas con IA",
+        "Acompañamiento mensual"
+      ]
     }
   },
   "projects": {
