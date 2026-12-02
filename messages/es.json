@@ -94,7 +94,8 @@
     "method": "Método",
     "services": "Servicios",
     "cases": "Casos",
-    "judgmentAudit": "Auditor de criterio"
+    "judgmentAudit": "Auditor de criterio",
+    "allServices": "Todos los servicios"
   },
   "cases": {
     "eyebrow": "Casos",
@@ -622,147 +623,86 @@
       "description": "Estrategia, desarrollo y data con IA aplicada. Studio híbrido de growth e ingeniería: lo que recomendamos, primero lo validamos en nuestros propios productos."
     },
     "hero": {
-      "eyebrow": "Agencia · Studio · Laboratorio de IA",
-      "title": "Construimos sistemas de crecimiento. <muted>Y los productos que los hacen posibles.</muted>",
-      "lead": "Estrategia, desarrollo y data con IA aplicada, para empresas que quieren crecer con criterio y no por intuición.",
-      "ctaPrimary": "Conversemos tu proyecto",
-      "ctaSecondary": "Empezá con un Judgment Audit",
+      "eyebrow": "Consultoría de criterio + construcción con IA",
+      "title": "Ordenamos cómo decide tu empresa. <muted>Después construimos la IA que lo aplica.</muted>",
+      "lead": "Trabajamos con empresas donde las decisiones importantes dependen de dos o tres personas. Escribimos ese criterio con tu equipo y lo convertimos en herramientas que lo aplican todos los días.",
+      "ctaPrimary": "Agendar diagnóstico gratuito",
+      "ctaSecondary": "Hacer el autodiagnóstico (5 min)",
       "capabilities": [
-        "Estrategia",
-        "Desarrollo",
-        "Data e IA",
-        "Growth"
+        "Insight",
+        "Build",
+        "Launch",
+        "Learn"
       ],
       "capabilitiesLabel": "Capacidades"
     },
     "problem": {
-      "eyebrow": "El costo del marketing desconectado",
-      "title": "El problema no es la falta de datos. <muted>Es que marketing, producto y tecnología trabajan como islas.</muted>",
-      "body": "Invertís en pauta, contratás agencias, instalás dashboards. Y aún así sentís que estás operando a ciegas. La razón es estructural: tu marca, tu web, tu producto y tu pauta se construyeron en momentos distintos, con proveedores distintos, sin un sistema que los coordine.",
+      "eyebrow": "Problema",
+      "title": "Tu equipo ya usa IA. <muted>Los resultados salen distintos cada vez.</muted>",
+      "body": "La IA hace bien lo que le pides, pero no sabe cómo decide tu empresa. Ese criterio vive en la cabeza de algunas personas y nunca se escribió.",
       "signals": [
         {
-          "title": "Marca que no escala",
-          "body": "Tu mensaje cambia con cada campaña. El equipo comercial dice una cosa, la web otra, los anuncios otra."
+          "title": "Decisiones que dependen de quién esté",
+          "body": "La misma cotización o la misma aprobación sale distinta según la persona o el turno."
         },
         {
-          "title": "Pauta que quema plata",
-          "body": "Volumen alto, calidad baja, atribución confusa. El CAC sube y nadie sabe por qué."
+          "title": "IA con respuestas genéricas",
+          "body": "Hay que corregirla una y otra vez con explicaciones que nadie escribió."
         },
         {
-          "title": "Tecnología que frena",
-          "body": "Tu stack es una colección de herramientas, no un sistema. Cada integración nueva rompe algo."
-        },
-        {
-          "title": "IA que responde en genérico",
-          "body": "Usás IA, pero los resultados se parecen a los de cualquier empresa. Le falta el criterio de tu negocio."
+          "title": "Conocimiento que no escala",
+          "body": "Una persona nueva tarda meses en decidir como el resto, y cuando el experto falta, todo se frena."
         }
       ]
     },
     "services": {
-      "eyebrow": "Servicios",
-      "title": "Cuatro capacidades. <muted>Un sistema integrado.</muted>",
-      "lead": "Cada capacidad funciona sola, pero rinde más conectada: la estrategia define qué medir, la data muestra qué funciona y el desarrollo lo convierte en sistema.",
+      "eyebrow": "Cómo trabajamos",
+      "title": "Primero el criterio. <muted>Después la herramienta.</muted>",
+      "lead": "",
       "includesLabel": "Incluye",
       "items": [
         {
-          "title": "Estrategia",
-          "body": "Decidimos qué decir, a quién y cómo crecer, con datos y no con intuición.",
-          "includes": [
-            "Posicionamiento y propuesta de valor",
-            "Branding con base en datos",
-            "Narrativa orientada a conversión",
-            "Planes de crecimiento"
-          ]
+          "title": "Consultoría de criterio",
+          "body": "Escribimos con tu equipo las reglas de una decisión importante: qué información se mira, qué se hace en cada caso y qué nunca se puede hacer. Las probamos con casos reales antes de automatizar.",
+          "includes": []
         },
         {
-          "title": "Desarrollo",
-          "body": "Construimos las piezas que hacen funcionar el sistema, rápido y sin que se rompan.",
-          "includes": [
-            "Webs y landings de conversión",
-            "Productos digitales y SaaS",
-            "Automatizaciones e integraciones",
-            "Agentes y copilotos de IA"
-          ]
-        },
-        {
-          "title": "Data e IA",
-          "body": "Convertimos datos en decisiones: qué medir, cómo leerlo y qué automatizar.",
-          "includes": [
-            "Medición y atribución",
-            "Dashboards ejecutivos",
-            "Monitoreo de medios y reputación",
-            "Métricas de valor de marca",
-            "IA aplicada a decisiones"
-          ]
-        },
-        {
-          "title": "Growth",
-          "body": "Llevamos el sistema al mercado y lo mejoramos en cada ciclo.",
-          "includes": [
-            "Pauta en Meta y Google",
-            "SEO",
-            "Contenido y redes, con MTM",
-            "Optimización de conversión"
-          ]
+          "title": "Construcción con IA",
+          "body": "Creamos la herramienta que aplica esas reglas en el día a día: cotizadores, asistentes, tableros y automatizaciones. Medimos si funciona y la ajustamos con el uso.",
+          "includes": []
         }
       ]
     },
     "method": {
-      "eyebrow": "Nuestro framework",
-      "title": "A:BRA Loop. <muted>El sistema donde el growth y la ingeniería se retroalimentan.</muted>",
-      "lead": "La mayoría de las agencias venden estrategia. Los studios de producto venden código. Nosotros operamos en la intersección: cada decisión de marketing se valida construyendo, y cada producto se construye con lógica de growth desde el día uno.",
+      "eyebrow": "Proceso",
+      "title": "A:BRA Loop: <muted>el proceso que une las dos partes.</muted>",
+      "lead": "",
       "loopLabel": "A:BRA Loop",
-      "loopCaption": "growth × ingeniería",
+      "loopCaption": "criterio × construcción con IA",
       "phases": [
         {
           "name": "Insight",
-          "title": "Diagnóstico con criterio",
-          "body": "Entendemos cómo decide tu negocio antes de recomendar herramientas. Puede empezar con un Judgment Audit de una semana."
+          "title": "Sprint de criterio",
+          "body": "Escribimos y probamos las reglas de la decisión. 8 semanas."
         },
         {
           "name": "Build",
-          "title": "Sistemas de crecimiento",
-          "body": "Marca, web, landings, automatizaciones y productos digitales, prototipados con IA y construidos con rigor técnico."
+          "title": "Herramientas con IA",
+          "body": "Construimos lo que aplica ese criterio."
         },
         {
           "name": "Launch",
-          "title": "Lanzamiento integrado",
-          "body": "Pauta, SEO y contenido, con modelos predictivos para segmentar, pujar y atribuir."
+          "title": "Puesta en marcha",
+          "body": "La herramienta entra al trabajo diario del equipo."
         },
         {
           "name": "Learn",
-          "title": "Analítica e iteración",
-          "body": "Dashboards e iteración continua. El aprendizaje vuelve al Insight, y el sistema mejora con cada ciclo."
+          "title": "Acompañamiento mensual",
+          "body": "Medimos resultados y mejoramos las reglas."
         }
       ],
-      "auditLink": "Conocer el Judgment Audit",
-      "quote": "No es un funnel. Es un flywheel: cada vuelta del Loop aumenta el conocimiento, reduce el costo y acelera el crecimiento.",
-      "process": {
-        "title": "Del diagnóstico al sistema en marcha. <muted>En 30 días.</muted>",
-        "timelineLabel": "Línea de tiempo de 4 semanas",
-        "steps": [
-          {
-            "period": "Semana 1",
-            "phase": "Insight",
-            "body": "Judgment Audit: decisiones, datos y prioridades del área."
-          },
-          {
-            "period": "Semana 2",
-            "phase": "Diseño del sistema",
-            "body": "Pilares, KPIs y arquitectura técnica del crecimiento."
-          },
-          {
-            "period": "Semana 3",
-            "phase": "Build & Launch",
-            "body": "Campañas, web, automatizaciones y modelos de IA en marcha."
-          },
-          {
-            "period": "Semana 4",
-            "phase": "Learn & optimizar",
-            "body": "Iteración con datos y un reporte ejecutivo de cierre."
-          }
-        ]
-      }
+      "quote": "Cada vuelta del Loop deja reglas más precisas y herramientas que deciden mejor.",
+      "ctaServices": "Ver servicios"
     },
     "cases": {
       "eyebrow": "Casos",
@@ -789,6 +729,21 @@
           "tags": "Estrategia de marca · Producción audiovisual",
           "body": "Estrategia de marca y producción audiovisual para una marca automotriz de movilidad eléctrica.",
           "metric": ""
+        },
+        "nougram": {
+          "tags": "SaaS · Cotización con IA",
+          "body": "Cotizador con IA para creativos y agencias que venden conocimiento. Calcula el margen neto antes de firmar cada propuesta.",
+          "metric": "98% precisión en cotización"
+        },
+        "monyte": {
+          "tags": "Cripto · Plataforma web",
+          "body": "Plataforma unificada para operar cripto y fiat desde un solo lugar, con control centralizado para el administrador.",
+          "metric": "100% operaciones unificadas"
+        },
+        "securitas": {
+          "tags": "Seguridad aeroportuaria · Transformación digital",
+          "body": "Rediseño de la experiencia y desarrollo de la plataforma que digitaliza los procesos de control y operación.",
+          "metric": "+60% eficiencia operativa"
         }
       },
       "cta": "Explorar todos los casos"
@@ -814,10 +769,11 @@
     "founder": {
       "eyebrow": "Sobre el fundador",
       "title": "Gerardo Riarte. <muted>Growth, IA y producto en un mismo perfil.</muted>",
-      "body": "A:BRA nació de una idea simple: el marketing funciona mejor cuando quien diseña la estrategia también sabe construir. Soy argentino y vivo en Bogotá. Llevo más de una década diseñando estrategias de growth para marcas en Latinoamérica, desarrollando productos digitales y aplicando IA a decisiones de negocio. Esa combinación es la que pongo en cada proyecto: entender el problema, decidir con datos y construir la solución.",
+      "body": "A:BRA nació de una idea simple: el marketing funciona mejor cuando quien diseña la estrategia también sabe construir. Soy argentino y vivo en Bogotá. Llevo más de 15 años diseñando estrategias de growth para marcas en Latinoamérica, desarrollando productos digitales y aplicando IA a decisiones de negocio. Esa combinación es la que pongo en cada proyecto: entender el problema, decidir con datos y construir la solución.",
       "ctaPersonal": "Conocer mi trabajo personal",
       "ctaLinkedin": "LinkedIn",
-      "ctaInstagram": "Instagram"
+      "ctaInstagram": "Instagram",
+      "ctaMultiasking": "Gerardo publica sobre IA y negocios en MultiAsking"
     },
     "lab": {
       "eyebrow": "Nuestro laboratorio",
@@ -838,6 +794,16 @@
             "Pensado para consultores, diseñadores, marketers y agencias."
           ],
           "cta": "Conocer Nougram"
+        },
+        "pliego": {
+          "eyebrow": "Producto en uso",
+          "title": "Pliego",
+          "headline": "Cotizador con IA para gráficas e imprentas.",
+          "description": "Calcula cada pedido con las reglas de producción de la empresa, sin depender de quién cotice.",
+          "status": "En uso",
+          "highlightsLabel": "",
+          "highlights": [],
+          "cta": "Conocer Pliego"
         }
       }
     },
@@ -854,9 +820,141 @@
       "title": "¿Listo para dejar de operar a ciegas?",
       "body": "Contanos qué querés construir o qué decisión necesitás tomar. Te respondemos en menos de 24 horas hábiles.",
       "ctaPrimary": "Agendar conversación",
-      "ctaPdf": "Descargá el A:BRA Loop (PDF)",
       "formTitle": "Iniciemos tu proyecto",
       "formLead": "Otra opción es completar el formulario y te contactamos."
+    },
+    "forWhom": {
+      "eyebrow": "Para quién",
+      "title": "Para empresas con decisiones que se repiten <muted>y pesan.</muted>",
+      "items": [
+        "Empresas que ya crecieron y donde las decisiones importantes siguen dependiendo de dos o tres personas.",
+        "Equipos que ya usan IA y reciben respuestas genéricas o inconsistentes.",
+        "Negocios con una decisión que se repite muchas veces por semana: cotizar, aprobar, priorizar o asignar."
+      ],
+      "areasLabel": "Áreas",
+      "areas": [
+        "Comercial y ventas",
+        "Operaciones y producción",
+        "Servicios profesionales",
+        "Marketing y growth"
+      ],
+      "cta": "Ver enfoques y servicios"
+    },
+    "book": {
+      "eyebrow": "El libro",
+      "title": "El método, <muted>en un libro.</muted>",
+      "body": "“La IA ejecuta, el criterio decide” explica el método completo con cinco casos reales y un plan de ocho semanas para aplicarlo.",
+      "cover": "Portada del libro La IA ejecuta, el criterio decide",
+      "ctaEdition": "Edición digital a color",
+      "ctaAmazon": "Comprar en Amazon",
+      "ctaTools": "Herramientas gratuitas"
+    }
+  },
+  "servicesPage": {
+    "meta": {
+      "title": "Servicios · A:BRA",
+      "description": "Cuatro etapas de un mismo método: diagnóstico, sprint de criterio, herramientas con IA y acompañamiento mensual."
+    },
+    "hero": {
+      "title": "Servicios",
+      "lead": "Cuatro etapas de un mismo método. Empiezas por la que necesitas hoy."
+    },
+    "stagesLabels": {
+      "what": "Qué es",
+      "for": "Para quién",
+      "receive": "Qué recibes",
+      "duration": "Duración"
+    },
+    "stages": [
+      {
+        "name": "Diagnóstico gratuito",
+        "what": "Una llamada de 30 minutos, después del autodiagnóstico online.",
+        "for": "Para quien siente que la IA no rinde y no sabe por qué.",
+        "receive": [
+          "En qué nivel está la decisión que te preocupa y si conviene un sprint."
+        ],
+        "duration": "30 minutos"
+      },
+      {
+        "name": "Sprint de criterio",
+        "what": "Escribimos y probamos con tu equipo las reglas de una decisión clave. La primera semana es una auditoría de cómo se decide hoy.",
+        "for": "Para quien tiene una decisión importante que depende de pocas personas y quiere ordenarla antes de automatizarla.",
+        "receive": [
+          "El criterio escrito en una página.",
+          "Entre 20 y 40 casos reales de referencia.",
+          "Las reglas probadas contra esos casos.",
+          "Un plan de qué partes pasarle a la IA."
+        ],
+        "duration": "8 semanas"
+      },
+      {
+        "name": "Herramientas con IA",
+        "what": "Construimos la herramienta que aplica el criterio: cotizadores, asistentes con IA, tableros de decisión y automatizaciones.",
+        "for": "Para quien ya tiene las reglas claras, sea con un sprint o con un trabajo propio.",
+        "receive": [
+          "La herramienta funcionando, conectada a tus datos, con una medición de si acierta."
+        ],
+        "duration": "Por proyecto"
+      },
+      {
+        "name": "Acompañamiento mensual",
+        "what": "Revisamos con tu equipo cómo se están tomando las decisiones y ajustamos las reglas y la herramienta.",
+        "for": "Para quien ya tiene la herramienta en uso y quiere que mejore con el tiempo.",
+        "receive": [
+          "Una revisión corta cada semana, una revisión a fondo cada mes y el reporte de la tasa de acierto."
+        ],
+        "duration": "Mensual"
+      }
+    ],
+    "cta": "Agendar diagnóstico",
+    "training": {
+      "title": "Formación en IA",
+      "body": "Talleres y charlas de IA aplicada para líderes y equipos.",
+      "cta": "Consultar"
+    },
+    "approaches": {
+      "title": "Dónde aplicamos el método",
+      "items": [
+        {
+          "area": "Comercial y ventas",
+          "question": "¿Esta oportunidad está lista para una propuesta? ¿A qué cliente atendemos primero?"
+        },
+        {
+          "area": "Operaciones y producción",
+          "question": "¿Cómo cotizamos este pedido? ¿Qué se produce primero?"
+        },
+        {
+          "area": "Servicios profesionales",
+          "question": "¿Qué proceso o expediente necesita atención hoy?"
+        },
+        {
+          "area": "Marketing y growth",
+          "question": "¿Escalamos, pausamos o movemos la inversión?"
+        }
+      ],
+      "eyebrow": "Enfoques"
+    },
+    "companies": {
+      "title": "Con quién trabajamos",
+      "items": [
+        "Empresas que ya crecieron y donde las decisiones importantes siguen dependiendo de dos o tres personas.",
+        "Equipos que ya usan IA y reciben respuestas genéricas o inconsistentes.",
+        "Negocios con una decisión que se repite muchas veces por semana: cotizar, aprobar, priorizar o asignar."
+      ],
+      "sectorsLabel": "Sectores con experiencia",
+      "sectors": [
+        "Industria y producción gráfica",
+        "Servicios legales",
+        "Salud",
+        "Tecnología y SaaS",
+        "Marcas de consumo"
+      ],
+      "eyebrow": "Tipo de empresa"
+    },
+    "closing": {
+      "title": "Empieza por una decisión",
+      "ctaDiagnostic": "Agendar diagnóstico gratuito",
+      "ctaAssessment": "Hacer el autodiagnóstico"
     }
   }
 }

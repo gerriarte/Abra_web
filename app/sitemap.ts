@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Recursos en español (estáticos, servidos vía rewrites en next.config.ts)
-  const spanishToolRoutes = ['/es/libro', '/es/judgment-audit/canvas', '/es/judgment-audit/autodiagnostico'].map((path) => ({
+  const spanishToolRoutes = ['/es/libro', '/es/judgment-audit/canvas', '/es/judgment-audit/autodiagnostico', '/es/servicios'].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: DEPLOY_DATE,
     changeFrequency: 'monthly' as const,

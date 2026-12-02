@@ -94,7 +94,8 @@
     "method": "Method",
     "services": "Services",
     "cases": "Cases",
-    "judgmentAudit": "Judgment Audit"
+    "judgmentAudit": "Judgment Audit",
+    "allServices": "All services"
   },
   "cases": {
     "eyebrow": "Cases",
@@ -540,34 +541,7 @@
           "body": "Dashboards and continuous iteration. Learning flows back into Insight, and the system improves with every cycle."
         }
       ],
-      "auditLink": "Learn about the Judgment Audit",
-      "quote": "It's not a funnel. It's a flywheel: every turn of the Loop increases knowledge, lowers cost and accelerates growth.",
-      "process": {
-        "title": "From diagnosis to a running system. <muted>In 30 days.</muted>",
-        "timelineLabel": "4-week timeline",
-        "steps": [
-          {
-            "period": "Week 1",
-            "phase": "Insight",
-            "body": "Judgment Audit: the area's decisions, data and priorities."
-          },
-          {
-            "period": "Week 2",
-            "phase": "System design",
-            "body": "Pillars, KPIs and the technical architecture for growth."
-          },
-          {
-            "period": "Week 3",
-            "phase": "Build & Launch",
-            "body": "Campaigns, website, automations and AI models up and running."
-          },
-          {
-            "period": "Week 4",
-            "phase": "Learn & optimize",
-            "body": "Data-driven iteration and a closing executive report."
-          }
-        ]
-      }
+      "quote": "It's not a funnel. It's a flywheel: every turn of the Loop increases knowledge, lowers cost and accelerates growth."
     },
     "cases": {
       "eyebrow": "Cases",
@@ -594,6 +568,21 @@
           "tags": "Brand strategy · Audiovisual production",
           "body": "Brand strategy and audiovisual production for an electric mobility automotive brand.",
           "metric": ""
+        },
+        "nougram": {
+          "tags": "SaaS · AI quoting",
+          "body": "AI quoting tool for creatives and agencies who sell knowledge. Calculates your net margin before you sign each proposal.",
+          "metric": "98% quoting accuracy"
+        },
+        "monyte": {
+          "tags": "Crypto · Web platform",
+          "body": "A unified platform to run crypto and fiat operations from one place, with centralized control for the admin.",
+          "metric": "100% unified operations"
+        },
+        "securitas": {
+          "tags": "Airport security · Digital transformation",
+          "body": "Redesign of the experience and the platform that digitizes control and operations processes.",
+          "metric": "+60% operational efficiency"
         }
       },
       "cta": "Explore all cases"
@@ -619,7 +608,7 @@
     "founder": {
       "eyebrow": "About the founder",
       "title": "Gerardo Riarte. <muted>Growth, AI and product in one profile.</muted>",
-      "body": "A:BRA was born from a simple idea: marketing works better when the person who designs the strategy also knows how to build. I'm Argentinian and live in Bogotá. I've spent more than a decade designing growth strategies for brands in Latin America, developing digital products and applying AI to business decisions. That combination is what I bring to every project: understand the problem, decide with data and build the solution.",
+      "body": "A:BRA was born from a simple idea: marketing works better when the person who designs the strategy also knows how to build. I'm Argentinian and live in Bogotá. I've spent more than 15 years designing growth strategies for brands in Latin America, developing digital products and applying AI to business decisions. That combination is what I bring to every project: understand the problem, decide with data and build the solution.",
       "ctaPersonal": "See my personal work",
       "ctaLinkedin": "LinkedIn",
       "ctaInstagram": "Instagram"
@@ -659,7 +648,6 @@
       "title": "Ready to stop operating blind?",
       "body": "Tell us what you want to build or what decision you need to make. We reply within 24 business hours.",
       "ctaPrimary": "Book a conversation",
-      "ctaPdf": "Download the A:BRA Loop (PDF)",
       "formTitle": "Let's start your project",
       "formLead": "If you'd rather write to us, leave your details and we'll get in touch."
     }
