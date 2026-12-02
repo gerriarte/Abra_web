@@ -8,7 +8,7 @@ export default function Problem() {
   const signals = t.raw('signals') as Signal[];
 
   return (
-    <section id="problem" className="relative border-t border-white/5 py-24 md:py-32">
+    <section id="problem" className="relative py-24 md:py-32">
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <SectionHead eyebrow={t('eyebrow')} title={t.rich('title', mutedTag)} lead={t('body')} />
         <Grid min={240}>
