@@ -589,6 +589,11 @@
           "tags": "Airport security · Digital transformation",
           "body": "Redesign of the experience and the platform that digitizes control and operations processes.",
           "metric": "+60% operational efficiency"
+        },
+        "pliego": {
+          "tags": "Printing · Product",
+          "body": "AI quoting tool for print shops: real-margin pricing, your brand on every PDF, costs visible only to the owner.",
+          "metric": "5 active users per print shop"
         }
       },
       "cta": "Explore all cases"

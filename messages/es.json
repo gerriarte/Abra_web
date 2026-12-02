@@ -750,6 +750,11 @@
           "tags": "Seguridad aeroportuaria · Transformación digital",
           "body": "Rediseño de la experiencia y desarrollo de la plataforma que digitaliza los procesos de control y operación.",
           "metric": "+60% eficiencia operativa"
+        },
+        "pliego": {
+          "tags": "Gráficas e imprentas · Producto",
+          "body": "Cotizador con IA para gráficas e imprentas: precio con margen real, marca en cada PDF y costos solo para el dueño.",
+          "metric": "5 usuarios activos por gráfica"
         }
       },
       "cta": "Explorar todos los casos"
