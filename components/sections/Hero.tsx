@@ -16,10 +16,8 @@ export default function Hero() {
     >
       {/* The Loop across the full width (desktop only: on mobile the copy fills the screen).
           Absolutely positioned, so it can't shift layout. */}
-      <div className="pointer-events-none absolute inset-0 hidden lg:flex lg:items-center" aria-hidden="true">
-        <div className="h-[min(100%,720px)] w-full">
-          <HeroLoop phases={phases} />
-        </div>
+      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+        <HeroLoop phases={phases} />
       </div>
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {/* Mobile: dark from the bottom, where the copy sits. Desktop: dark from the left. */}
