@@ -23,6 +23,7 @@ Documentación completa del proyecto A:BRA Website - Strategic Digital Engineeri
 - [Contenido de Casos](case-studies/content/) - Archivos de contenido de casos existentes
 
 ### 🔧 Desarrollo
+- [Hero de la home](hero.md) - Flujo de decisiones en canvas, controles, movimiento reducido y despliegue
 - [Panel de Administración](setup/ADMIN_PANEL.md) - Análisis y configuración del admin panel
 - [Estado del Proyecto](STATUS.md) - Estado actual y roadmap
 
