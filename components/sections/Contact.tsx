@@ -10,7 +10,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/5 bg-[radial-gradient(circle_at_85%_10%,rgba(10,45,77,0.9)_0%,transparent_55%)] py-24 md:py-32"
+      className="relative bg-[radial-gradient(circle_at_85%_10%,rgba(10,45,77,0.9)_0%,transparent_55%)] py-24 md:py-32"
     >
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <div className="abra-reveal mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">

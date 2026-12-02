@@ -16,7 +16,7 @@ export function PartnerShowcase() {
   const t = useTranslations('home.partners');
 
   return (
-    <section id="partners" className="relative border-t border-white/5 py-24 md:py-32">
+    <section id="partners" className="relative py-24 md:py-32">
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <SectionHead eyebrow={t('eyebrow')} title={t.rich('title', mutedTag)} />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

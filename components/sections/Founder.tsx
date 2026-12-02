@@ -6,7 +6,7 @@ export default function Founder() {
   const locale = useLocale();
 
   return (
-    <section id="founder" className="relative border-t border-white/5 py-24 md:py-32">
+    <section id="founder" className="relative py-24 md:py-32">
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <SectionHead eyebrow={t('eyebrow')} title={t.rich('title', mutedTag)} />
         <div className="abra-reveal flex max-w-3xl flex-col gap-10">

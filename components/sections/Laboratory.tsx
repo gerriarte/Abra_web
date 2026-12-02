@@ -23,7 +23,7 @@ export default function Laboratory() {
   const pliego = locale === 'es' && t.has('products.pliego') ? (t.raw('products.pliego') as Product) : null;
 
   return (
-    <section id="laboratory" className="relative border-t border-white/5 py-24 md:py-32">
+    <section id="laboratory" className="relative py-24 md:py-32">
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <SectionHead eyebrow={t('eyebrow')} title={t.rich('title', mutedTag)} lead={t('lead')} />
 

@@ -28,7 +28,7 @@ export default function ClientCases() {
   const locale = useLocale();
 
   return (
-    <section id="cases" className="relative border-t border-white/5 py-24 md:py-32">
+    <section id="cases" className="relative py-24 md:py-32">
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <SectionHead eyebrow={t('eyebrow')} title={t.rich('title', mutedTag)} lead={t('lead')} />
 

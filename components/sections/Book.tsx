@@ -12,7 +12,7 @@ export default function Book() {
   if (locale !== 'es') return null;
 
   return (
-    <section id="book" className="relative border-t border-white/5 py-24 md:py-32">
+    <section id="book" className="relative py-24 md:py-32">
       <div className="container mx-auto max-w-7xl px-4 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="abra-reveal mx-auto w-full max-w-xs lg:max-w-sm">
