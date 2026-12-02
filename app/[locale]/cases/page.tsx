@@ -6,6 +6,9 @@ import { useTranslations, useLocale } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CASES_DATA } from '@/data/cases';
 
+// Masonry: cada tarjeta alterna proporción para que las columnas tengan alturas distintas.
+const MASONRY_ASPECTS = ['aspect-[4/5]', 'aspect-[16/10]', 'aspect-square', 'aspect-[4/3]'];
+
 export default function CasesPage() {
   const t = useTranslations('cases');
   const locale = useLocale();
@@ -90,19 +93,20 @@ export default function CasesPage() {
         </div>
 
         {/* Visual-First Cases Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+        <div className="columns-1 md:columns-2 gap-12 lg:gap-16">
           <AnimatePresence mode="popLayout">
             {filteredCases.map((project, index) => (
               <motion.div
                 key={project.slug}
                 layout
+                className="mb-12 break-inside-avoid lg:mb-16"
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
               >
                 <Link href={`/${locale}/case-studies/${project.slug}`} className="group block">
-                   <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-white/5 mb-8 shadow-2xl transition-all duration-700 hover:border-white/20">
+                   <div className={`relative ${MASONRY_ASPECTS[index % MASONRY_ASPECTS.length]} rounded-[2.5rem] overflow-hidden border border-white/5 mb-8 shadow-2xl transition-all duration-700 hover:border-white/20`}>
                       {/* Image Layer */}
                       <div className="absolute inset-0">
                          <img 
