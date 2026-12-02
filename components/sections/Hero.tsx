@@ -1,53 +1,59 @@
+import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ButtonLink, Eyebrow, mutedTag } from '@/components/shared/motion';
+import { ButtonLink, Eyebrow } from '@/components/shared/motion';
 import { CAL_BOOKING_URL } from '@/lib/links';
-import HeroLoop from './HeroLoop';
+import HeroFlow from '@/components/hero/HeroFlow';
+
+// The second line of the headline is quieter (#7FA3BC), as in the book's landing.
+const titleTags = { muted: (chunks: ReactNode) => <span className="abra-hero-muted">{chunks}</span> };
 
 export default function Hero() {
   const t = useTranslations('home.hero');
   const locale = useLocale();
   const capabilities = t.raw('capabilities') as string[];
-  const phases = useTranslations('home.method').raw('phases') as { name: string; title: string }[];
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] items-end overflow-hidden pt-28 pb-14 lg:items-center lg:pb-24"
+      className="relative flex h-[100svh] min-h-[640px] w-full items-start overflow-hidden bg-[#020C17] pt-28 pb-14 lg:items-center lg:pb-0"
     >
-      {/* The Loop across the full width (desktop only: on mobile the copy fills the screen).
-          Absolutely positioned, so it can't shift layout. */}
-      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-        <HeroLoop phases={phases} />
-      </div>
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        {/* Mobile: dark from the bottom, where the copy sits. Desktop: dark from the left. */}
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,#020C17_42%,rgba(2,12,23,0.6)_64%,rgba(2,12,23,0)_85%)] lg:bg-[linear-gradient(90deg,#020C17_0%,rgba(2,12,23,0.7)_32%,rgba(2,12,23,0)_55%)]" />
-      </div>
+      {/* Flow: scattered decisions pass the filter and leave aligned. Canvas only; the copy is server-rendered. */}
+      <HeroFlow />
 
-      <div className="container relative z-10 mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="flex max-w-2xl flex-col gap-7">
-          <Eyebrow>{t('eyebrow')}</Eyebrow>
-          <h1 className="abra-h1">{t.rich('title', mutedTag)}</h1>
-          <p className="abra-lead abra-lead--lg">{t('lead')}</p>
-          <div className="abra-actions">
-            <ButtonLink href={CAL_BOOKING_URL} external>
-              {t('ctaPrimary')}
-            </ButtonLink>
-            <ButtonLink href={locale === 'es' ? '/es/judgment-audit/autodiagnostico' : `/${locale}/judgment-audit`} variant="ghost">
-              {t('ctaSecondary')}
-            </ButtonLink>
+      {/* Scrim: dark behind the copy. Mobile: top, where the copy sits. Desktop: left. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,12,23,0.85)_0%,rgba(2,12,23,0.55)_35%,rgba(2,12,23,0)_55%)] lg:bg-[linear-gradient(90deg,rgba(2,12,23,0.85)_0%,rgba(2,12,23,0.6)_30%,rgba(2,12,23,0)_50%)]"
+      />
+
+      <div className="container relative z-10 mx-auto w-full max-w-7xl px-4 lg:px-8">
+        <div className="flex max-w-[600px] flex-col gap-7">
+          <div className="abra-rise">
+            <Eyebrow>{t('eyebrow')}</Eyebrow>
           </div>
-          <ul
-            aria-label={t('capabilitiesLabel')}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60"
-          >
-            {capabilities.map((item, i) => (
-              <li key={item} className="flex items-center gap-3">
-                {i > 0 ? <span aria-hidden="true" className="text-white/25">·</span> : null}
-                {item}
-              </li>
-            ))}
-          </ul>
+          <h1 className="abra-hero-title abra-rise abra-rise-delay-1">{t.rich('title', titleTags)}</h1>
+          <div className="abra-rise abra-rise-delay-2 flex flex-col gap-7">
+            <p className="abra-lead abra-lead--lg">{t('lead')}</p>
+            <div className="abra-actions">
+              <ButtonLink href={CAL_BOOKING_URL} external>
+                {t('ctaPrimary')}
+              </ButtonLink>
+              <ButtonLink href={locale === 'es' ? '/es/judgment-audit/autodiagnostico' : `/${locale}/judgment-audit`} variant="ghost">
+                {t('ctaSecondary')}
+              </ButtonLink>
+            </div>
+            <ul
+              aria-label={t('capabilitiesLabel')}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60"
+            >
+              {capabilities.map((item, i) => (
+                <li key={item} className="flex items-center gap-3">
+                  {i > 0 ? <span aria-hidden="true" className="text-white/25">·</span> : null}
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
