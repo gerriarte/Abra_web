@@ -35,6 +35,15 @@ export default function Footer() {
               {isEnglish ? 'A:BRA on one page' : 'A:BRA en una página'}
               <span aria-hidden="true">→</span>
             </Link>
+            {!isEnglish && (
+              <Link
+                href="/es/capsulas"
+                className="link-underline ml-6 inline-flex items-center gap-2 text-sm text-aqua hover:text-white transition-colors"
+              >
+                Cápsulas
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
             <div className="flex gap-4 pt-4">
               <a
                 href="https://www.linkedin.com/company/a-bra-latam/"

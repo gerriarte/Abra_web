@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { defaultLocale, locales } from '@/lib/i18n/config';
 import { CASES_DATA } from '@/data/cases';
+import { CAPSULAS } from '@/data/capsulas';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.abralatam.com';
 
@@ -47,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Páginas solo en español (algunas estáticas, servidas vía rewrites en next.config.ts)
   const spanishOnlyRoutes = [
     { path: '/es/servicios', priority: 0.8 },
+    { path: '/es/capsulas', priority: 0.8 },
     { path: '/es/libro', priority: 0.7 },
     { path: '/es/gerardo-riarte', priority: 0.7 },
     { path: '/es/judgment-audit/autodiagnostico', priority: 0.6 },
@@ -62,5 +64,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     bilingual(`/case-studies/${slug}`, 'monthly', 0.7)
   );
 
-  return [...localeRoutes, ...spanishOnlyRoutes, ...caseStudyRoutes];
+  // Cápsulas: solo en español, con la fecha de cada una.
+  const capsulaRoutes = CAPSULAS.map((c) => ({
+    url: `${siteUrl}/es/capsulas/${c.slug}`,
+    lastModified: new Date(c.dateModified ?? c.datePublished),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
+  return [...localeRoutes, ...spanishOnlyRoutes, ...caseStudyRoutes, ...capsulaRoutes];
 }
