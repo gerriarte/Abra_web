@@ -9,6 +9,9 @@ import { CAL_BOOKING_URL } from '@/lib/links';
 
 const subscribeNoop = () => () => {};
 
+// Rutas que existen solo en español (en inglés responden 404).
+const SPANISH_ONLY_PREFIXES = ['/es/capsulas', '/es/servicios'];
+
 export default function Header() {
   const locale = useLocale();
   const t = useTranslations('nav');
@@ -57,7 +60,15 @@ export default function Header() {
 
   const toggleLanguage = () => {
     const newLocale = locale === 'en' ? 'es' : 'en';
-    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
+    // Las secciones que existen solo en español no tienen versión en inglés:
+    // desde ahí, EN lleva a la home en inglés en vez de a una página 404.
+    const isSpanishOnly = SPANISH_ONLY_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
+    const newPath =
+      newLocale === 'en' && isSpanishOnly
+        ? '/en'
+        : pathname.replace(`/${locale}`, `/${newLocale}`);
     window.location.href = newPath;
   };
 
