@@ -16,7 +16,6 @@ const CONTENT = {
     headline: ['56 años de química.', 'Cero presencia digital.', 'Eso lo cambiamos.'],
     heroMetrics: [
       { value: '56+', unit: 'años', label: 'Trayectoria consolidada' },
-      { value: '100%', unit: '', label: 'Identidad renovada' },
       { value: '3', unit: 'sectores', label: 'Industrias activadas' },
     ],
     problem: {
@@ -89,7 +88,6 @@ const CONTENT = {
     headline: ['56 years of chemistry.', 'Zero digital presence.', 'We changed that.'],
     heroMetrics: [
       { value: '56+', unit: 'years', label: 'Consolidated track record' },
-      { value: '100%', unit: '', label: 'Identity renewed' },
       { value: '3', unit: 'sectors', label: 'Industries activated' },
     ],
     problem: {
@@ -232,7 +230,7 @@ export default function IncapCaseStudy({ locale }: { locale: string }) {
           <motion.div
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.25 }}
-            className="mt-16 grid max-w-3xl grid-cols-1 gap-px overflow-hidden rounded-[2rem] border border-white/5 bg-white/5 sm:grid-cols-3"
+            className="mt-16 grid max-w-3xl grid-cols-1 gap-px overflow-hidden rounded-[2rem] border border-white/5 bg-white/5 sm:grid-cols-2"
           >
             {t.heroMetrics.map((m) => (
               <div key={m.label} className="bg-background p-8">

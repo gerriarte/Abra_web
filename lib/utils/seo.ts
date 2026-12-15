@@ -121,9 +121,7 @@ export function generateSEOMetadata(config: SEOConfig): Metadata {
       title: fullTitle,
       description: metaDescription,
       images: [imageUrl],
-      // TODO(ger): confirmar el handle real de X/Twitter; @abra_agency parece un placeholder.
-      creator: '@abra_agency',
-      site: '@abra_agency',
+      // Sin handle de X: A:BRA no tiene cuenta en esa red. La tarjeta queda para las vistas previas al compartir.
     },
     metadataBase: new URL(siteUrl),
     authors: [{ name: siteName }],

@@ -28,6 +28,13 @@ export default function Footer() {
                 ? 'AI executes, judgment decides. A judgment and applied AI consultancy for Latin American companies.'
                 : 'La IA ejecuta, el criterio decide. Consultora de criterio e IA aplicada para empresas de América Latina.'}
             </p>
+            <Link
+              href={`/${locale}/sobre-abra`}
+              className="link-underline inline-flex items-center gap-2 text-sm text-aqua hover:text-white transition-colors"
+            >
+              {isEnglish ? 'A:BRA on one page' : 'A:BRA en una página'}
+              <span aria-hidden="true">→</span>
+            </Link>
             <div className="flex gap-4 pt-4">
               {/* TODO(ger): confirmar las URLs reales; linkedin.com/company/abra e instagram.com/abra parecen placeholders. */}
               <a
@@ -101,12 +108,6 @@ export default function Footer() {
             © {new Date().getFullYear()} A:BRA Latam
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link
-              href={`/${locale}/sobre-abra`}
-              className="link-underline text-[10px] text-white/60 hover:text-primary transition-colors uppercase tracking-widest font-light"
-            >
-              {isEnglish ? 'A:BRA on one page' : 'A:BRA en una página'}
-            </Link>
             <Link
               href={`/${locale}/privacy`}
               className="link-underline text-[10px] text-white/60 hover:text-primary transition-colors uppercase tracking-widest font-light"

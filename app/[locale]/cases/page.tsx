@@ -139,14 +139,6 @@ export default function CasesPage() {
                             <h3 className="text-3xl md:text-4xl font-light tracking-tight text-white mb-2">
                                {project.client}
                             </h3>
-                            <div className="flex gap-4">
-                               {project.results?.slice(0, 2).map((m, i) => (
-                                 <div key={i} className="flex flex-col">
-                                    <span className="text-[9px] font-mono text-white/40 uppercase tracking-widest">{m.label}</span>
-                                    <span className="text-xl font-light text-white tracking-tighter">{m.value}{m.suffix}</span>
-                                 </div>
-                               ))}
-                            </div>
                          </div>
                       </div>
                    </div>
