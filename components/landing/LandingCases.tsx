@@ -5,10 +5,9 @@ import useOnScreen from '@/hooks/useOnScreen';
 import { sectionContainerVariants, itemVariants } from '@/lib/animations/variants';
 import { CASES_DATA } from '@/data/cases';
 import WordReveal from './WordReveal';
-import CountUp from './CountUp';
 import useSpotlight from '@/hooks/useSpotlight';
 
-// Casos del brief. Métricas tomadas de data/cases.ts (fuente del equipo) — no inventadas.
+// Casos del brief. Sin métricas de resultado: no se publican cifras que no estén respaldadas.
 // Cada caso referencia un slug de cases.ts (metric = primer resultado) o trae datos inline.
 type CaseEntry =
   | { slug: keyof typeof CASES_DATA; action: string }
@@ -51,21 +50,6 @@ const cases = CASE_ENTRIES.map((entry) => {
   return { key: entry.client, ...entry };
 });
 
-// Métrica que cuenta hacia arriba si es un entero (con prefijo/sufijo tipo +340%, 5x).
-// Valores no numéricos (p. ej. "Rebrand") se muestran tal cual.
-function AnimatedMetric({ raw, className }: { raw: string; className?: string }) {
-  const m = raw.match(/^(\D*)(\d+)(\D*)$/);
-  if (!m) return <span className={className}>{raw}</span>;
-  const [, prefix, num, suffix] = m;
-  return (
-    <span className={className}>
-      {prefix}
-      <CountUp value={Number(num)} format={(n) => Math.round(n).toLocaleString('es-CO')} />
-      {suffix}
-    </span>
-  );
-}
-
 function CaseCard({ c }: { c: (typeof cases)[number] }) {
   const { onMouseMove, background } = useSpotlight(460, 'rgba(255,255,255,0.06)');
   const external = c.href?.startsWith('http');
@@ -97,15 +81,6 @@ function CaseCard({ c }: { c: (typeof cases)[number] }) {
       <p className="relative text-sm text-text-secondary font-light leading-relaxed mb-8 flex-1">
         {c.action}
       </p>
-      <div className="relative flex items-end gap-3 pt-6 border-t border-white/[0.06]">
-        <AnimatedMetric
-          raw={c.metricValue}
-          className="text-4xl md:text-5xl font-light tracking-tight text-text-primary tabular-nums"
-        />
-        <span className="text-xs font-mono uppercase tracking-widest text-text-muted pb-2">
-          {c.metricLabel}
-        </span>
-      </div>
     </motion.article>
   );
 }

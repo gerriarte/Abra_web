@@ -8,7 +8,7 @@ interface CaseHeroLuxuryProps {
   title: string;
   client: string;
   category: string;
-  metric: { label: string; value: string };
+  metric?: { label: string; value: string };
   backgroundImage: string;
 }
 
@@ -76,7 +76,8 @@ export const CaseHeroLuxury: React.FC<CaseHeroLuxuryProps> = ({ title, client, c
             {title}
           </motion.h1>
 
-          {/* Tactical Metric Badge */}
+          {/* Tactical Metric Badge (solo si hay una métrica respaldada) */}
+          {metric && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,6 +101,7 @@ export const CaseHeroLuxury: React.FC<CaseHeroLuxuryProps> = ({ title, client, c
               </div>
             </div>
           </motion.div>
+          )}
         </div>
       </div>
 

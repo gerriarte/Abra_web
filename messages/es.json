@@ -719,17 +719,17 @@
         "ruta-teatro": {
           "tags": "Estrategia digital · Desarrollo web",
           "body": "Plataforma para descubrir la cartelera teatral de Bogotá, construida para atraer audiencia orgánica.",
-          "metric": "+200% tráfico web"
+          "metric": ""
         },
         "incap": {
           "tags": "Industrial · Estrategia digital · Desarrollo web",
           "body": "Estrategia digital, web organizada por industria y canal de diagnóstico técnico por WhatsApp para un fabricante colombiano de adhesivos industriales con 56 años de trayectoria. Marca en alianza con MTM.",
-          "metric": "3 industrias · web segmentada por sector"
+          "metric": ""
         },
         "different-coffee": {
           "tags": "Web · Growth",
           "body": "Rediseño web y growth para una marca colombiana de café de especialidad con reconocimiento internacional.",
-          "metric": "+15% crecimiento mensual"
+          "metric": ""
         },
         "bestune": {
           "tags": "Estrategia de marca · Producción audiovisual",
@@ -739,22 +739,22 @@
         "nougram": {
           "tags": "SaaS · Cotización con IA",
           "body": "Cotizador con IA para creativos y agencias que venden conocimiento. Calcula el margen neto antes de firmar cada propuesta.",
-          "metric": "98% precisión en cotización"
+          "metric": ""
         },
         "monyte": {
           "tags": "Cripto · Plataforma web",
           "body": "Plataforma unificada para operar cripto y fiat desde un solo lugar, con control centralizado para el administrador.",
-          "metric": "100% operaciones unificadas"
+          "metric": ""
         },
         "securitas": {
           "tags": "Seguridad aeroportuaria · Transformación digital",
           "body": "Rediseño de la experiencia y desarrollo de la plataforma que digitaliza los procesos de control y operación.",
-          "metric": "+60% eficiencia operativa"
+          "metric": ""
         },
         "pliego": {
           "tags": "Gráficas e imprentas · Producto",
           "body": "Cotizador con IA para gráficas e imprentas: precio con margen real, marca en cada PDF y costos solo para el dueño.",
-          "metric": "5 usuarios activos por gráfica"
+          "metric": ""
         }
       },
       "cta": "Explorar todos los casos"

@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { CASES_DATA } from '@/data/cases';
 import { CaseHeroLuxury } from '@/components/cases/luxury/CaseHeroLuxury';
 import { SectionLuxury } from '@/components/cases/luxury/SectionLuxury';
-import { MetricsLuxury } from '@/components/cases/luxury/MetricsLuxury';
 import { ImageGrid } from '@/components/cases/ui/ImageGrid';
 import { ProjectDetails } from '@/components/cases/ui/ProjectDetails';
 import { NextProjectNavigation } from '@/components/cases/ui/NextProjectNavigation';
@@ -55,7 +54,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const situation = isEnglish && caseStudy.situationEn ? caseStudy.situationEn : caseStudy.situation;
   const task = isEnglish && caseStudy.taskEn ? caseStudy.taskEn : caseStudy.task;
   const action = isEnglish && caseStudy.actionEn ? caseStudy.actionEn : caseStudy.action;
-  const metrics = (isEnglish && caseStudy.resultsEn ? caseStudy.resultsEn : caseStudy.results) || [];
 
   const sector = (isEnglish && caseStudy.sectorEn ? caseStudy.sectorEn : caseStudy.sector) || caseStudy.projectDetails?.services[0];
   const role = (isEnglish && caseStudy.roleEn ? caseStudy.roleEn : caseStudy.role) || (isEnglish ? 'Digital Strategy & Dev' : 'Estrategia Digital y Dev');
@@ -71,7 +69,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
     challenge: isEnglish ? 'The Challenge' : 'El Desafío',
     solution: isEnglish ? 'The Strategy' : 'La Estrategia',
     execution: isEnglish ? 'Execution' : 'Ejecución',
-    results: isEnglish ? 'System Impact' : 'Impacto del Sistema',
     visuals: isEnglish ? 'Gallery' : 'Galería Editorial'
   };
 
@@ -102,7 +99,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
         title={title}
         client={client}
         category={caseStudy.projectDetails?.services[0] || 'Digital Engineering'}
-        metric={metrics[0] || { label: 'Impact', value: 'High' }}
         backgroundImage={caseStudy.heroImage || ''}
       />
 
@@ -155,12 +151,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
         image={caseStudy.images?.[0]}
         align="left"
         imagePosition="top"
-      />
-
-      {/* Block 6: Metrics Dashboard */}
-      <MetricsLuxury 
-        metrics={metrics}
-        title={labels.results}
       />
 
       {/* Block 7: Gallery */}

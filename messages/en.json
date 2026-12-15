@@ -558,17 +558,17 @@
         "ruta-teatro": {
           "tags": "Digital strategy · Web development",
           "body": "A platform to discover Bogotá's theater listings, built to attract organic audiences.",
-          "metric": "+200% web traffic"
+          "metric": ""
         },
         "incap": {
           "tags": "Industrial · Digital strategy · Web development",
           "body": "Digital strategy, a website organized by industry and a technical diagnosis channel on WhatsApp for a Colombian industrial adhesives manufacturer with 56 years of history. Brand work in partnership with MTM.",
-          "metric": "3 industries · website segmented by sector"
+          "metric": ""
         },
         "different-coffee": {
           "tags": "Web · Growth",
           "body": "Website redesign and growth for an internationally recognized Colombian specialty coffee brand.",
-          "metric": "+15% monthly growth"
+          "metric": ""
         },
         "bestune": {
           "tags": "Brand strategy · Audiovisual production",
@@ -578,22 +578,22 @@
         "nougram": {
           "tags": "SaaS · AI quoting",
           "body": "AI quoting tool for creatives and agencies who sell knowledge. Calculates your net margin before you sign each proposal.",
-          "metric": "98% quoting accuracy"
+          "metric": ""
         },
         "monyte": {
           "tags": "Crypto · Web platform",
           "body": "A unified platform to run crypto and fiat operations from one place, with centralized control for the admin.",
-          "metric": "100% unified operations"
+          "metric": ""
         },
         "securitas": {
           "tags": "Airport security · Digital transformation",
           "body": "Redesign of the experience and the platform that digitizes control and operations processes.",
-          "metric": "+60% operational efficiency"
+          "metric": ""
         },
         "pliego": {
           "tags": "Printing · Product",
           "body": "AI quoting tool for print shops: real-margin pricing, your brand on every PDF, costs visible only to the owner.",
-          "metric": "5 active users per print shop"
+          "metric": ""
         }
       },
       "cta": "Explore all cases"

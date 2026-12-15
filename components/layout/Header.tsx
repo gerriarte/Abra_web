@@ -140,6 +140,7 @@ export default function Header() {
 
             <NavLink href={`/${locale}#method`} label={t('method')} active={activeSection === 'method'} />
             <NavLink href={`/${locale}/cases`} label={t('cases')} active={pathname === `/${locale}/cases`} />
+            <NavLink href={`/${locale}/sobre-abra`} label={t('about')} active={pathname === `/${locale}/sobre-abra`} />
           </div>
 
           {/* Language Toggle & CTA */}
