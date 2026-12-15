@@ -13,7 +13,14 @@
 ## Cápsulas
 Problemas de empresa explicados a partir del podcast MultiAsking, con video, resumen y preguntas frecuentes.
 - [Índice de cápsulas](https://www.abralatam.com/es/capsulas)
+- [Mi equipo ya usa IA, ¿por qué mi empresa no avanza?](https://www.abralatam.com/es/capsulas/mi-equipo-usa-ia-pero-mi-empresa-no-avanza): uso personal frente a adopción de IA en la empresa
+- [¿Por qué pierdo clientes que ya me escribieron?](https://www.abralatam.com/es/capsulas/por-que-pierdo-clientes-que-ya-me-escribieron): velocidad de respuesta, calificación de contactos e IA en ventas
+- [¿Cuánto le puedo delegar a la IA en mi empresa?](https://www.abralatam.com/es/capsulas/cuanto-le-puedo-delegar-a-la-ia): agentes de IA, permisos, niveles de autonomía y control
 - [¿Qué se lleva tu mejor empleado si renuncia mañana?](https://www.abralatam.com/es/capsulas/que-se-lleva-tu-mejor-empleado-si-renuncia): conocimiento tácito, procesos vivos y onboarding
+- [¿Por qué mi equipo comercial no carga el CRM?](https://www.abralatam.com/es/capsulas/por-que-mi-equipo-comercial-no-carga-el-crm): adopción del CRM, calidad de datos y elección de herramienta
+- [Tengo buen producto, ¿por qué no se vende?](https://www.abralatam.com/es/capsulas/tengo-buen-producto-por-que-no-se-vende): proceso comercial, etapas de venta e IA en ventas
+- [¿Por qué en mi empresa nadie da la misma cifra de ventas?](https://www.abralatam.com/es/capsulas/por-que-nadie-da-la-misma-cifra-de-ventas): ontología empresarial y definiciones comunes de datos
+- [¿Quién traduce mi operación para que la IA funcione?](https://www.abralatam.com/es/capsulas/quien-traduce-mi-operacion-para-que-la-ia-funcione): rol FDE y proyectos de IA que llegan a producción
 
 ## In English
 - [A:BRA Latam on one page](https://www.abralatam.com/en/sobre-abra)

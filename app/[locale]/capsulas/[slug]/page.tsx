@@ -117,7 +117,7 @@ export default async function CapsulaPage({ params }: Props) {
     contentUrl: youtubeWatchUrl(episode.youtubeId),
     embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeId}`,
     inLanguage: 'es',
-    actor: episode.hosts.map((name) => ({ '@type': 'Person', name })),
+    actor: [...episode.hosts, ...(episode.guests ?? [])].map((name) => ({ '@type': 'Person', name })),
   };
 
   const faqSchema = generateFAQSchema(capsula.faq.map((f) => ({ question: f.q, answer: f.a })));
@@ -156,7 +156,8 @@ export default async function CapsulaPage({ params }: Props) {
 
         <VideoEmbed id={episode.youtubeId} title={`${episode.label}: ${episode.title}`} />
         <p className="mt-3 text-xs text-white/40">
-          {episode.label} · {episode.hosts.join(' y ')} · {episode.durationLabel} ·{' '}
+          {episode.label} · {episode.hosts.join(' y ')}
+          {episode.guests?.length ? `, con ${episode.guests.join(' y ')}` : ''} · {episode.durationLabel} ·{' '}
           <a href={youtubeWatchUrl(episode.youtubeId)} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-white">
             Ver en YouTube
           </a>
