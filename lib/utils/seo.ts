@@ -138,10 +138,8 @@ export function generateSEOMetadata(config: SEOConfig): Metadata {
 /**
  * Genera schema JSON-LD para la organización (A:BRA Latam).
  *
- * sameAs queda vacío a propósito: los perfiles de LinkedIn e Instagram de la
- * empresa todavía no están confirmados, y un sameAs a la cuenta equivocada
- * confunde a buscadores y modelos sobre qué es A:BRA. Agregalos acá cuando los
- * confirmes (LinkedIn company, Instagram, Google Business Profile).
+ * sameAs lista solo perfiles confirmados de la empresa (hoy, LinkedIn).
+ * Un sameAs a la cuenta equivocada confunde a buscadores y modelos.
  */
 export function generateOrganizationSchema() {
   return {
@@ -157,6 +155,7 @@ export function generateOrganizationSchema() {
     slogan: 'La IA ejecuta, el criterio decide.',
     email: 'business@abralatam.com',
     founder: { '@id': founderId },
+    sameAs: ['https://www.linkedin.com/company/a-bra-latam/'],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Bogotá',
