@@ -50,6 +50,8 @@ export interface Capsula {
     duration: string;
     durationLabel: string;
     hosts: string[];
+    /** Invitados que el episodio nombra en su título o descripción. */
+    guests?: string[];
   };
   /** Fecha de publicación de la cápsula en el sitio (YYYY-MM-DD). */
   datePublished: string;
@@ -64,6 +66,338 @@ export interface Capsula {
 }
 
 export const CAPSULAS: Capsula[] = [
+  {
+    slug: 'mi-equipo-usa-ia-pero-mi-empresa-no-avanza',
+    area: 'ia',
+    title: 'Mi equipo ya usa IA, ¿por qué mi empresa no avanza?',
+    description:
+      'La gente ya usa IA en el celular, pero eso no llega a la operación. Por qué pasa, por qué no es un tema de plata y qué le toca hacer a quien dirige la empresa.',
+    summary: [
+      'Mucha gente ya usa IA todos los días: en el celular, para buscar información, escribir o resolver dudas.',
+      'Eso no significa que la empresa la haya adoptado. Casi siempre se usa para tareas sueltas y no dentro de los procesos que mueven ventas, clientes u operación.',
+      'Gerardo Riarte y Mauricio Pardo revisan dónde está esa brecha, por qué el problema no es de plata ni de herramientas y qué hacer el lunes.',
+    ],
+    episode: {
+      label: 'MultiAsking EP08',
+      title: 'Colombia frente al mundo en IA',
+      youtubeId: '_5KaxKgjJmk',
+      uploadDate: '2026-12-13',
+      duration: 'PT57M7S',
+      durationLabel: '57 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Hoy casi cualquier teléfono, correo o aplicación trae IA incorporada. Por eso mucha gente ya la usa a diario, incluso personas que nunca se interesaron por la tecnología. Visto desde ahí, parece que la adopción ya llegó.',
+          },
+          {
+            type: 'p',
+            text: 'Pero usar una herramienta no es adoptarla. En el episodio, la pregunta que abre la brecha es simple: ¿la gente usa la IA para trabajar o para resolver dudas personales? La mayoría la usa para buscar información, corregir un texto, traducir o armar un correo. Es útil, pero queda lejos de la operación.',
+          },
+          {
+            type: 'p',
+            text: 'Ese es el punto delicado. Las personas avanzan, pero las empresas, que son las que generan empleo y mueven la economía, se quedan atrás.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se activa una herramienta con IA y se da por hecha la adopción. Implementar una herramienta no cambia la forma de pensar ni de trabajar.',
+              'Se le pide al equipo que use IA, pero nadie lo capacita en cómo aplicarla a los procesos de la empresa.',
+              'Cada área la usa a su manera: contabilidad de una forma, ventas de otra. Nada está conectado.',
+              'Se usa a escondidas y sin reglas. Datos de clientes y de la empresa terminan en cuentas personales.',
+              'La primera pregunta es cuánta plata va a devolver. El retorno no es lineal ni inmediato, y esa pregunta frena proyectos que tienen sentido a mediano y largo plazo.',
+              'Se diseña encima de sistemas viejos en lugar de repensar el proceso.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'El problema no es de plata ni de herramientas: muchas son baratas o gratis. Lo que falta es el mapa del negocio y del criterio, es decir, saber cómo funciona la empresa, quién decide qué y con qué reglas, para llevar ese conocimiento al uso de la IA. Por eso muchas pymes, que podrían moverse más rápido que una empresa grande, no lo hacen: sus procesos no están organizados para usarla.',
+          },
+          {
+            type: 'p',
+            text: 'El episodio deja un semáforo para que cada persona se ubique:',
+          },
+          {
+            type: 'steps',
+            items: [
+              { label: 'Verde', text: 'Uso la IA en mi trabajo, dentro de un proceso, y no solo para preguntar cosas.' },
+              { label: 'Amarillo', text: 'La probé, pero todavía no metí ningún proceso.' },
+              { label: 'Rojo', text: 'La miro desde afuera y todavía no entré.' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para la empresa, la propuesta es pasar de que cada empleado use IA por su cuenta a que la IA trabaje con el conocimiento y los procesos de la empresa:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Elegir herramientas que ya existen y aplicarlas bien en ventas, cartera y atención al cliente, en lugar de competir construyendo otras.',
+              'Capacitar en IA aplicada a la empresa, no en IA en general.',
+              'Definir qué decisiones toca, cuánto se invierte y qué procesos y capacidades hacen falta para que todos aprendan.',
+              'Tener a alguien que entienda el negocio, ordene el proceso y no suelte hasta que funcione. Puede ser una persona de adentro que conoce la empresa.',
+              'Tratarlo como una inversión, con plan y presupuesto, y no como un gasto que tiene que devolver plata el primer mes.',
+            ],
+          },
+        ],
+      },
+    ],
+    question: 'En tu empresa, ¿la IA la usa la empresa o la usan los empleados por su cuenta?',
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre usar IA y adoptarla?',
+        a: 'Usarla es que una persona la aproveche para tareas sueltas, como buscar o escribir. Adoptarla es que la empresa la lleve a sus procesos, con reglas, datos y responsables claros, para mejorar ventas, atención u operación.',
+      },
+      {
+        q: '¿Por qué muchas pymes adoptan menos IA si son más ágiles?',
+        a: 'Porque el freno no suele ser el costo de las herramientas. Lo que falta es tener ordenados los procesos y el criterio del negocio. Sin eso, cada persona la usa a su manera y no se conecta con la operación.',
+      },
+      {
+        q: '¿Cuánto retorno da implementar IA?',
+        a: 'En el episodio se plantea que esa es la pregunta equivocada para arrancar. El retorno no es lineal ni inmediato: el valor aparece a mediano y largo plazo, cuando la IA entra en procesos bien definidos.',
+      },
+      {
+        q: '¿Qué riesgo tiene que los empleados usen IA por su cuenta?',
+        a: 'Que datos de clientes o información del negocio terminen en cuentas personales, y que cada área use la IA sin reglas comunes. La empresa pierde control sobre qué se comparte y cómo se decide.',
+      },
+    ],
+    cta: {
+      title: '¿La usa tu empresa o solo tu equipo?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira, qué reglas aplica y dónde la IA puede entrar con sentido. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
+    slug: 'por-que-pierdo-clientes-que-ya-me-escribieron',
+    area: 'ventas',
+    title: '¿Por qué pierdo clientes que ya me escribieron?',
+    description:
+      'Un cliente interesado le escribe a varias empresas a la vez y suele comprar a la que responde primero. Cómo usar IA para contestar rápido sin perder el cierre.',
+    summary: [
+      'Quien busca comprar le escribe a varias empresas al mismo tiempo. La que contesta primero y agenda la visita suele quedarse con la venta.',
+      'En muchas empresas las consultas esperan uno o dos días, y las del fin de semana, hasta el lunes.',
+      'Con Gregorio Quintero, que trabaja en el sector inmobiliario, el episodio muestra qué automatizar, qué no y por qué primero hay que documentar el criterio.',
+    ],
+    episode: {
+      label: 'MultiAsking EP07',
+      title: 'Marketing inmobiliario + IA con Gregorio Quintero',
+      youtubeId: 'BxjqlvZcbpM',
+      uploadDate: '2026-12-07',
+      duration: 'PT51M24S',
+      durationLabel: '51 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+      guests: ['Gregorio Quintero'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'En el sector inmobiliario, como en muchos otros, hay dos cuellos de botella comerciales. El primero es responder a tiempo: en el episodio se cuenta que es común que una consulta espere uno o dos días, y que lo que llega un sábado se conteste el lunes. El segundo es calificar: saber qué contacto está listo para comprar y cuál no, para que el equipo comercial no se desgaste con quien todavía está lejos de decidir.',
+          },
+          {
+            type: 'p',
+            text: 'El comprador de hoy compara mucho. Revisa varios portales a la vez, le escribe a varias empresas y también le pregunta a herramientas de IA. La velocidad se volvió un factor de cierre. Mauricio Pardo lo cuenta desde su lado de cliente: cuando no le contestan rápido, se va con el siguiente, aunque el siguiente sea más caro.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Todo se atiende a mano, entre hojas de cálculo y mensajes, y el volumen supera al equipo.',
+              'Se aplica IA porque está de moda, sin conocer primero el propio negocio. Si automatizas el desorden, automatizas el caos.',
+              'Se le pide a un técnico o a un especialista externo que lo resuelva sin darle contexto: cómo es el embudo, qué cliente está frío y cuál está listo.',
+              'Se espera un resultado inmediato. Lo que funciona tomó tiempo y se construyó sobre un proceso que ya existía.',
+              'El cliente llega a la visita con preguntas básicas sobre el producto y nadie las puede responder.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'El primer paso no es la herramienta. Es dibujar el proceso, aunque sea en papel: un diagrama de flujo de cómo entra un contacto, quién lo atiende, qué se le pregunta y cuándo pasa a una persona. Con eso, la IA puede proponer soluciones específicas para tu operación y no respuestas genéricas. Pensar es el trabajo más caro, y no se delega.',
+          },
+          {
+            type: 'p',
+            text: 'Con el proceso claro, el episodio muestra tareas que sí se pueden pasar a agentes:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Contestar las primeras consultas por mensaje o por voz, a cualquier hora.',
+              'Revisar la pauta y el embudo, ver dónde se cae la venta y clasificar a los contactos según qué tan listos están para comprar.',
+              'Preparar el seguimiento según esa clasificación.',
+              'Redactar borradores de documentos, que una persona revisa antes de usarlos.',
+              'Producir contenido, sin automatizarlo por completo.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Lo que no se delega es el cierre: sentarse con las partes, negociar y definir condiciones. La IA quita el trabajo operativo que no genera ingresos para que el equipo se concentre en lo que sí los genera: citas con clientes y cierres. Por eso también conviene contratar a gente que ya trabaje con IA y pedirle que muestre cómo lo hace.',
+          },
+        ],
+      },
+    ],
+    question: 'Si hoy un cliente le escribe a tu empresa un sábado en la noche, ¿cuándo recibe respuesta y quién se la da?',
+    faq: [
+      {
+        q: '¿Por qué la velocidad de respuesta define una venta?',
+        a: 'Porque el cliente compara varias opciones al mismo tiempo. La empresa que responde primero y agenda la visita gana la conversación, incluso cuando su precio no es el más bajo.',
+      },
+      {
+        q: '¿Qué parte de la atención comercial se puede automatizar con IA?',
+        a: 'La primera respuesta, la clasificación de contactos según qué tan listos están, el seguimiento y la revisión del embudo. Antes hay que tener el proceso dibujado, para que la IA trabaje sobre tu operación y no con respuestas genéricas.',
+      },
+      {
+        q: '¿Qué no debería hacer la IA en ventas?',
+        a: 'El cierre. Negociar, entender a las partes y definir condiciones sigue siendo trabajo de una persona. La IA libera tiempo para eso.',
+      },
+      {
+        q: '¿Necesito un equipo técnico para empezar?',
+        a: 'No necesariamente. El episodio insiste en que la IA no es solo para ingenieros: lo más importante es conocer el negocio y documentar cómo funciona. Un técnico sin ese contexto no lo puede resolver.',
+      },
+    ],
+    cta: {
+      title: '¿Dónde se te enfrían los clientes?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide tu área comercial: qué señales mira, qué reglas aplica y qué depende hoy de una sola persona. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
+    slug: 'cuanto-le-puedo-delegar-a-la-ia',
+    area: 'ia',
+    title: '¿Cuánto le puedo delegar a la IA en mi empresa?',
+    description:
+      'Un agente de IA es como un empleado nuevo: necesita criterio, permisos y alguien que lo revise. Cómo decidir cuánta autonomía darle y cuándo ampliarla.',
+    summary: [
+      'Hoy la IA puede hacer mucho. Eso no significa que haya que dejarla sola.',
+      'Un agente es como un empleado nuevo: necesita que le expliquen el criterio, que le digan qué puede tocar y qué no, y que alguien revise su trabajo.',
+      'Gerardo Riarte y Mauricio Pardo proponen cuatro definiciones para delegar con control y ganar autonomía con evidencia.',
+    ],
+    episode: {
+      label: 'MultiAsking EP06',
+      title: 'Cuánto se delega a la IA',
+      youtubeId: '3_ZbxgPC-E8',
+      uploadDate: '2026-11-29',
+      duration: 'PT41M41S',
+      durationLabel: '42 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cuando una empresa descubre lo que puede hacer la IA, quiere hacerlo todo con ella. Se pierde el foco y, después de muchas pruebas, nada queda funcionando. Y cuando algo sí funciona, aparece la tentación contraria: dejar al agente solo.',
+          },
+          {
+            type: 'p',
+            text: 'Delegar en la IA se parece a sumar a alguien nuevo al equipo. Nadie le da a una persona recién llegada acceso a todo sin explicarle cómo trabaja la empresa. Con un agente pasa lo mismo: hay que formarlo, no delegarle a ciegas. Y algo no cambia: se delega la tarea, no la responsabilidad. Lo que promete el chatbot de tu empresa lo promete tu empresa.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se asume que el modelo entiende el negocio. Un modelo responde bien lo general y falla en lo particular: no trae de fábrica el conocimiento tácito de tu equipo.',
+              'Se le dice qué puede hacer y se asume que todo lo demás está prohibido. Si no está escrito que no puede dar descuentos, puede darlos.',
+              'Se le da autonomía por confianza en la herramienta y no por evidencia de que hace bien el trabajo.',
+              'El agente no tiene dueño. Nadie sabe bien qué hace ni quién decide cuándo puede hacer más.',
+              'Se salta directo de "yo lo hago" a "nadie lo mira".',
+              'Se lanza a producción sin una prueba previa ni una forma de frenarlo.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'La pregunta clave es qué parte de tu criterio se le puede escribir tal cual y qué parte hay que traducirle. Reglas como "respondemos en menos de dos horas", "nunca prometemos una fecha sin stock" o "un cliente enojado se escala a tal persona" se escriben. Lo que tu equipo decide por experiencia hay que convertirlo en ejemplos y casos reales para que el agente lo pueda usar.',
+          },
+          {
+            type: 'p',
+            text: 'Con personas, delegar es una escalera: yo lo hago y tú miras; lo hacemos juntos; tú lo haces y yo miro; tú lo haces solo. Con la IA, el episodio propone llegar hasta el tercer escalón: el agente hace y una persona mira. En la práctica eso se ve en tres niveles:',
+          },
+          {
+            type: 'steps',
+            items: [
+              { label: 'Nivel 1: borrador', text: 'El agente redacta y una persona revisa y envía.' },
+              { label: 'Nivel 2: filtro', text: 'El agente resuelve los casos comunes y le pasa las excepciones a una persona.' },
+              { label: 'Nivel 3: ejecución con topes', text: 'El agente actúa dentro de límites claros y una persona audita.' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para decidir en qué nivel está cada agente, el episodio deja cuatro definiciones:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Criterio: qué reglas y casos necesita el agente para decidir como decide tu empresa.',
+              'Permisos: qué puede leer, qué debe hacer y qué no puede hacer nunca, como dar precios, descuentos o regalos, con topes claros.',
+              'Punto de control: dónde entra una persona a revisar.',
+              'Nivel y umbral: qué evidencia hace falta para darle más autonomía. Lo define el dueño del proceso, no quien construye el agente.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Conviene empezar con tareas cortas y específicas, registrar cada acción del agente (qué hizo y dónde consultó) y tener un freno de emergencia. Y hay que actualizarlo: el criterio de una empresa cambia con los años, y un agente que no se actualiza se vuelve un empleado estancado que trabaja muy rápido.',
+          },
+        ],
+      },
+    ],
+    question: '¿Qué decisión de tu empresa nunca dejarías en manos de un agente, aunque responda bien?',
+    faq: [
+      {
+        q: '¿Qué tareas conviene delegar primero a la IA?',
+        a: 'Tareas cortas, específicas y fáciles de revisar, como redactar borradores que una persona aprueba. A medida que el agente demuestra que lo hace bien, se suman tareas más complejas.',
+      },
+      {
+        q: '¿Quién es responsable de lo que hace un agente de IA?',
+        a: 'La empresa. Se delega la tarea, no la responsabilidad. Por eso cada agente necesita un dueño del proceso que defina sus límites y revise su trabajo.',
+      },
+      {
+        q: '¿Cómo se definen los permisos de un agente?',
+        a: 'Con tres partes: la información que puede leer, las instrucciones de qué hacer y las restricciones de qué no hacer nunca. Lo que no está prohibido de forma explícita, el agente puede intentarlo.',
+      },
+      {
+        q: '¿Cuándo se le da más autonomía a un agente?',
+        a: 'Cuando hay evidencia de que hace bien el trabajo en el nivel actual, no por confianza en la herramienta. El umbral lo fija el dueño del proceso.',
+      },
+    ],
+    cta: {
+      title: '¿Qué parte de tu criterio está lista para delegar?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira, qué reglas aplica y qué se puede delegar con control. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
   {
     slug: 'que-se-lleva-tu-mejor-empleado-si-renuncia',
     area: 'onboarding',
@@ -203,6 +537,463 @@ export const CAPSULAS: Capsula[] = [
     ],
     cta: {
       title: '¿Qué se lleva tu empresa si esa persona se va?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira, qué reglas aplica y qué depende hoy de una sola cabeza. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
+    slug: 'por-que-mi-equipo-comercial-no-carga-el-crm',
+    area: 'ventas',
+    title: '¿Por qué mi equipo comercial no carga el CRM?',
+    description:
+      'Si tu equipo no carga el CRM, pierdes ventas y datos. Por qué pasa, qué parte es de la herramienta y qué parte de la gente, y cómo reducir esa fricción.',
+    summary: [
+      'Muchas empresas atraen bien a sus clientes, pero no logran atender todo lo que les llega. La plata se fuga en el proceso comercial.',
+      'El equipo trabaja entre hojas de cálculo y varias plataformas sueltas, y el CRM queda vacío o desactualizado.',
+      'Con Nicolás Rocha, el episodio separa qué parte del problema es de la herramienta, qué parte es de las personas y cuándo conviene cambiar de sistema.',
+    ],
+    episode: {
+      label: 'MultiAsking EP04',
+      title: 'Por qué tu equipo no carga el CRM (y qué pasa con la data)',
+      youtubeId: 'GOPmxK_TF9c',
+      uploadDate: '2026-11-16',
+      duration: 'PT35M58S',
+      durationLabel: '36 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+      guests: ['Nicolás Rocha'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Las empresas que llegan con este dolor casi nunca tienen un problema de marketing. Atraen bien, pero no pueden atender todo lo que les llega. El equipo comercial trabaja entre hojas de cálculo y muchas plataformas separadas: redes, agenda, correo, mensajería y la base de clientes, cada una por su lado.',
+          },
+          {
+            type: 'p',
+            text: 'Eso tiene costos que no se ven en el estado de resultados. El primero es el estrés del equipo. El segundo son las horas que cada vendedor pasa cada semana en tareas que ya no deberían hacerse a mano. Y el tercero duele más: con el mismo volumen de ventas, el competidor más eficiente se queda con el margen.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se elige la herramienta más famosa y no la que el negocio necesita. Una plataforma pensada para cientos de personas no sirve igual a un equipo de treinta.',
+              'Se compra antes de definir el sistema comercial y el recorrido del cliente. El sistema puede montarse en muchas plataformas: no parte de la plataforma.',
+              'Se culpa solo a la gente o solo a la herramienta. La resistencia viene de los dos lados.',
+              'El vendedor que más vende es el que menos carga, y nadie se lo exige.',
+              'Se sigue con un proveedor que no da soporte aunque el sistema pase días caído, porque migrar da miedo.',
+              'La mensajería con clientes crece sin revisar si el tipo de cuenta que se usa aguanta ese volumen o la automatización que se quiere sumar.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'La resistencia al CRM tiene dos caras, y hay que trabajar las dos:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: 'La herramienta',
+                text: 'Menos clics, menos pasos y procesos simples. Si cargar un dato cuesta más que no cargarlo, nadie lo va a cargar.',
+              },
+              {
+                label: 'Las personas',
+                text: 'Mantener la data limpia es parte del trabajo. Algunas empresas lo atan a la comisión: si no está en el CRM, no se comisiona.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Antes de elegir sistema, conviene aterrizar el proceso comercial y el recorrido del cliente, desde lo básico hasta lo que lo sorprende. Con eso se elige una herramienta especializada en el problema real, y no la que hace de todo. Un servicio que atiende por tres canales no necesita treinta.',
+          },
+          {
+            type: 'p',
+            text: 'Hoy, además, parte de la carga se puede quitar: un agente sencillo conectado al CRM puede registrar la información por el vendedor. Y cuando el soporte del proveedor falla de forma repetida, a veces seguir duele más que migrar.',
+          },
+        ],
+      },
+    ],
+    question: 'Si hoy miras tu CRM, ¿muestra lo que de verdad está pasando con tus clientes o lo que el equipo alcanzó a cargar?',
+    faq: [
+      {
+        q: '¿Por qué los vendedores no usan el CRM?',
+        a: 'Por dos razones que suelen ir juntas: la herramienta pide demasiados pasos para registrar algo, y la empresa no deja claro que mantener la información al día es parte del trabajo comercial.',
+      },
+      {
+        q: '¿Cómo elijo un CRM para mi empresa?',
+        a: 'Primero define tu proceso comercial y el recorrido de tu cliente. Después busca la herramienta que resuelva ese caso, aunque no sea la más conocida. Revisa también qué soporte da el proveedor.',
+      },
+      {
+        q: '¿Se puede automatizar la carga del CRM?',
+        a: 'Sí. Un agente conectado al CRM puede registrar conversaciones y datos por el vendedor, para que el equipo dedique su tiempo a atender clientes.',
+      },
+      {
+        q: '¿Cuándo conviene cambiar de CRM?',
+        a: 'Cuando la herramienta no se adapta a tu proceso o cuando las caídas y la falta de soporte ya cuestan más que el esfuerzo de migrar.',
+      },
+    ],
+    cta: {
+      title: '¿Tu CRM muestra cómo vende tu empresa?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide tu área comercial: qué señales mira, qué reglas aplica y qué depende hoy de una sola persona. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
+    slug: 'tengo-buen-producto-por-que-no-se-vende',
+    area: 'ventas',
+    title: 'Tengo buen producto, ¿por qué no se vende?',
+    description:
+      'Muchas empresas diseñan su producto con método y dejan la venta a la intuición. Cómo ordenar el proceso comercial y qué parte puede hacer la IA.',
+    summary: [
+      'Hoy construir un producto es más fácil y barato que nunca. Venderlo bien sigue siendo lo difícil.',
+      'Muchas empresas diseñan el producto con método y dejan la venta al talento de una persona. El proceso comercial vive en la cabeza del dueño o del vendedor estrella.',
+      'Gerardo Riarte y Mauricio Pardo proponen cómo ordenar la venta en etapas, qué puede hacer la IA y por dónde empezar el lunes.',
+    ],
+    episode: {
+      label: 'MultiAsking EP03',
+      title: 'Buen producto, venta a ciegas',
+      youtubeId: 'rhwcKANqA7w',
+      uploadDate: '2026-11-09',
+      duration: 'PT56M43S',
+      durationLabel: '57 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'El episodio parte de una escena común: equipos brillantes, con buenos productos, y nadie dedicado a vender. "Construyo, diseño, entrego." El producto se diseñó con método. La venta se dejó a la intuición. Esa incoherencia sale cara.',
+          },
+          {
+            type: 'p',
+            text: 'A veces el problema es todavía anterior: se construye un cohete para ir a la Luna cuando el cliente quiere ir a Marte. Se sale a vender algo que nadie pidió.',
+          },
+          {
+            type: 'p',
+            text: 'Y aunque la empresa diga que "todo está en el CRM", la venta real vive en los mensajes y en la memoria de los vendedores. Cada uno vende distinto, no hay forma de medir y, si se va el vendedor estrella, el cliente se va con él, porque estaba amarrado a la persona y no a la empresa.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se envía el correo perfecto al cliente equivocado.',
+              'Las oportunidades se enfrían por falta de seguimiento.',
+              'Se culpa al vendedor por lo que es un problema de la empresa. Es la empresa la que estandariza: si lo que hace el que más vende funciona, se convierte en proceso para todos.',
+              'Los vendedores temen que documentar o usar IA los reemplace, y esconden cómo trabajan.',
+              'Se deja que la IA lo haga todo y nadie habla con el cliente.',
+              'Se pone una meta imposible, muy lejos de lo que se vende hoy.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Primero hay que sacar el proceso comercial de la cabeza de quien lo sabe y estandarizarlo. El episodio propone pensarlo en tres capas: los sustantivos (prospecto, oportunidad, propuesta, cliente, pedido), los conectores (qué dolor concreto responde cada propuesta) y los verbos (calificar, avanzar, enviar una propuesta aterrizada, descartar).',
+          },
+          {
+            type: 'p',
+            text: 'Después, ordenar la venta en siete etapas:',
+          },
+          {
+            type: 'steps',
+            items: [
+              { label: '1. Prospectar', text: 'Encontrar a quién le sirve lo que vendes.' },
+              { label: '2. Calificar', text: 'Saber quién decide, si hay presupuesto y si tu producto cumple.' },
+              { label: '3. Diagnosticar', text: 'Entender el problema concreto del cliente.' },
+              { label: '4. Proponer', text: 'Responder a ese problema, no al catálogo.' },
+              { label: '5. Negociar y cerrar', text: 'Precio, condiciones y acuerdo.' },
+              { label: '6. Entregar y comprobar', text: 'Cumplir y verificar que funcionó.' },
+              { label: '7. Posventa', text: 'Mantener la relación.' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La tecnología ayuda sobre todo en las primeras cuatro etapas; las demás son de las personas. Hacerlo a mano también está bien, siempre que los pasos estén claros. La IA puede llevar informes, registros y seguimiento. Precios, descuentos y la lectura del ánimo del cliente quedan en manos de una persona, con parámetros de la empresa, y alguien tiene que revisar lo que hace la IA.',
+          },
+          {
+            type: 'p',
+            text: 'Gerardo Riarte suma la capa de criterio: un historial de ventas ganadas y perdidas, con las señales, las reglas y las razones de cada una. Lo construye el vendedor que tiene el criterio y la empresa lo vuelve proceso. Con eso se ve dónde tiene sentido aplicar IA.',
+          },
+          {
+            type: 'p',
+            text: 'Para empezar el lunes:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Revisar las últimas ventas ganadas y perdidas y preguntarles a los vendedores por qué pasó cada una.',
+              'Armar un pronóstico realista, a partir de lo que vendes hoy.',
+              'Medir cuánto de tu venta depende de un solo vendedor.',
+            ],
+          },
+        ],
+      },
+    ],
+    question: 'Si tu vendedor estrella se va mañana, ¿sus clientes se quedan con tu empresa o se van con él?',
+    faq: [
+      {
+        q: '¿Por qué un buen producto no se vende solo?',
+        a: 'Porque sin proceso comercial la venta depende del talento de una persona. Se pierden oportunidades por falta de seguimiento y se ofrece el producto a quien no lo necesita.',
+      },
+      {
+        q: '¿Cuáles son las etapas de un proceso comercial?',
+        a: 'Prospectar, calificar, diagnosticar, proponer, negociar y cerrar, entregar y comprobar, y posventa. Tenerlas claras permite medir y repetir lo que funciona.',
+      },
+      {
+        q: '¿Qué parte de la venta puede hacer la IA?',
+        a: 'Informes, registro y seguimiento, sobre todo en las primeras etapas. Precios, descuentos y la relación con el cliente quedan en manos de personas, y alguien debe revisar lo que hace la IA.',
+      },
+      {
+        q: '¿Qué pasa si todo depende de un vendedor estrella?',
+        a: 'El cliente queda atado a esa persona y no a la empresa. Si se va, se lleva ventas. Por eso conviene convertir su forma de vender en un proceso que todo el equipo pueda seguir.',
+      },
+    ],
+    cta: {
+      title: '¿Tu venta depende de una sola persona?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide tu área comercial: qué señales mira, qué reglas aplica y qué depende hoy de una sola cabeza. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
+    slug: 'por-que-nadie-da-la-misma-cifra-de-ventas',
+    area: 'datos',
+    title: '¿Por qué en mi empresa nadie da la misma cifra de ventas?',
+    description:
+      'Si cada área cuenta las ventas a su manera, la IA va a repetir esa confusión. Qué es la ontología de una empresa y cómo definirla antes de sumar herramientas.',
+    summary: [
+      'Pregunta en tu empresa cuántos clientes tienes y probablemente recibirás varias respuestas distintas.',
+      'Cada área usa las mismas palabras con significados diferentes. Si eso no se define, cualquier herramienta, incluida la IA, va a repetir la confusión.',
+      'Gerardo Riarte y Mauricio Pardo explican qué es la ontología de una empresa y los pasos para construirla antes de conectar datos y modelos.',
+    ],
+    episode: {
+      label: 'MultiAsking EP02',
+      title: 'Ontología empresarial: el idioma de tu empresa',
+      youtubeId: 'bNgyT6hQyJE',
+      uploadDate: '2026-11-01',
+      duration: 'PT59M58S',
+      durationLabel: '60 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Hay una pregunta incómoda que casi ninguna empresa puede responder rápido: ¿cuántos clientes tienes? La respuesta suele ser "le pregunto a ventas" o "le pregunto a finanzas", y cada área da un número distinto. Falta una definición común de la métrica.',
+          },
+          {
+            type: 'p',
+            text: 'El episodio lo muestra con una fábrica de zapatos. Para producción, una venta es el par que salió de la fábrica. Para marketing, es el pedido solicitado. Para el área comercial, es la factura pagada. Son tres momentos distintos y los tres se llaman "venta".',
+          },
+          {
+            type: 'p',
+            text: 'Cuando las áreas funcionan como engranajes sueltos, eso se paga en clientes y ventas perdidas. Y cuando el mapa de cómo encaja todo vive en la cabeza de una persona, los proyectos mueren con ella.',
+          },
+        ],
+      },
+      {
+        heading: 'Qué es la ontología de una empresa',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Es el mapa que define qué existe en tu organización, cómo se relacionan sus piezas y qué reglas usan las personas, y la IA, para decidir. Se definen los objetos, sus propiedades y sus relaciones, y después las acciones y cómo se verifican. Funciona como una copia del proceso que permite ver qué funciona y qué no.',
+          },
+          {
+            type: 'p',
+            text: 'Una forma simple de verlo: el modelo de IA es el que habla, y la ontología son las reglas que dicen qué es verdad dentro de tu empresa. Sin tus términos, la IA genera ruido. Por eso no alcanza con cargar todos los documentos en un buscador: le faltan las relaciones entre un documento y otro, entre un concepto y otro. La IA no necesita más datos, necesita significado.',
+          },
+          {
+            type: 'p',
+            text: 'Gerardo Riarte lo complementa con la capa de criterio: cómo se extrae el conocimiento de quien lleva más tiempo en la empresa. La ontología dice qué hacer; el criterio alimenta cómo hacerlo.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se empieza por la herramienta o por los datos, y no por lo que hay que resolver.',
+              'Se carga el problema completo en la IA y se le pide que lo resuelva.',
+              'Se cambia de modelo cada semana y nunca se profundiza.',
+              'Se deja la tarea en manos del área de tecnología o de un experto externo que no conoce el negocio.',
+              'Un área diseña algo sin preguntarle a otra si lo puede cumplir. Ventas promete un volumen que operaciones no puede fabricar y se rompe el proceso.',
+              'Se acumulan cosas sin validar, duplicadas y con parches.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Se empieza por la empresa, no por los datos: el significado de cada dato lo da la ontología. Mauricio Pardo propone estos pasos:',
+          },
+          {
+            type: 'steps',
+            items: [
+              { label: '1. Elegir un problema', text: 'Uno solo. No se puede resolver todo a la vez.' },
+              { label: '2. Definir la decisión', text: 'Qué decisión concreta hay que tomar.' },
+              { label: '3. Ver quién interviene', text: 'Operaciones, ventas, compras, mercadeo.' },
+              { label: '4. Mapear las relaciones', text: 'Cómo se conecta cada área en esa decisión.' },
+              { label: '5. Definir acciones y conflictos', text: 'Qué hace cada uno y dónde chocan las áreas.' },
+              { label: '6. Conectar datos y modelo', text: 'Recién ahí se suman los datos reales y la IA, y se prueba con casos reales.' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La mayoría de las empresas arranca por el último paso. Y el punto más delicado no es técnico: es que la gente acepte el cambio.',
+          },
+        ],
+      },
+    ],
+    question: 'Si le preguntas hoy a tres áreas de tu empresa cuánto vendieron el mes pasado, ¿te darían la misma cifra?',
+    faq: [
+      {
+        q: '¿Qué es la ontología empresarial?',
+        a: 'Es el mapa que define qué existe en tu empresa, cómo se relacionan sus piezas y qué reglas se usan para decidir. Le da a cada dato un significado común para todas las áreas.',
+      },
+      {
+        q: '¿Por qué cada área da cifras distintas?',
+        a: 'Porque usan la misma palabra para momentos distintos. Una venta puede ser el producto despachado, el pedido recibido o la factura pagada. Sin una definición común, cada área cuenta a su manera.',
+      },
+      {
+        q: '¿Alcanza con cargar mis documentos a una herramienta de IA?',
+        a: 'Es la mitad del camino. La herramienta encuentra documentos, pero no entiende cómo se relacionan ni qué reglas usa tu empresa. Para eso hace falta definir la ontología.',
+      },
+      {
+        q: '¿Por dónde empiezo?',
+        a: 'Por un solo problema y la decisión concreta que hay que tomar. Después se ve quién interviene, cómo se relacionan las áreas y dónde chocan. Los datos y la IA vienen al final.',
+      },
+    ],
+    cta: {
+      title: '¿Tus áreas hablan el mismo idioma?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira, qué reglas aplica y cómo se conecta con las demás. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
+    slug: 'quien-traduce-mi-operacion-para-que-la-ia-funcione',
+    area: 'ia',
+    title: '¿Quién traduce mi operación para que la IA funcione?',
+    description:
+      'Comprar licencias de IA no basta: alguien tiene que entender el negocio, ordenar el proceso y quedarse hasta que funcione. Qué perfil es y cómo trabajar.',
+    summary: [
+      'Muchas empresas compran licencias de IA y pagan herramientas, pero nada cambia en la operación.',
+      'La herramienta sola no resuelve: hace falta alguien que entienda el negocio, saque el conocimiento de quien lo tiene, ordene el proceso y construya hasta que funcione.',
+      'Gerardo Riarte y Mauricio Pardo explican ese rol, qué perfil necesita y las piezas de un proyecto que no se muera en el piloto.',
+    ],
+    episode: {
+      label: 'MultiAsking EP01',
+      title: '95% de las empresas no tienen documentado sus procesos',
+      youtubeId: 'p_Fcsx1TtH0',
+      uploadDate: '2026-10-25',
+      duration: 'PT59M5S',
+      durationLabel: '59 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+    },
+    datePublished: '2026-12-15',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'El conocimiento que hace funcionar una empresa suele estar en la cabeza de quien lleva muchos años en ella. Es un procedimiento que nadie escribió. Cuando la empresa quiere sumar IA, compra licencias, paga herramientas y espera resultados, pero ese conocimiento sigue sin estar en ningún lado.',
+          },
+          {
+            type: 'p',
+            text: 'La IA potencia lo que ya tienes. Si tienes desorden, potencia el desorden. Por eso hace falta alguien que traduzca la operación: que extraiga ese conocimiento, lo ordene y lo lleve a un sistema que la IA pueda usar. En el episodio ese rol se llama ingeniero desplegado en el cliente, o FDE por su sigla en inglés.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se salta de herramienta en herramienta sin preguntar primero cuál es el dolor.',
+              'Cada persona crea sus propios agentes y automatizaciones, y nada se conecta.',
+              'Se pone a un perfil muy técnico que no entiende la lógica del negocio. El proyecto muere.',
+              'Se usa IA donde bastaba con ordenar el proceso, o un modelo enorme para una tarea chica.',
+              'Se confunde al que sabe ejecutar el proceso con el dueño del proceso, que tiene que documentarlo, explicarlo y transferirlo.',
+              'Se oculta información "por confidencial" y al final quedan huecos.',
+              'Los pilotos no llegan a operar porque la gente no los usa.',
+              'No hay fechas ni métricas. El proyecto se vuelve paisaje y sigue consumiendo dinero.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Ese rol es estratégico, no operativo de tecnología. No tiene que ser un ingeniero: puede ser alguien que conoce muy bien la organización, junto a un equipo técnico. Para Gerardo Riarte es un equipo que reúne criterio de negocio y criterio de desarrollo. No debería ser un perfil junior, porque el criterio viene de la experiencia, y su responsabilidad es hacerse cargo del proceso, no de tareas sueltas.',
+          },
+          {
+            type: 'p',
+            text: 'Antes de arrancar, dos preguntas: qué necesitas resolver y qué volumen tiene. Si la tarea ahorra tiempo o dinero a escala, es un proyecto. Si es algo que pasa cada tanto, ordena el proceso y listo. El episodio propone cuatro piezas para el proyecto:',
+          },
+          {
+            type: 'steps',
+            items: [
+              { label: 'Diagnóstico y línea base', text: 'El proceso mapeado y una métrica de partida.' },
+              { label: 'Construcción en equipo', text: 'Versiones que se puedan usar, probadas con casos reales.' },
+              { label: 'Producción acotada', text: 'Usuarios reales y registro de las excepciones.' },
+              { label: 'Medición y decisión', text: 'Escalar, ajustar o cerrar el proyecto.' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Gerardo suma dos condiciones: un dueño con compromiso de la dirección, que baje la línea a quien ejecuta, y fechas. Sin fecha, el proyecto muere. Y una advertencia: lo que se hizo mal durante años no se arregla en un mes. La disposición de las personas pesa tanto como la tecnología.',
+          },
+        ],
+      },
+    ],
+    question: 'En tu empresa, ¿quién entiende a la vez cómo funciona el negocio y qué puede hacer la IA con él?',
+    faq: [
+      {
+        q: '¿Qué es un FDE?',
+        a: 'Es la persona o el equipo que entiende el negocio, ordena el proceso y construye con IA dentro de la empresa hasta que la solución funciona. Une criterio de negocio con criterio técnico.',
+      },
+      {
+        q: '¿Tiene que ser un ingeniero?',
+        a: 'No necesariamente. Puede ser alguien que conoce muy bien la organización, trabajando con un equipo técnico. Un perfil técnico que no entiende la lógica del negocio suele llevar el proyecto al fracaso.',
+      },
+      {
+        q: '¿Toda necesidad de la empresa requiere IA?',
+        a: 'No. A veces basta con ordenar el proceso. La IA tiene sentido cuando la tarea tiene volumen y el ahorro de tiempo o dinero es a escala.',
+      },
+      {
+        q: '¿Cómo evito que un piloto de IA se quede en piloto?',
+        a: 'Con un dueño del proceso, compromiso de la dirección, una métrica de partida, fechas y una decisión al final: escalar, ajustar o cerrar.',
+      },
+    ],
+    cta: {
+      title: '¿Quién conoce cómo decide tu empresa?',
       text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira, qué reglas aplica y qué depende hoy de una sola cabeza. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
     },
   },
