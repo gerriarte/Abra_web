@@ -24,7 +24,9 @@ export default function Footer() {
               className="h-8 w-auto opacity-100"
             />
             <p className="text-sm text-text-secondary max-w-xs font-light leading-relaxed">
-              Strategic Digital Engineering. Construimos sistemas de crecimiento y los productos que los hacen posibles.
+              {isEnglish
+                ? 'AI executes, judgment decides. A judgment and applied AI consultancy for Latin American companies.'
+                : 'La IA ejecuta, el criterio decide. Consultora de criterio e IA aplicada para empresas de América Latina.'}
             </p>
             <div className="flex gap-4 pt-4">
               {/* TODO(ger): confirmar las URLs reales; linkedin.com/company/abra e instagram.com/abra parecen placeholders. */}
@@ -50,7 +52,7 @@ export default function Footer() {
           {/* Locations */}
           <div>
             <h3 className="text-[10px] font-bold text-text-primary mb-6 tracking-[0.3em] uppercase">
-              Operamos desde
+              {isEnglish ? 'Based in' : 'Operamos desde'}
             </h3>
             <div className="space-y-4">
               <div className="flex items-center gap-3 group">
@@ -70,12 +72,12 @@ export default function Footer() {
               Newsletter
             </h3>
             <p className="text-xs text-white/60 font-light mb-4">
-              Insights sobre Growth, IA e Ingeniería.
+              {isEnglish ? 'Insights on judgment, AI and growth.' : 'Ideas sobre criterio, IA y growth.'}
             </p>
             <div className="flex border-b border-white/10 pb-2">
               <input
                 type="email"
-                placeholder="tu@email.com"
+                placeholder={isEnglish ? 'you@email.com' : 'tu@email.com'}
                 aria-label={isEnglish ? "Email" : "Correo electrónico"}
                 className="bg-transparent border-none text-xs text-text-primary focus:outline-none w-full font-light"
               />
@@ -96,9 +98,15 @@ export default function Footer() {
         {/* Copyright */}
         <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-[10px] text-white/60 font-light uppercase tracking-widest">
-            © {new Date().getFullYear()} A:BRA — Strategic Digital Engineering
+            © {new Date().getFullYear()} A:BRA Latam
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <Link
+              href={`/${locale}/sobre-abra`}
+              className="link-underline text-[10px] text-white/60 hover:text-primary transition-colors uppercase tracking-widest font-light"
+            >
+              {isEnglish ? 'A:BRA on one page' : 'A:BRA en una página'}
+            </Link>
             <Link
               href={`/${locale}/privacy`}
               className="link-underline text-[10px] text-white/60 hover:text-primary transition-colors uppercase tracking-widest font-light"

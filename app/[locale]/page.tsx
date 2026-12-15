@@ -20,7 +20,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const t = await getTranslations({ locale, namespace: 'home.services' });
   const services = t.raw('items') as { title: string; body: string }[];
-  const serviceSchemas = services.map((service) => generateServiceSchema(service.title, service.body));
+  const serviceSchemas = services.map((service) =>
+    generateServiceSchema(service.title, service.body, { url: `/${locale}` })
+  );
 
   return (
     <>

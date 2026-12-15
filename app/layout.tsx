@@ -12,13 +12,13 @@ import { GoogleTagManagerNoscript } from "@/components/analytics/GoogleTagManage
 import GTMDebug from "@/components/analytics/GTMDebug";
 import { generateSEOMetadata } from "@/lib/utils/seo";
 import JsonLd from "@/components/seo/JsonLd";
-import { generateOrganizationSchema, generateWebSiteSchema, generateLocalBusinessSchemas } from "@/lib/utils/seo";
+import { generateOrganizationSchema, generateWebSiteSchema, generateFounderSchema } from "@/lib/utils/seo";
 
 export const metadata: Metadata = {
   ...generateSEOMetadata({
-    title: "A:BRA | Growth Marketing + IA Studio en Bogotá y Buenos Aires",
-    description: "Studio híbrido que combina growth, IA y desarrollo de producto. Construimos sistemas de crecimiento y los productos que los hacen posibles.",
-    keywords: ["agencia growth marketing", "IA aplicada", "desarrollo de producto", "growth engineering", "A:BRA Loop", "Bogotá", "Buenos Aires"],
+    title: "A:BRA Latam | Consultora de criterio e IA aplicada",
+    description: "Consultora de criterio e IA aplicada para empresas de América Latina. Te ayudamos a decidir dónde usar IA y a construirla con el criterio de tu mejor gente.",
+    keywords: ["implementar IA en empresas", "consultoría de IA", "diagnóstico de IA", "IA aplicada", "growth marketing", "Bogotá", "Buenos Aires"],
     type: "website",
     locale: "es",
   }),
@@ -43,9 +43,9 @@ export default function RootLayout({
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-56J4SKMV';
 
   return (
-    <html lang="en" suppressHydrationWarning className={`overflow-x-hidden ${inter.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`overflow-x-hidden ${inter.variable}`}>
       <body className="antialiased overflow-x-hidden" suppressHydrationWarning>
-        <JsonLd data={[generateOrganizationSchema(), generateWebSiteSchema(), ...generateLocalBusinessSchemas()]} />
+        <JsonLd data={[generateOrganizationSchema(), generateWebSiteSchema(), generateFounderSchema()]} />
         {/* Google Tag Manager (noscript) - Debe estar inmediatamente después del body */}
         <GoogleTagManagerNoscript gtmId={gtmId} />
         {/* Inicializar dataLayer antes de GTM */}

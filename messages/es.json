@@ -48,7 +48,7 @@
       "availabilityTitle": "¿Cuándo te viene bien hablar?",
       "step": "Paso {current} de {total}",
       "serviceOptions": [
-        "Diagnóstico gratuito",
+        "Conversación inicial (30 min)",
         "Sprint de criterio",
         "Herramientas con IA",
         "Acompañamiento mensual"
@@ -625,14 +625,14 @@
   },
   "home": {
     "meta": {
-      "title": "A:BRA — Estrategia, desarrollo y data con IA aplicada",
-      "description": "Estrategia, desarrollo y data con IA aplicada. Studio híbrido de growth e ingeniería: lo que recomendamos, primero lo validamos en nuestros propios productos."
+      "title": "A:BRA Latam — La IA ejecuta, el criterio decide",
+      "description": "Consultora de criterio e IA aplicada para empresas de América Latina. Ordenamos cómo decide tu empresa y después construimos la IA que lo aplica. Empieza con un diagnóstico de 5 días."
     },
     "hero": {
       "eyebrow": "Consultoría de criterio + construcción con IA",
       "title": "Ordenamos cómo decide tu empresa. <muted>Después construimos la IA que lo aplica.</muted>",
       "lead": "Trabajamos con empresas donde las decisiones importantes dependen de dos o tres personas. Escribimos ese criterio con tu equipo y lo convertimos en herramientas que lo aplican todos los días.",
-      "ctaPrimary": "Agendar diagnóstico gratuito",
+      "ctaPrimary": "Agendar conversación de 30 min",
       "ctaSecondary": "Hacer el autodiagnóstico (5 min)",
       "capabilities": [
         "Insight",
@@ -864,7 +864,7 @@
   "servicesPage": {
     "meta": {
       "title": "Servicios · A:BRA",
-      "description": "Cuatro etapas de un mismo método: diagnóstico, sprint de criterio, herramientas con IA y acompañamiento mensual."
+      "description": "Cuatro etapas de un mismo método: conversación inicial, sprint de criterio, herramientas con IA y acompañamiento mensual."
     },
     "hero": {
       "title": "Servicios",
@@ -878,8 +878,8 @@
     },
     "stages": [
       {
-        "name": "Diagnóstico gratuito",
-        "what": "Una llamada de 30 minutos, después del autodiagnóstico online.",
+        "name": "Conversación inicial",
+        "what": "Una llamada de 30 minutos, sin costo, después del autodiagnóstico online, para ver si aplica.",
         "for": "Para quien siente que la IA no rinde y no sabe por qué.",
         "receive": [
           "En qué nivel está la decisión que te preocupa y si conviene un sprint."
@@ -917,7 +917,7 @@
         "duration": "Mensual"
       }
     ],
-    "cta": "Agendar diagnóstico",
+    "cta": "Agendar conversación",
     "training": {
       "title": "Formación en IA",
       "body": "Talleres y charlas de IA aplicada para líderes y equipos.",
@@ -964,7 +964,7 @@
     },
     "closing": {
       "title": "Empieza por una decisión",
-      "ctaDiagnostic": "Agendar diagnóstico gratuito",
+      "ctaDiagnostic": "Agendar conversación de 30 min",
       "ctaAssessment": "Hacer el autodiagnóstico"
     }
   }
