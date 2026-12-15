@@ -10,6 +10,11 @@
 - [Gerardo Riarte, fundador](https://www.abralatam.com/es/gerardo-riarte)
 - [Libro: La IA ejecuta, el criterio decide](https://www.abralatam.com/es/libro)
 
+## Cápsulas
+Problemas de empresa explicados a partir del podcast MultiAsking, con video, resumen y preguntas frecuentes.
+- [Índice de cápsulas](https://www.abralatam.com/es/capsulas)
+- [¿Qué se lleva tu mejor empleado si renuncia mañana?](https://www.abralatam.com/es/capsulas/que-se-lleva-tu-mejor-empleado-si-renuncia): conocimiento tácito, procesos vivos y onboarding
+
 ## In English
 - [A:BRA Latam on one page](https://www.abralatam.com/en/sobre-abra)
 - [Judgment Audit](https://www.abralatam.com/en/judgment-audit)
