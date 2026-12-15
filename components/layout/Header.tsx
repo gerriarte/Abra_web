@@ -20,6 +20,7 @@ export default function Header() {
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,6 +59,16 @@ export default function Header() {
     };
   }, []);
 
+  // Cierra el menú mobile con Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   const toggleLanguage = () => {
     const newLocale = locale === 'en' ? 'es' : 'en';
     // Las secciones que existen solo en español no tienen versión en inglés:
@@ -76,11 +87,15 @@ export default function Header() {
     return null;
   }
 
+  const closeMenu = () => setMenuOpen(false);
+  const openMenuLabel = locale === 'es' ? 'Abrir menú' : 'Open menu';
+  const closeMenuLabel = locale === 'es' ? 'Cerrar menú' : 'Close menu';
+
   const isServicesActive = activeSection === 'services' || pathname === `/${locale}/judgment-audit`;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${scrolled || menuOpen
           ? 'bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
           : 'bg-transparent'
         }`}
@@ -183,8 +198,70 @@ export default function Header() {
             >
               {t('schedule')}
             </a>
+
+            {/* Botón del menú mobile */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? closeMenuLabel : openMenuLabel}
+              className="md:hidden -mr-2 ml-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-text-primary hover:bg-white/[0.06]"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
+
+        {/* Menú mobile */}
+        {menuOpen ? (
+          <div id="mobile-menu" className="md:hidden border-t border-white/10 pb-6 pt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto">
+            <ul className="flex flex-col">
+              <MobileLink href={`/${locale}#problem`} label={t('problem')} onNavigate={closeMenu} />
+              <MobileLink href={`/${locale}#services`} label={t('services')} onNavigate={closeMenu} />
+              {locale === 'es' ? (
+                <MobileLink href="/es/servicios" label={t('allServices')} onNavigate={closeMenu} nested active={pathname === '/es/servicios'} />
+              ) : null}
+              <MobileLink
+                href={`/${locale}/judgment-audit`}
+                label={t('judgmentAudit')}
+                onNavigate={closeMenu}
+                nested
+                active={pathname === `/${locale}/judgment-audit`}
+              />
+              <MobileLink href={`/${locale}#method`} label={t('method')} onNavigate={closeMenu} />
+              <MobileLink href={`/${locale}/cases`} label={t('cases')} onNavigate={closeMenu} active={pathname === `/${locale}/cases`} />
+              {locale === 'es' ? (
+                <MobileLink href="/es/capsulas" label="Cápsulas" onNavigate={closeMenu} active={pathname.startsWith('/es/capsulas')} />
+              ) : null}
+              <MobileLink href={`/${locale}/sobre-abra`} label={t('about')} onNavigate={closeMenu} active={pathname === `/${locale}/sobre-abra`} />
+            </ul>
+            <div className="mt-6 flex flex-col gap-3">
+              <Link
+                href={`/${locale}#contact`}
+                onClick={closeMenu}
+                className="rounded-full border border-white/10 px-6 py-3 text-center text-xs font-medium text-text-primary hover:bg-white hover:text-background"
+              >
+                {t('contact')}
+              </Link>
+              <a
+                href={CAL_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="rounded-full bg-white px-6 py-3 text-center text-xs font-medium text-background hover:bg-white/90"
+              >
+                {t('schedule')}
+              </a>
+            </div>
+          </div>
+        ) : null}
       </nav>
     </header>
 
@@ -212,5 +289,34 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
       <span className="relative z-[1]">{label}</span>
       <NavUnderline active={active} />
     </Link>
+  );
+}
+
+function MobileLink({
+  href,
+  label,
+  onNavigate,
+  active = false,
+  nested = false,
+}: {
+  href: string;
+  label: string;
+  onNavigate: () => void;
+  active?: boolean;
+  nested?: boolean;
+}) {
+  return (
+    <li>
+      <Link
+        href={href}
+        onClick={onNavigate}
+        aria-current={active ? 'page' : undefined}
+        className={`block py-3 ${nested ? 'pl-4 text-[11px]' : 'text-xs'} font-light tracking-[0.2em] uppercase transition-colors ${
+          active ? 'text-aqua' : 'text-white/70 hover:text-text-primary'
+        }`}
+      >
+        {label}
+      </Link>
+    </li>
   );
 }
