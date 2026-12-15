@@ -430,13 +430,13 @@
   },
   "home": {
     "meta": {
-      "title": "A:BRA — Strategy, development and data with applied AI",
-      "description": "Strategy, development and data with applied AI. A hybrid growth and engineering studio: what we recommend, we first validate in our own products."
+      "title": "A:BRA Latam — AI executes, judgment decides",
+      "description": "A judgment and applied AI consultancy for Latin American companies. We map how your company decides, then build the AI that applies it. Start with a 5-day assessment."
     },
     "hero": {
-      "eyebrow": "Agency · Studio · AI Lab",
-      "title": "We build growth systems. <muted>And the products that make them possible.</muted>",
-      "lead": "Strategy, development and data with applied AI, for companies that want to grow with judgment, not intuition.",
+      "eyebrow": "Judgment consulting + AI building",
+      "title": "We map how your company decides. <muted>Then we build the AI that applies it.</muted>",
+      "lead": "We work with companies where the important decisions depend on two or three people. We write that judgment down with your team and turn it into tools that apply it every day.",
       "ctaPrimary": "Let's talk about your project",
       "ctaSecondary": "Start with a Judgment Audit",
       "capabilities": [

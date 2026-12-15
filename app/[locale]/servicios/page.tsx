@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     type: 'website',
     locale,
     url: '/es/servicios',
+    availableLocales: ['es'],
   });
 }
 

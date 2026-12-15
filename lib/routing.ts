@@ -3,7 +3,7 @@ import { locales } from './i18n/config';
 
 export const routing = defineRouting({
   locales,
-  defaultLocale: 'en',
+  defaultLocale: 'es',
   localePrefix: 'always' // Always show locale in URL
 });
 

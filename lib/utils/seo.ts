@@ -1,12 +1,25 @@
 import { Metadata } from 'next';
-import { locales } from '@/lib/i18n/config';
+import { defaultLocale, locales, type Locale } from '@/lib/i18n/config';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.abralatam.com';
-const siteName = 'A:BRA';
+const siteName = 'A:BRA Latam';
+const organizationId = `${siteUrl}/#organization`;
+const founderId = `${siteUrl}/#gerardo-riarte`;
 const defaultDescription = {
-  en: 'Hybrid studio combining growth, AI, and product development. We build growth systems and the products that make them possible. Discover the A:BRA Loop.',
-  es: 'Studio híbrido que combina growth, IA y desarrollo de producto. Construimos sistemas de crecimiento y los productos que los hacen posibles. Conocé el A:BRA Loop.',
+  en: 'A:BRA Latam is a judgment and applied AI consultancy for Latin American companies. We help you decide where AI pays off and build it with the judgment of your best people. AI executes, judgment decides.',
+  es: 'A:BRA Latam es una consultora de criterio e IA aplicada para empresas de América Latina. Te ayudamos a decidir dónde usar IA y a construirla con el criterio de tu mejor gente. La IA ejecuta, el criterio decide.',
 };
+
+/** Quita el prefijo de idioma de una ruta: '/es/cases' → '/cases', '/es' → ''. */
+function stripLocale(path: string): string {
+  for (const loc of locales) {
+    if (path === `/${loc}`) return '';
+    if (path.startsWith(`/${loc}/`)) return path.slice(loc.length + 1);
+  }
+  return path;
+}
+
+const ogLocale: Record<Locale, string> = { es: 'es_CO', en: 'en_US' };
 
 
 export interface SEOConfig {
@@ -19,6 +32,8 @@ export interface SEOConfig {
   locale?: string;
   noindex?: boolean;
   nofollow?: boolean;
+  /** Idiomas en los que existe la página. Por defecto, todos. */
+  availableLocales?: readonly Locale[];
 }
 
 /**
@@ -32,30 +47,31 @@ export function generateSEOMetadata(config: SEOConfig): Metadata {
     image,
     url,
     type = 'website',
-    locale = 'en',
+    locale = defaultLocale,
     noindex = false,
     nofollow = false,
+    availableLocales = locales,
   } = config;
 
-  const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+  const fullTitle = title.includes('A:BRA') ? title : `${title} | ${siteName}`;
   const metaDescription = description || defaultDescription[locale as 'en' | 'es'] || defaultDescription.en;
   const imageUrl = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : `${siteUrl}/abra.png`;
   const pageUrl = url ? (url.startsWith('http') ? url : `${siteUrl}${url}`) : siteUrl;
 
-  // Generar alternate links para hreflang
+  // hreflang: cada versión se declara a sí misma y a sus pares, más x-default
+  // apuntando al idioma por defecto (español). Sin url (layout raíz) se usa la home.
+  const basePath = url && !url.startsWith('http') ? stripLocale(url) : '';
+  const languages: Record<string, string> = {};
+  availableLocales.forEach((loc) => {
+    languages[loc] = `${siteUrl}/${loc}${basePath}`;
+  });
+  const xDefaultLocale = availableLocales.includes(defaultLocale) ? defaultLocale : availableLocales[0];
+  languages['x-default'] = `${siteUrl}/${xDefaultLocale}${basePath}`;
+
   const alternates: Metadata['alternates'] = {
     canonical: pageUrl,
-    languages: {},
+    languages: url ? languages : undefined,
   };
-
-  locales.forEach((loc) => {
-    if (loc !== locale) {
-      const altUrl = url 
-        ? url.replace(`/${locale}/`, `/${loc}/`).replace(`/${locale}`, `/${loc}`)
-        : `${siteUrl}/${loc}`;
-      alternates.languages![loc] = altUrl;
-    }
-  });
 
   const robots = [
     noindex ? 'noindex' : 'index',
@@ -83,7 +99,10 @@ export function generateSEOMetadata(config: SEOConfig): Metadata {
     alternates,
     openGraph: {
       type: type === 'article' ? 'article' : 'website',
-      locale: locale === 'es' ? 'es_ES' : 'en_US',
+      locale: ogLocale[locale as Locale] ?? ogLocale.es,
+      alternateLocale: availableLocales
+        .filter((loc) => loc !== locale)
+        .map((loc) => ogLocale[loc]),
       url: pageUrl,
       siteName,
       title: fullTitle,
@@ -119,26 +138,86 @@ export function generateSEOMetadata(config: SEOConfig): Metadata {
 }
 
 /**
- * Genera schema JSON-LD para Organization
+ * Genera schema JSON-LD para la organización (A:BRA Latam).
+ *
+ * sameAs queda vacío a propósito: los perfiles de LinkedIn e Instagram de la
+ * empresa todavía no están confirmados, y un sameAs a la cuenta equivocada
+ * confunde a buscadores y modelos sobre qué es A:BRA. Agregalos acá cuando los
+ * confirmes (LinkedIn company, Instagram, Google Business Profile).
  */
 export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'A:BRA',
-    alternateName: 'ABRA',
-    url: siteUrl,
+    '@type': 'ProfessionalService',
+    '@id': organizationId,
+    name: siteName,
+    alternateName: ['A:BRA', 'ABRA Latam', 'abralatam'],
+    url: `${siteUrl}/es`,
     logo: `${siteUrl}/abra.png`,
-    description: defaultDescription.en,
-    sameAs: [
-      'https://linkedin.com/company/abra',
-      'https://instagram.com/abra',
+    image: `${siteUrl}/abra.png`,
+    description: defaultDescription.es,
+    slogan: 'La IA ejecuta, el criterio decide.',
+    email: 'business@abralatam.com',
+    founder: { '@id': founderId },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bogotá',
+      addressRegion: 'Bogotá D.C.',
+      addressCountry: 'CO',
+    },
+    areaServed: [
+      { '@type': 'Country', name: 'Colombia' },
+      { '@type': 'Country', name: 'Argentina' },
+      { '@type': 'Place', name: 'Latinoamérica' },
     ],
+    knowsAbout: [
+      'Implementación de inteligencia artificial en empresas',
+      'Diagnóstico de procesos de decisión',
+      'Growth marketing',
+      'Automatización con IA',
+    ],
+    knowsLanguage: ['es', 'en'],
     contactPoint: {
       '@type': 'ContactPoint',
-      contactType: 'Customer Service',
-      availableLanguage: ['English', 'Spanish'],
+      contactType: 'sales',
+      email: 'business@abralatam.com',
+      availableLanguage: ['Spanish', 'English'],
     },
+  };
+}
+
+/**
+ * Genera schema JSON-LD para el fundador (Person).
+ */
+export function generateFounderSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': founderId,
+    name: 'Gerardo Riarte',
+    url: `${siteUrl}/es/gerardo-riarte`,
+    image: `${siteUrl}/Gerardo%20Riarte.webp`,
+    jobTitle: 'Fundador de A:BRA Latam',
+    worksFor: { '@id': organizationId },
+    nationality: { '@type': 'Country', name: 'Argentina' },
+    homeLocation: { '@type': 'Place', name: 'Bogotá, Colombia' },
+    knowsAbout: ['Growth marketing', 'Inteligencia artificial aplicada', 'Estrategia digital'],
+    sameAs: ['https://www.linkedin.com/in/gerardoriarte/'],
+  };
+}
+
+/**
+ * Genera schema JSON-LD para una página de preguntas frecuentes.
+ */
+export function generateFAQSchema(items: Array<{ question: string; answer: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
   };
 }
 
@@ -151,30 +230,44 @@ export function generateWebSiteSchema() {
     '@type': 'WebSite',
     name: siteName,
     url: siteUrl,
-    description: defaultDescription.en,
-    inLanguage: ['en', 'es'],
+    description: defaultDescription.es,
+    inLanguage: ['es', 'en'],
+    publisher: { '@id': organizationId },
   };
 }
 
 /**
  * Genera schema JSON-LD para Service
  */
-export function generateServiceSchema(serviceName: string, description: string) {
+export function generateServiceSchema(
+  serviceName: string,
+  description: string,
+  options: { url?: string; offers?: Array<{ name: string; price: string; priceCurrency: string }> } = {}
+) {
+  const serviceUrl = options.url
+    ? options.url.startsWith('http') ? options.url : `${siteUrl}${options.url}`
+    : siteUrl;
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    name: serviceName,
     serviceType: serviceName,
-    provider: {
-      '@type': 'Organization',
-      name: siteName,
-      url: siteUrl,
-    },
+    provider: { '@id': organizationId },
     description,
-    areaServed: 'Worldwide',
-    availableChannel: {
-      '@type': 'ServiceChannel',
-      serviceUrl: siteUrl,
-    },
+    areaServed: { '@type': 'Place', name: 'Latinoamérica' },
+    url: serviceUrl,
+    ...(options.offers && options.offers.length > 0
+      ? {
+          offers: options.offers.map((offer) => ({
+            '@type': 'Offer',
+            name: offer.name,
+            price: offer.price,
+            priceCurrency: offer.priceCurrency,
+            url: serviceUrl,
+          })),
+        }
+      : {}),
   };
 }
 
@@ -212,91 +305,13 @@ export function generateArticleSchema(config: {
     url: pageUrl,
     datePublished: datePublished || new Date().toISOString(),
     dateModified: dateModified || new Date().toISOString(),
-    author: {
-      '@type': 'Organization',
-      name: author,
-      url: siteUrl,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteName,
-      url: siteUrl,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteUrl}/abra.png`,
-      },
-    },
+    author: author === siteName ? { '@id': organizationId } : { '@type': 'Organization', name: author, url: siteUrl },
+    publisher: { '@id': organizationId },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': pageUrl,
     },
   };
-}
-
-/**
- * Genera schemas JSON-LD para las oficinas LocalBusiness (Bogotá y Buenos Aires)
- */
-export function generateLocalBusinessSchemas() {
-  const shared = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'A:BRA',
-    url: siteUrl,
-    image: `${siteUrl}/abra.png`,
-    description: defaultDescription.es,
-    priceRange: '$$',
-    areaServed: ['Colombia', 'Argentina', 'Latinoamérica'],
-    availableLanguage: ['Spanish', 'English'],
-    sameAs: [siteUrl],
-  };
-
-  return [
-    {
-      ...shared,
-      '@id': `${siteUrl}/#bogota`,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Bogotá',
-        addressRegion: 'Cundinamarca',
-        addressCountry: 'CO',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: 4.6097,
-        longitude: -74.0817,
-      },
-    },
-    {
-      ...shared,
-      '@id': `${siteUrl}/#buenos-aires`,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Buenos Aires',
-        addressRegion: 'Ciudad Autónoma de Buenos Aires',
-        addressCountry: 'AR',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: -34.6037,
-        longitude: -58.3816,
-      },
-    },
-    {
-      ...shared,
-      '@id': `${siteUrl}/#tucuman`,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'San Miguel de Tucumán',
-        addressRegion: 'Tucumán',
-        addressCountry: 'AR',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: -26.8083,
-        longitude: -65.2176,
-      },
-    },
-  ];
 }
 
 /**

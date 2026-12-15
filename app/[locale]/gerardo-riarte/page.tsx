@@ -1,5 +1,22 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { CAL_BOOKING_URL } from "@/lib/links";
+import { generateSEOMetadata } from "@/lib/utils/seo";
+
+// Página solo en español: /en/gerardo-riarte declara como canónica la versión /es.
+export function generateMetadata(): Metadata {
+  return generateSEOMetadata({
+    title: "Gerardo Riarte, fundador de A:BRA Latam",
+    description:
+      "Gerardo Riarte es el fundador de A:BRA Latam y autor de \"La IA ejecuta, el criterio decide\". Ayuda a empresas de América Latina a decidir dónde usar IA y a construirla con el criterio de su mejor gente.",
+    image: "/Gerardo%20Riarte.webp",
+    type: "website",
+    locale: "es",
+    url: "/es/gerardo-riarte",
+    availableLocales: ["es"],
+  });
+}
 
 export default function GerardoRiarteLandingPage() {
   return (
@@ -17,9 +34,9 @@ export default function GerardoRiarteLandingPage() {
             />
           </div>
           <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl">Gerardo Riarte</h1>
-          <p className="mt-3 text-lg font-medium text-white/90 sm:text-xl">Growth Marketing × IA Aplicada</p>
+          <p className="mt-3 text-lg font-medium text-white/90 sm:text-xl">Criterio × IA aplicada</p>
           <p className="mt-3 max-w-xl text-sm text-white/70 sm:text-base">
-            Ayudo a agencias y empresas a crecer sin que la operación las frene.
+            Ayudo a empresas a decidir dónde usar IA y a construirla con el criterio de su mejor gente.
           </p>
         </section>
 
@@ -61,37 +78,36 @@ export default function GerardoRiarteLandingPage() {
 
         <section className="py-10">
           <p className="text-base leading-relaxed text-white/80 sm:text-lg">
-            Fundador de A:BRA Latam, agencia de Growth Marketing en Bogotá con foco en IA aplicada.
-            Especialista en automatización, SEO, pauta y estrategia digital. Argentino convencido de que
-            LATAM tiene el mejor mercado para escalar con tecnología.
+            Fundador de A:BRA Latam, consultora de criterio e IA aplicada con sede en Bogotá. Vengo del
+            growth marketing (pauta, SEO, analítica y automatización) y hoy ayudo a empresas a ordenar cómo
+            deciden antes de automatizar. Autor de &ldquo;La IA ejecuta, el criterio decide&rdquo;. Argentino
+            convencido de que LATAM tiene el mejor mercado para escalar con tecnología.
           </p>
         </section>
 
         <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 py-8 sm:p-8">
           <h2 className="text-3xl font-semibold text-white sm:text-4xl">A:BRA Latam</h2>
           <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">
-            Agencia de Growth Marketing con foco en IA. Trabajamos con empresas que quieren escalar sin
-            depender de más headcount.
+            Consultora de criterio e IA aplicada. Ordenamos cómo decide tu empresa y después construimos
+            la IA que lo aplica.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2.5">
             <li className="rounded-full border border-white/20 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/90">
-              -&gt; Estrategia de crecimiento con IA
+              -&gt; Judgment Audit: diagnóstico de 5 días
             </li>
             <li className="rounded-full border border-white/20 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/90">
-              -&gt; Automatización de marketing
+              -&gt; Herramientas con IA
             </li>
             <li className="rounded-full border border-white/20 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/90">
-              -&gt; SEO + Pauta + Analítica
+              -&gt; Growth, SEO y automatización
             </li>
           </ul>
-          <a
-            href="https://abralatam.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/es"
             className="cta-primary mt-7 inline-block rounded-full bg-white px-6 py-3.5 text-base font-semibold text-[#020C17] hover:bg-white/90"
           >
-            -&gt; Ver agencia
-          </a>
+            -&gt; Conocer A:BRA
+          </Link>
         </section>
       </div>
       <footer className="pb-8 text-center text-xs text-white/40">© 2026 Gerardo Riarte</footer>

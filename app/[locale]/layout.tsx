@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t('title'),
     description: t('description'),
     keywords: isEnglish
-      ? ['digital agency', 'branding', 'web development', 'digital marketing', 'growth strategy', 'UX design', 'strategic consulting', 'B2B marketing']
-      : ['agencia digital', 'branding', 'desarrollo web', 'marketing digital', 'estrategia de crecimiento', 'diseño UX', 'consultoría estratégica', 'marketing B2B'],
+      ? ['AI consulting', 'AI implementation', 'AI readiness assessment', 'applied AI', 'decision making', 'growth marketing', 'Latin America']
+      : ['consultoría de IA', 'implementar IA en empresas', 'diagnóstico de IA', 'IA aplicada', 'criterio', 'growth marketing', 'Colombia'],
     type: 'website',
     locale,
     url: `/${locale}`,
