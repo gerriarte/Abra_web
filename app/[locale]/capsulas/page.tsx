@@ -3,18 +3,18 @@ import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/seo/JsonLd';
 import CapsulasIndex, { type CapsulaCard } from '@/components/capsulas/CapsulasIndex';
-import { CAPSULAS, CAPSULA_AREAS, type CapsulaArea, youtubeThumbnail } from '@/data/capsulas';
+import { CAPSULAS, CAPSULA_AREAS, type CapsulaArea, readingMinutes, youtubeThumbnail } from '@/data/capsulas';
 import { generateBreadcrumbSchema, generateSEOMetadata } from '@/lib/utils/seo';
 
 /**
- * Índice de cápsulas (solo en español). Cada cápsula es un problema de empresa
- * explicado a partir de un episodio del podcast MultiAsking.
+ * Índice de cápsulas (solo en español). Cada cápsula es un problema de empresa;
+ * la mayoría parte de un episodio del podcast MultiAsking y algunas no tienen video.
  */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.abralatam.com';
 const TITLE = 'Cápsulas: problemas de empresa, leídos con criterio';
 const DESCRIPTION =
-  'Problemas reales de empresas explicados a partir del podcast MultiAsking: qué suele salir mal y cómo leerlos con criterio antes de sumar IA.';
+  'Problemas reales de empresas, muchos a partir del podcast MultiAsking: qué suele salir mal y cómo leerlos con criterio antes de sumar IA.';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -44,9 +44,10 @@ export default async function CapsulasPage({ params }: Props) {
     areaLabel: CAPSULA_AREAS[c.area],
     title: c.title,
     lead: c.summary[0],
-    episodeLabel: c.episode.label,
-    durationLabel: c.episode.durationLabel,
-    thumbnail: youtubeThumbnail(c.episode.youtubeId),
+    meta: c.episode
+      ? `${c.episode.label} · ${c.episode.durationLabel}`
+      : `Lectura de ${readingMinutes(c)} min`,
+    thumbnail: c.episode ? youtubeThumbnail(c.episode.youtubeId) : undefined,
   }));
 
   // Solo se muestran como filtro las áreas que ya tienen al menos una cápsula.
@@ -91,8 +92,8 @@ export default async function CapsulasPage({ params }: Props) {
             Problemas de empresa, leídos con criterio
           </h1>
           <p className="mt-6 text-sm font-light leading-relaxed text-text-secondary md:text-base">
-            Cada cápsula toma un episodio del podcast MultiAsking y lo ordena alrededor de un problema concreto: qué
-            pasa, qué suele salir mal y cómo lo leemos antes de sumar IA.
+            Cada cápsula ordena un problema concreto de empresa, casi siempre a partir de un episodio del podcast
+            MultiAsking: qué pasa, qué suele salir mal y cómo lo leemos antes de sumar IA.
           </p>
         </header>
 

@@ -1,10 +1,12 @@
 /**
- * Cápsulas: artículos armados alrededor de un problema de empresa, a partir de
- * un episodio del podcast MultiAsking (youtube.com/@MultiAsking-podcast).
+ * Cápsulas: artículos armados alrededor de un problema de empresa. La mayoría
+ * parte de un episodio del podcast MultiAsking (youtube.com/@MultiAsking-podcast);
+ * otras son marcos propios de A:BRA y no tienen video (sin `episode`).
  *
  * Reglas de contenido:
- * - El cuerpo sale solo de lo que se dice en el episodio. Sin citas, cifras ni
- *   clientes inventados. Un dato externo solo si está verificado y con fuente.
+ * - Si hay episodio, el cuerpo sale solo de lo que se dice en él. Sin citas,
+ *   cifras ni clientes inventados. Un dato externo solo si está verificado y
+ *   con fuente.
  * - No se nombran marcas ni clientes.
  * - El título es el problema como lo diría un gerente, no el título del video.
  * - Solo en español por ahora: viven en /es/capsulas.
@@ -40,7 +42,8 @@ export interface Capsula {
   description: string;
   /** Tres líneas para quien no le da play al video. */
   summary: [string, string, string];
-  episode: {
+  /** Episodio de MultiAsking. Opcional: las cápsulas sin video no lo llevan. */
+  episode?: {
     label: string;
     title: string;
     youtubeId: string;
@@ -66,6 +69,159 @@ export interface Capsula {
 }
 
 export const CAPSULAS: Capsula[] = [
+  {
+    slug: 'por-que-dos-gerentes-deciden-distinto-ante-el-mismo-caso',
+    area: 'operaciones',
+    title: '¿Por qué dos gerentes deciden distinto ante el mismo caso?',
+    description:
+      'Un vendedor da descuento y otro no. Uno carga el CRM y otro no. Cuatro pilares para revisar el criterio de tu empresa y ver si todos deciden igual.',
+    summary: [
+      'Dos vendedores atienden al mismo tipo de cliente. Uno da descuento para cerrar y el otro no. Uno carga la oportunidad en el CRM y el otro espera a tenerla segura.',
+      'Cada uno tiene su lógica. El problema es que la empresa nunca dijo cuál es la suya, y el resultado depende de quién atiende.',
+      'Esta cápsula propone cuatro pilares para revisar el criterio de tu empresa y una prueba simple para ver si todos deciden igual.',
+    ],
+    datePublished: '2026-12-16',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cuando la empresa es chica, el dueño decide casi todo y hay un solo criterio: el suyo. Cuando crece, esas decisiones pasan a gerentes, vendedores y coordinadores. Cada uno llega con su experiencia y su forma de ver el negocio.',
+          },
+          {
+            type: 'p',
+            text: 'Ahí empiezan las diferencias. Un vendedor regala el envío para cerrar y otro nunca lo hace. Un gerente quiere poner el presupuesto del año en ferias y otro en pauta digital. En el CRM, una persona registra cada contacto y otra solo a los que ya compraron. Desde afuera parece que la empresa tiene una forma de trabajar. Adentro tiene varias.',
+          },
+          {
+            type: 'p',
+            text: 'El cliente no va a comparar. Si le dicen que no, no pregunta de nuevo en otra sucursal: se va con la competencia. Por eso el costo casi nunca aparece en un reporte. No queda como una venta perdida. Simplemente la venta no pasa.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando se mide, la diferencia suele ser más grande de lo que se cree. En una aseguradora, distintos empleados calcularon el precio de pólizas idénticas y la diferencia mediana entre ellos fue de 55%. En una encuesta a 828 ejecutivos de varias industrias, la diferencia que esperaban era de 10%. Daniel Kahneman y sus coautores llaman a esto ruido: decisiones que deberían salir iguales y salen distintas según quién las toma.',
+          },
+        ],
+      },
+      {
+        heading: 'Los cuatro pilares del criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'En A:BRA miramos el criterio de una empresa en cuatro lugares. Son las decisiones que más se repiten y las que más plata mueven.',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Cómo se vende',
+                text: 'A qué cliente se le dedica tiempo, cuándo se da un descuento, qué se promete en plazos y cuándo se suelta una oportunidad que no avanza.',
+              },
+              {
+                label: '2. Cómo se registra',
+                text: 'Qué se carga en el CRM, cuándo un contacto pasa a ser oportunidad y cuándo se da por perdida. Si cada persona lo hace a su manera, los reportes no sirven para decidir.',
+              },
+              {
+                label: '3. Dónde se invierte',
+                text: 'Qué campaña sale el próximo año, en qué canales va el presupuesto y con qué número se decide si algo funcionó.',
+              },
+              {
+                label: '4. Cómo se atiende',
+                text: 'Qué excepciones se aceptan, a qué cliente se le da prioridad y quién puede decir que sí cuando algo se sale de la regla.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En los cuatro la pregunta es la misma: si dos personas de tu equipo tienen el mismo caso, ¿deciden lo mismo y por las mismas razones?',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se da por hecho que todos venden igual porque tienen el mismo producto y la misma lista de precios.',
+              'Cada persona llena el CRM a su estilo, y después se toman decisiones con reportes que mezclan criterios distintos.',
+              'El plan del año siguiente lo define quien habla más fuerte en la reunión.',
+              'Se discute en grupo antes de que cada uno diga lo que piensa, y la opinión del jefe arrastra al resto.',
+              'Se corrige con una regla rígida para todo. La gente la cumple en el papel y le da la vuelta en la práctica.',
+              'Se conecta una IA al historial de la empresa. Si el historial mezcla criterios, la IA aprende esa mezcla.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'No hace falta un proyecto grande para saber dónde está tu empresa. Alcanza con una prueba de una tarde:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Elige una decisión',
+                text: 'Una de uno de los cuatro pilares. Por ejemplo, si a un cliente nuevo se le da descuento en la primera compra.',
+              },
+              {
+                label: '2. Arma cinco casos reales',
+                text: 'Casos que ya pasaron, con la información que había en ese momento, sin decir qué se decidió.',
+              },
+              {
+                label: '3. Pide respuestas por separado',
+                text: 'Que tres personas que toman esa decisión respondan cada caso sin hablar entre ellas y escriban por qué.',
+              },
+              {
+                label: '4. Compara',
+                text: 'Si coinciden, ese criterio ya es de la empresa. Si no, encontraste algo que hoy depende de quién atiende.',
+              },
+              {
+                label: '5. Escribe la regla',
+                text: 'Qué se mira, en qué orden y quién decide cuando el caso no es claro. Después, pruébala con casos nuevos.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La idea tampoco es que todos piensen igual. Si alguien decide distinto, que sea por una razón que la empresa conoce y acepta. Con esa regla escrita, la IA puede ayudar a aplicarla en cada caso. Sin ella, solo repite la mezcla más rápido. En A:BRA lo decimos así: la IA ejecuta, el criterio decide.',
+          },
+        ],
+      },
+    ],
+    question: 'Si le das el mismo cliente a dos vendedores de tu equipo, ¿le ofrecerían lo mismo?',
+    faq: [
+      {
+        q: '¿Qué es el criterio de una empresa?',
+        a: 'Es la forma en que la empresa decide en las situaciones que se repiten: a quién venderle, qué registrar, dónde invertir y qué excepciones aceptar. Cuando no está escrito, cada persona aplica el suyo.',
+      },
+      {
+        q: '¿Cómo sé si en mi empresa cada uno decide distinto?',
+        a: 'Toma casos reales que ya pasaron y pide a tres personas que los resuelvan por separado. Si las respuestas cambian mucho, la decisión depende de quién la toma.',
+      },
+      {
+        q: '¿La solución es poner más reglas?',
+        a: 'No siempre. Una regla rígida para todo se cumple en el papel y se esquiva en la práctica. Funciona mejor definir qué se mira y quién decide los casos que no son claros.',
+      },
+      {
+        q: '¿Qué tiene que ver esto con la IA?',
+        a: 'La IA aprende de lo que la empresa ya hizo. Si cada persona decidió distinto, la IA repite esa mezcla. Primero se ordena el criterio y después se suma la herramienta.',
+      },
+    ],
+    sources: [
+      {
+        label: 'strategy+business: How noisy is your company? (2021), sobre Noise, de Kahneman, Sibony y Sunstein',
+        url: 'https://www.strategy-business.com/article/How-noisy-is-your-company',
+      },
+    ],
+    cta: {
+      title: '¿Tu equipo decide igual ante el mismo caso?',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, dónde se separan los criterios y qué falta definir. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
   {
     slug: 'mi-equipo-usa-ia-pero-mi-empresa-no-avanza',
     area: 'ia',
@@ -1001,6 +1157,22 @@ export const CAPSULAS: Capsula[] = [
 
 export function getCapsula(slug: string): Capsula | undefined {
   return CAPSULAS.find((c) => c.slug === slug);
+}
+
+/** Minutos de lectura estimados (unas 200 palabras por minuto). */
+export function readingMinutes(c: Capsula): number {
+  const texts: string[] = [...c.summary, c.question];
+  for (const section of c.sections) {
+    texts.push(section.heading);
+    for (const b of section.blocks) {
+      if (b.type === 'p' || b.type === 'quote') texts.push(b.text);
+      else if (b.type === 'list') texts.push(...b.items);
+      else texts.push(...b.items.map((i) => `${i.label} ${i.text}`));
+    }
+  }
+  for (const f of c.faq) texts.push(f.q, f.a);
+  const words = texts.join(' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
 }
 
 export function youtubeThumbnail(id: string) {
