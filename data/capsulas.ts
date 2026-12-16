@@ -1,10 +1,12 @@
 /**
- * Cápsulas: artículos armados alrededor de un problema de empresa, a partir de
- * un episodio del podcast MultiAsking (youtube.com/@MultiAsking-podcast).
+ * Cápsulas: artículos armados alrededor de un problema de empresa. La mayoría
+ * parte de un episodio del podcast MultiAsking (youtube.com/@MultiAsking-podcast);
+ * otras son marcos propios de A:BRA y no tienen video (sin `episode`).
  *
  * Reglas de contenido:
- * - El cuerpo sale solo de lo que se dice en el episodio. Sin citas, cifras ni
- *   clientes inventados. Un dato externo solo si está verificado y con fuente.
+ * - Si hay episodio, el cuerpo sale solo de lo que se dice en él. Sin citas,
+ *   cifras ni clientes inventados. Un dato externo solo si está verificado y
+ *   con fuente.
  * - No se nombran marcas ni clientes.
  * - El título es el problema como lo diría un gerente, no el título del video.
  * - Solo en español por ahora: viven en /es/capsulas.
@@ -40,7 +42,8 @@ export interface Capsula {
   description: string;
   /** Tres líneas para quien no le da play al video. */
   summary: [string, string, string];
-  episode: {
+  /** Episodio de MultiAsking. Opcional: las cápsulas sin video no lo llevan. */
+  episode?: {
     label: string;
     title: string;
     youtubeId: string;
@@ -66,6 +69,134 @@ export interface Capsula {
 }
 
 export const CAPSULAS: Capsula[] = [
+  {
+    slug: 'por-que-dos-gerentes-deciden-distinto-ante-el-mismo-caso',
+    area: 'operaciones',
+    title: '¿Por qué dos gerentes deciden distinto ante el mismo caso?',
+    description:
+      'Si el mismo caso recibe respuestas distintas según quién lo atienda, tu operación tiene ruido. Cómo medirlo con casos reales y ordenarlo antes de sumar IA.',
+    summary: [
+      'Un cliente pide más plazo para pagar. Si lo atiende un gerente, se aprueba; si lo atiende otro, se rechaza. Mismo caso, mismos datos, dos decisiones.',
+      'Esa variación tiene nombre: ruido. Casi ninguna empresa la mide, y la investigación muestra que suele ser mucho más grande de lo que sus directivos creen.',
+      'Esta cápsula explica cómo detectarla con casos reales de tu operación y qué ordenar antes de pedirle a la IA que decida como tu equipo.',
+    ],
+    datePublished: '2026-12-16',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'En toda operación hay decisiones que se repiten todos los días: aprobar un plazo de pago, aceptar una devolución, darle prioridad a un pedido, autorizar un descuento o escalar un reclamo. La empresa suele dar por hecho que esas decisiones son parejas, porque las toman personas con experiencia que siguen el mismo manual.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando se mira caso por caso, aparece otra cosa. El mismo pedido recibe respuestas distintas según quién lo atienda, en qué turno o en qué sede. Para el cliente es una lotería. Para la empresa es un costo que no aparece en ningún reporte.',
+          },
+          {
+            type: 'p',
+            text: 'La investigación lo confirma. En una auditoría hecha en una aseguradora, los suscriptores fijaron precios para pólizas idénticas con una diferencia mediana de 55%, y los ajustadores calcularon pagos para reclamos idénticos con una diferencia mediana de 43%. Cuando se les preguntó a 828 ejecutivos de varias industrias cuánta diferencia esperaban entre sus expertos, la respuesta mediana fue 10%.',
+          },
+        ],
+      },
+      {
+        heading: 'Ruido no es lo mismo que sesgo',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Daniel Kahneman, Olivier Sibony y Cass Sunstein, en su libro sobre el tema, separan dos tipos de error. El sesgo es cuando todos se equivocan hacia el mismo lado, como un equipo que siempre subestima los plazos. El ruido es cuando cada persona se equivoca hacia un lado distinto. El sesgo se nota porque se repite. El ruido se esconde porque, en el promedio, todo parece cuadrar.',
+          },
+          {
+            type: 'p',
+            text: 'El ruido no siempre viene de falta de experiencia. Dos gerentes buenos pueden mirar señales distintas, darle más peso a una que a otra o tener su propia regla para las excepciones. Según su propia lógica, ninguno se equivoca. El problema es que la empresa nunca definió cuál es la lógica de la casa.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se asume que el manual garantiza decisiones parejas. El manual cubre el caso normal; el ruido vive en las excepciones, que casi nunca están escritas.',
+              'Se mide el resultado y no la decisión. Si el mes cierra bien, nadie revisa si dos casos iguales recibieron respuestas distintas.',
+              'Se confunde criterio con estilo. "Cada gerente tiene su forma" suena a autonomía, pero para el cliente es inconsistencia.',
+              'Se discute en grupo antes de que cada uno opine. La primera voz, o la de mayor cargo, arrastra al resto y el desacuerdo real nunca aparece.',
+              'Se corrige con una regla rígida para todo. Baja el ruido, pero también desaparece el criterio, y la gente empieza a saltarse la regla.',
+              'Se le pide a la IA que decida con base en el historial. Si el historial está lleno de decisiones dispares, la IA aprende esa mezcla y la repite más rápido.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'La pregunta útil no es cuál de los dos gerentes tiene razón. Es qué tendría que mirar cualquier persona de tu empresa para llegar a la misma decisión ante el mismo caso. Eso es el criterio de la empresa, y se puede hacer visible. Una forma simple de empezar es una auditoría de ruido pequeña:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Elegir una decisión',
+                text: 'Una que se repita mucho y que cueste plata cuando sale mal: un crédito, una devolución, la prioridad de un despacho.',
+              },
+              {
+                label: '2. Juntar casos reales',
+                text: 'Entre cinco y diez casos ya resueltos, con la información que había en ese momento y sin mostrar la decisión que se tomó.',
+              },
+              {
+                label: '3. Decidir por separado',
+                text: 'Que tres o cuatro personas que toman esa decisión resuelvan los mismos casos sin hablar entre ellas, y que anoten qué señales miraron.',
+              },
+              {
+                label: '4. Comparar',
+                text: 'Ver dónde coinciden y dónde no. Las diferencias muestran qué señal pesa más para cada uno y qué excepciones maneja cada quien a su manera.',
+              },
+              {
+                label: '5. Escribir la regla de la casa',
+                text: 'Definir qué señales cuentan, en qué orden y quién decide en los casos grises. Después, probarla con casos nuevos.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Esto no busca que todos piensen igual. Busca que las diferencias sean decisiones de la empresa y no el azar de quién atiende. Con ese criterio escrito, la IA sí suma: puede proponer la decisión, mostrar qué señales usó y dejarle los casos grises a una persona. Es lo que en A:BRA resumimos como la IA ejecuta, el criterio decide.',
+          },
+        ],
+      },
+    ],
+    question: 'Si le das el mismo caso a dos personas de tu equipo por separado, ¿estás seguro de que van a decidir lo mismo?',
+    faq: [
+      {
+        q: '¿Qué es el ruido en las decisiones de una empresa?',
+        a: 'Es la diferencia entre las decisiones que toman distintas personas ante el mismo caso, o una misma persona en distintos momentos. No es un error que se repite hacia un lado, como el sesgo, sino una variación que parece al azar.',
+      },
+      {
+        q: '¿Cómo sé si mi operación tiene ruido?',
+        a: 'La forma más directa es una auditoría de ruido: das los mismos casos reales a varias personas, cada una decide por separado y comparas las respuestas. Si las decisiones cambian mucho, hay ruido, aunque los resultados del mes se vean bien.',
+      },
+      {
+        q: '¿La solución es tener reglas más estrictas?',
+        a: 'No siempre. Una regla rígida baja el ruido, pero también borra el criterio. Lo que funciona es definir qué señales cuentan para la empresa, en qué orden y quién resuelve los casos grises, y dejar el juicio para lo que de verdad lo necesita.',
+      },
+      {
+        q: '¿La IA puede decidir de forma más pareja que las personas?',
+        a: 'Puede, si trabaja con un criterio definido. Si aprende de decisiones históricas llenas de ruido, repite esa inconsistencia. Primero se ordena el criterio y después se lleva a la IA.',
+      },
+    ],
+    sources: [
+      {
+        label: 'strategy+business: How noisy is your company? (2021), sobre Noise, de Kahneman, Sibony y Sunstein',
+        url: 'https://www.strategy-business.com/article/How-noisy-is-your-company',
+      },
+    ],
+    cta: {
+      title: '¿Tu equipo decide igual ante el mismo caso?',
+      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira cada persona, dónde se separan sus criterios y qué reglas falta definir. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
   {
     slug: 'mi-equipo-usa-ia-pero-mi-empresa-no-avanza',
     area: 'ia',
@@ -1001,6 +1132,22 @@ export const CAPSULAS: Capsula[] = [
 
 export function getCapsula(slug: string): Capsula | undefined {
   return CAPSULAS.find((c) => c.slug === slug);
+}
+
+/** Minutos de lectura estimados (unas 200 palabras por minuto). */
+export function readingMinutes(c: Capsula): number {
+  const texts: string[] = [...c.summary, c.question];
+  for (const section of c.sections) {
+    texts.push(section.heading);
+    for (const b of section.blocks) {
+      if (b.type === 'p' || b.type === 'quote') texts.push(b.text);
+      else if (b.type === 'list') texts.push(...b.items);
+      else texts.push(...b.items.map((i) => `${i.label} ${i.text}`));
+    }
+  }
+  for (const f of c.faq) texts.push(f.q, f.a);
+  const words = texts.join(' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
 }
 
 export function youtubeThumbnail(id: string) {

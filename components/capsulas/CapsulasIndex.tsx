@@ -10,9 +10,10 @@ export type CapsulaCard = {
   areaLabel: string;
   title: string;
   lead: string;
-  episodeLabel: string;
-  durationLabel: string;
-  thumbnail: string;
+  /** Episodio y duración, o tiempo de lectura si la cápsula no tiene video. */
+  meta: string;
+  /** Miniatura del video. Sin video se muestra una portada con el área. */
+  thumbnail?: string;
 };
 
 /**
@@ -66,20 +67,30 @@ export default function CapsulasIndex({
               className="group block overflow-hidden rounded-2xl border border-white/10 bg-surface/40 transition-colors hover:border-aqua/50"
             >
               <div className="aspect-video overflow-hidden bg-black">
-                {/* eslint-disable-next-line @next/next/no-img-element -- miniatura externa de YouTube */}
-                <img
-                  src={item.thumbnail}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
-                />
+                {item.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- miniatura externa de YouTube
+                  <img
+                    src={item.thumbnail}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-aqua/25 via-surface to-black p-6 transition duration-500 group-hover:scale-[1.03]"
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-aqua">{item.areaLabel}</span>
+                    <span className="mt-2 text-sm font-light text-white/60">La IA ejecuta, el criterio decide</span>
+                  </div>
+                )}
               </div>
               <div className="space-y-3 p-6">
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-aqua">{item.areaLabel}</p>
                 <h2 className="text-xl font-light leading-snug text-text-primary text-balance">{item.title}</h2>
                 <p className="text-sm font-light leading-relaxed text-text-secondary">{item.lead}</p>
                 <p className="text-xs text-white/40">
-                  {item.episodeLabel} · {item.durationLabel}
+                  {item.meta}
                 </p>
               </div>
             </Link>

@@ -11,8 +11,9 @@
 - [Libro: La IA ejecuta, el criterio decide](https://www.abralatam.com/es/libro)
 
 ## Cápsulas
-Problemas de empresa explicados a partir del podcast MultiAsking, con video, resumen y preguntas frecuentes.
+Problemas de empresa explicados con resumen y preguntas frecuentes. La mayoría parte del podcast MultiAsking y trae el video.
 - [Índice de cápsulas](https://www.abralatam.com/es/capsulas)
+- [¿Por qué dos gerentes deciden distinto ante el mismo caso?](https://www.abralatam.com/es/capsulas/por-que-dos-gerentes-deciden-distinto-ante-el-mismo-caso): ruido en las decisiones, consistencia del criterio en operaciones
 - [Mi equipo ya usa IA, ¿por qué mi empresa no avanza?](https://www.abralatam.com/es/capsulas/mi-equipo-usa-ia-pero-mi-empresa-no-avanza): uso personal frente a adopción de IA en la empresa
 - [¿Por qué pierdo clientes que ya me escribieron?](https://www.abralatam.com/es/capsulas/por-que-pierdo-clientes-que-ya-me-escribieron): velocidad de respuesta, calificación de contactos e IA en ventas
 - [¿Cuánto le puedo delegar a la IA en mi empresa?](https://www.abralatam.com/es/capsulas/cuanto-le-puedo-delegar-a-la-ia): agentes de IA, permisos, niveles de autonomía y control

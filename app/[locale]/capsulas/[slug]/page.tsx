@@ -9,6 +9,7 @@ import {
   CAPSULA_AREAS,
   type CapsulaBlock,
   getCapsula,
+  readingMinutes,
   youtubeThumbnail,
   youtubeWatchUrl,
 } from '@/data/capsulas';
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateSEOMetadata({
     title: capsula.title,
     description: capsula.description,
-    image: youtubeThumbnail(capsula.episode.youtubeId),
+    // Sin video, la imagen OG cae en la imagen por defecto del sitio.
+    image: capsula.episode ? youtubeThumbnail(capsula.episode.youtubeId) : undefined,
     type: 'article',
     locale: 'es',
     url: `/es/capsulas/${capsula.slug}`,
@@ -91,7 +93,7 @@ export default async function CapsulaPage({ params }: Props) {
 
   const url = `/es/capsulas/${capsula.slug}`;
   const { episode } = capsula;
-  const thumbnail = youtubeThumbnail(episode.youtubeId);
+  const thumbnail = episode ? youtubeThumbnail(episode.youtubeId) : undefined;
 
   const articleSchema = {
     ...generateArticleSchema({
@@ -106,7 +108,7 @@ export default async function CapsulaPage({ params }: Props) {
     articleSection: CAPSULA_AREAS[capsula.area],
   };
 
-  const videoSchema = {
+  const videoSchema = episode && {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: `${episode.label}: ${episode.title}`,
@@ -127,7 +129,7 @@ export default async function CapsulaPage({ params }: Props) {
       <JsonLd
         data={[
           articleSchema,
-          videoSchema,
+          ...(videoSchema ? [videoSchema] : []),
           faqSchema,
           generateBreadcrumbSchema([
             { name: 'Inicio', url: '/es' },
@@ -154,14 +156,20 @@ export default async function CapsulaPage({ params }: Props) {
           </h1>
         </header>
 
-        <VideoEmbed id={episode.youtubeId} title={`${episode.label}: ${episode.title}`} />
-        <p className="mt-3 text-xs text-white/40">
-          {episode.label} · {episode.hosts.join(' y ')}
-          {episode.guests?.length ? `, con ${episode.guests.join(' y ')}` : ''} · {episode.durationLabel} ·{' '}
-          <a href={youtubeWatchUrl(episode.youtubeId)} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-white">
-            Ver en YouTube
-          </a>
-        </p>
+        {episode ? (
+          <>
+            <VideoEmbed id={episode.youtubeId} title={`${episode.label}: ${episode.title}`} />
+            <p className="mt-3 text-xs text-white/40">
+              {episode.label} · {episode.hosts.join(' y ')}
+              {episode.guests?.length ? `, con ${episode.guests.join(' y ')}` : ''} · {episode.durationLabel} ·{' '}
+              <a href={youtubeWatchUrl(episode.youtubeId)} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-white">
+                Ver en YouTube
+              </a>
+            </p>
+          </>
+        ) : (
+          <p className="text-xs text-white/40">Cápsula de A:BRA · Lectura de {readingMinutes(capsula)} min</p>
+        )}
 
         <section aria-label="Resumen" className="mt-10 rounded-2xl border border-white/10 bg-surface/40 p-6 md:p-8">
           <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">En 3 líneas</p>
