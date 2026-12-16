@@ -74,11 +74,11 @@ export const CAPSULAS: Capsula[] = [
     area: 'operaciones',
     title: '¿Por qué dos gerentes deciden distinto ante el mismo caso?',
     description:
-      'Si el mismo caso recibe respuestas distintas según quién lo atienda, tu operación tiene ruido. Cómo medirlo con casos reales y ordenarlo antes de sumar IA.',
+      'Un vendedor da descuento y otro no. Uno carga el CRM y otro no. Cuatro pilares para revisar el criterio de tu empresa y ver si todos deciden igual.',
     summary: [
-      'Un cliente pide más plazo para pagar. Si lo atiende un gerente, se aprueba; si lo atiende otro, se rechaza. Mismo caso, mismos datos, dos decisiones.',
-      'Esa variación tiene nombre: ruido. Casi ninguna empresa la mide, y la investigación muestra que suele ser mucho más grande de lo que sus directivos creen.',
-      'Esta cápsula explica cómo detectarla con casos reales de tu operación y qué ordenar antes de pedirle a la IA que decida como tu equipo.',
+      'Dos vendedores atienden al mismo tipo de cliente. Uno da descuento para cerrar y el otro no. Uno carga la oportunidad en el CRM y el otro espera a tenerla segura.',
+      'Cada uno tiene su lógica. El problema es que la empresa nunca dijo cuál es la suya, y el resultado depende de quién atiende.',
+      'Esta cápsula propone cuatro pilares para revisar el criterio de tu empresa y una prueba simple para ver si todos deciden igual.',
     ],
     datePublished: '2026-12-16',
     sections: [
@@ -87,28 +87,53 @@ export const CAPSULAS: Capsula[] = [
         blocks: [
           {
             type: 'p',
-            text: 'En toda operación hay decisiones que se repiten todos los días: aprobar un plazo de pago, aceptar una devolución, darle prioridad a un pedido, autorizar un descuento o escalar un reclamo. La empresa suele dar por hecho que esas decisiones son parejas, porque las toman personas con experiencia que siguen el mismo manual.',
+            text: 'Cuando la empresa es chica, el dueño decide casi todo y hay un solo criterio: el suyo. Cuando crece, esas decisiones pasan a gerentes, vendedores y coordinadores. Cada uno llega con su experiencia y su forma de ver el negocio.',
           },
           {
             type: 'p',
-            text: 'Cuando se mira caso por caso, aparece otra cosa. El mismo pedido recibe respuestas distintas según quién lo atienda, en qué turno o en qué sede. Para el cliente es una lotería. Para la empresa es un costo que no aparece en ningún reporte.',
+            text: 'Ahí empiezan las diferencias. Un vendedor regala el envío para cerrar y otro nunca lo hace. Un gerente quiere poner el presupuesto del año en ferias y otro en pauta digital. En el CRM, una persona registra cada contacto y otra solo a los que ya compraron. Desde afuera parece que la empresa tiene una forma de trabajar. Adentro tiene varias.',
           },
           {
             type: 'p',
-            text: 'La investigación lo confirma. En una auditoría hecha en una aseguradora, los suscriptores fijaron precios para pólizas idénticas con una diferencia mediana de 55%, y los ajustadores calcularon pagos para reclamos idénticos con una diferencia mediana de 43%. Cuando se les preguntó a 828 ejecutivos de varias industrias cuánta diferencia esperaban entre sus expertos, la respuesta mediana fue 10%.',
+            text: 'El cliente no va a comparar. Si le dicen que no, no pregunta de nuevo en otra sucursal: se va con la competencia. Por eso el costo casi nunca aparece en un reporte. No queda como una venta perdida. Simplemente la venta no pasa.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando se mide, la diferencia suele ser más grande de lo que se cree. En una aseguradora, distintos empleados calcularon el precio de pólizas idénticas y la diferencia mediana entre ellos fue de 55%. En una encuesta a 828 ejecutivos de varias industrias, la diferencia que esperaban era de 10%. Daniel Kahneman y sus coautores llaman a esto ruido: decisiones que deberían salir iguales y salen distintas según quién las toma.',
           },
         ],
       },
       {
-        heading: 'Ruido no es lo mismo que sesgo',
+        heading: 'Los cuatro pilares del criterio',
         blocks: [
           {
             type: 'p',
-            text: 'Daniel Kahneman, Olivier Sibony y Cass Sunstein, en su libro sobre el tema, separan dos tipos de error. El sesgo es cuando todos se equivocan hacia el mismo lado, como un equipo que siempre subestima los plazos. El ruido es cuando cada persona se equivoca hacia un lado distinto. El sesgo se nota porque se repite. El ruido se esconde porque, en el promedio, todo parece cuadrar.',
+            text: 'En A:BRA miramos el criterio de una empresa en cuatro lugares. Son las decisiones que más se repiten y las que más plata mueven.',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Cómo se vende',
+                text: 'A qué cliente se le dedica tiempo, cuándo se da un descuento, qué se promete en plazos y cuándo se suelta una oportunidad que no avanza.',
+              },
+              {
+                label: '2. Cómo se registra',
+                text: 'Qué se carga en el CRM, cuándo un contacto pasa a ser oportunidad y cuándo se da por perdida. Si cada persona lo hace a su manera, los reportes no sirven para decidir.',
+              },
+              {
+                label: '3. Dónde se invierte',
+                text: 'Qué campaña sale el próximo año, en qué canales va el presupuesto y con qué número se decide si algo funcionó.',
+              },
+              {
+                label: '4. Cómo se atiende',
+                text: 'Qué excepciones se aceptan, a qué cliente se le da prioridad y quién puede decir que sí cuando algo se sale de la regla.',
+              },
+            ],
           },
           {
             type: 'p',
-            text: 'El ruido no siempre viene de falta de experiencia. Dos gerentes buenos pueden mirar señales distintas, darle más peso a una que a otra o tener su propia regla para las excepciones. Según su propia lógica, ninguno se equivoca. El problema es que la empresa nunca definió cuál es la lógica de la casa.',
+            text: 'En los cuatro la pregunta es la misma: si dos personas de tu equipo tienen el mismo caso, ¿deciden lo mismo y por las mismas razones?',
           },
         ],
       },
@@ -118,12 +143,12 @@ export const CAPSULAS: Capsula[] = [
           {
             type: 'list',
             items: [
-              'Se asume que el manual garantiza decisiones parejas. El manual cubre el caso normal; el ruido vive en las excepciones, que casi nunca están escritas.',
-              'Se mide el resultado y no la decisión. Si el mes cierra bien, nadie revisa si dos casos iguales recibieron respuestas distintas.',
-              'Se confunde criterio con estilo. "Cada gerente tiene su forma" suena a autonomía, pero para el cliente es inconsistencia.',
-              'Se discute en grupo antes de que cada uno opine. La primera voz, o la de mayor cargo, arrastra al resto y el desacuerdo real nunca aparece.',
-              'Se corrige con una regla rígida para todo. Baja el ruido, pero también desaparece el criterio, y la gente empieza a saltarse la regla.',
-              'Se le pide a la IA que decida con base en el historial. Si el historial está lleno de decisiones dispares, la IA aprende esa mezcla y la repite más rápido.',
+              'Se da por hecho que todos venden igual porque tienen el mismo producto y la misma lista de precios.',
+              'Cada persona llena el CRM a su estilo, y después se toman decisiones con reportes que mezclan criterios distintos.',
+              'El plan del año siguiente lo define quien habla más fuerte en la reunión.',
+              'Se discute en grupo antes de que cada uno diga lo que piensa, y la opinión del jefe arrastra al resto.',
+              'Se corrige con una regla rígida para todo. La gente la cumple en el papel y le da la vuelta en la práctica.',
+              'Se conecta una IA al historial de la empresa. Si el historial mezcla criterios, la IA aprende esa mezcla.',
             ],
           },
         ],
@@ -133,57 +158,57 @@ export const CAPSULAS: Capsula[] = [
         blocks: [
           {
             type: 'p',
-            text: 'La pregunta útil no es cuál de los dos gerentes tiene razón. Es qué tendría que mirar cualquier persona de tu empresa para llegar a la misma decisión ante el mismo caso. Eso es el criterio de la empresa, y se puede hacer visible. Una forma simple de empezar es una auditoría de ruido pequeña:',
+            text: 'No hace falta un proyecto grande para saber dónde está tu empresa. Alcanza con una prueba de una tarde:',
           },
           {
             type: 'steps',
             items: [
               {
-                label: '1. Elegir una decisión',
-                text: 'Una que se repita mucho y que cueste plata cuando sale mal: un crédito, una devolución, la prioridad de un despacho.',
+                label: '1. Elige una decisión',
+                text: 'Una de uno de los cuatro pilares. Por ejemplo, si a un cliente nuevo se le da descuento en la primera compra.',
               },
               {
-                label: '2. Juntar casos reales',
-                text: 'Entre cinco y diez casos ya resueltos, con la información que había en ese momento y sin mostrar la decisión que se tomó.',
+                label: '2. Arma cinco casos reales',
+                text: 'Casos que ya pasaron, con la información que había en ese momento, sin decir qué se decidió.',
               },
               {
-                label: '3. Decidir por separado',
-                text: 'Que tres o cuatro personas que toman esa decisión resuelvan los mismos casos sin hablar entre ellas, y que anoten qué señales miraron.',
+                label: '3. Pide respuestas por separado',
+                text: 'Que tres personas que toman esa decisión respondan cada caso sin hablar entre ellas y escriban por qué.',
               },
               {
-                label: '4. Comparar',
-                text: 'Ver dónde coinciden y dónde no. Las diferencias muestran qué señal pesa más para cada uno y qué excepciones maneja cada quien a su manera.',
+                label: '4. Compara',
+                text: 'Si coinciden, ese criterio ya es de la empresa. Si no, encontraste algo que hoy depende de quién atiende.',
               },
               {
-                label: '5. Escribir la regla de la casa',
-                text: 'Definir qué señales cuentan, en qué orden y quién decide en los casos grises. Después, probarla con casos nuevos.',
+                label: '5. Escribe la regla',
+                text: 'Qué se mira, en qué orden y quién decide cuando el caso no es claro. Después, pruébala con casos nuevos.',
               },
             ],
           },
           {
             type: 'p',
-            text: 'Esto no busca que todos piensen igual. Busca que las diferencias sean decisiones de la empresa y no el azar de quién atiende. Con ese criterio escrito, la IA sí suma: puede proponer la decisión, mostrar qué señales usó y dejarle los casos grises a una persona. Es lo que en A:BRA resumimos como la IA ejecuta, el criterio decide.',
+            text: 'La idea tampoco es que todos piensen igual. Si alguien decide distinto, que sea por una razón que la empresa conoce y acepta. Con esa regla escrita, la IA puede ayudar a aplicarla en cada caso. Sin ella, solo repite la mezcla más rápido. En A:BRA lo decimos así: la IA ejecuta, el criterio decide.',
           },
         ],
       },
     ],
-    question: 'Si le das el mismo caso a dos personas de tu equipo por separado, ¿estás seguro de que van a decidir lo mismo?',
+    question: 'Si le das el mismo cliente a dos vendedores de tu equipo, ¿le ofrecerían lo mismo?',
     faq: [
       {
-        q: '¿Qué es el ruido en las decisiones de una empresa?',
-        a: 'Es la diferencia entre las decisiones que toman distintas personas ante el mismo caso, o una misma persona en distintos momentos. No es un error que se repite hacia un lado, como el sesgo, sino una variación que parece al azar.',
+        q: '¿Qué es el criterio de una empresa?',
+        a: 'Es la forma en que la empresa decide en las situaciones que se repiten: a quién venderle, qué registrar, dónde invertir y qué excepciones aceptar. Cuando no está escrito, cada persona aplica el suyo.',
       },
       {
-        q: '¿Cómo sé si mi operación tiene ruido?',
-        a: 'La forma más directa es una auditoría de ruido: das los mismos casos reales a varias personas, cada una decide por separado y comparas las respuestas. Si las decisiones cambian mucho, hay ruido, aunque los resultados del mes se vean bien.',
+        q: '¿Cómo sé si en mi empresa cada uno decide distinto?',
+        a: 'Toma casos reales que ya pasaron y pide a tres personas que los resuelvan por separado. Si las respuestas cambian mucho, la decisión depende de quién la toma.',
       },
       {
-        q: '¿La solución es tener reglas más estrictas?',
-        a: 'No siempre. Una regla rígida baja el ruido, pero también borra el criterio. Lo que funciona es definir qué señales cuentan para la empresa, en qué orden y quién resuelve los casos grises, y dejar el juicio para lo que de verdad lo necesita.',
+        q: '¿La solución es poner más reglas?',
+        a: 'No siempre. Una regla rígida para todo se cumple en el papel y se esquiva en la práctica. Funciona mejor definir qué se mira y quién decide los casos que no son claros.',
       },
       {
-        q: '¿La IA puede decidir de forma más pareja que las personas?',
-        a: 'Puede, si trabaja con un criterio definido. Si aprende de decisiones históricas llenas de ruido, repite esa inconsistencia. Primero se ordena el criterio y después se lleva a la IA.',
+        q: '¿Qué tiene que ver esto con la IA?',
+        a: 'La IA aprende de lo que la empresa ya hizo. Si cada persona decidió distinto, la IA repite esa mezcla. Primero se ordena el criterio y después se suma la herramienta.',
       },
     ],
     sources: [
@@ -194,7 +219,7 @@ export const CAPSULAS: Capsula[] = [
     ],
     cta: {
       title: '¿Tu equipo decide igual ante el mismo caso?',
-      text: 'El Judgment Audit mapea en 5 días hábiles cómo decide un área: qué señales mira cada persona, dónde se separan sus criterios y qué reglas falta definir. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, dónde se separan los criterios y qué falta definir. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
     },
   },
   {
