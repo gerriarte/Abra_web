@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/seo/JsonLd';
 import CapsulasIndex, { type CapsulaCard } from '@/components/capsulas/CapsulasIndex';
-import { CAPSULAS, CAPSULA_AREAS, type CapsulaArea, readingMinutes, youtubeThumbnail } from '@/data/capsulas';
+import { CAPSULAS, CAPSULA_AREAS, type CapsulaArea, capsulaImage, readingMinutes } from '@/data/capsulas';
 import { generateBreadcrumbSchema, generateSEOMetadata } from '@/lib/utils/seo';
 
 /**
@@ -47,7 +47,7 @@ export default async function CapsulasPage({ params }: Props) {
     meta: c.episode
       ? `${c.episode.label} · ${c.episode.durationLabel}`
       : `Lectura de ${readingMinutes(c)} min`,
-    thumbnail: c.episode ? youtubeThumbnail(c.episode.youtubeId) : undefined,
+    thumbnail: capsulaImage(c),
   }));
 
   // Solo se muestran como filtro las áreas que ya tienen al menos una cápsula.

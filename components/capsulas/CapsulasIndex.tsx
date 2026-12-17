@@ -12,7 +12,7 @@ export type CapsulaCard = {
   lead: string;
   /** Episodio y duración, o tiempo de lectura si la cápsula no tiene video. */
   meta: string;
-  /** Miniatura del video. Sin video se muestra una portada con el área. */
+  /** Miniatura del video o portada dibujada. Si falta, se muestra un fondo con el área. */
   thumbnail?: string;
 };
 
@@ -68,7 +68,7 @@ export default function CapsulasIndex({
             >
               <div className="aspect-video overflow-hidden bg-black">
                 {item.thumbnail ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- miniatura externa de YouTube
+                  // eslint-disable-next-line @next/next/no-img-element -- miniatura de YouTube o portada generada
                   <img
                     src={item.thumbnail}
                     alt=""

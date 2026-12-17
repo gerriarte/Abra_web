@@ -28,6 +28,29 @@ export type CapsulaBlock =
   | { type: 'steps'; items: Array<{ label: string; text: string }> }
   | { type: 'quote'; text: string; source?: string };
 
+/** Un nodo del dibujo de portada: etiqueta corta en mayúsculas y texto breve. */
+export interface CoverNode {
+  /** 1 a 3 palabras, se muestra en mayúsculas. */
+  eyebrow: string;
+  /** 1 a 4 palabras. */
+  label: string;
+}
+
+/**
+ * Portada de las cápsulas sin video. Se dibuja sola (1200×630) en
+ * /portadas/capsulas/<slug>.png con el título, el área y un esquema simple.
+ * Elegí el motivo que mejor cuente el problema y escribí los textos solo con
+ * lo que dice la cápsula (sin cifras ni clientes que no estén en el texto):
+ * - bifurcacion: un mismo caso termina en dos decisiones distintas.
+ * - fuga: un proceso de tres pasos donde algo se pierde en el del medio.
+ * - puente: algo tiene que pasar de un lado a otro y alguien lo traduce.
+ * `nota` es una línea corta bajo el esquema (frase de la cápsula, sin punto final).
+ */
+export type CapsulaCover =
+  | { motif: 'bifurcacion'; caso: CoverNode; a: CoverNode; b: CoverNode; nota?: string }
+  | { motif: 'fuga'; pasos: [CoverNode, CoverNode, CoverNode]; perdida: CoverNode; nota?: string }
+  | { motif: 'puente'; desde: CoverNode; puente: CoverNode; hacia: CoverNode; nota?: string };
+
 export interface CapsulaSection {
   heading: string;
   blocks: CapsulaBlock[];
@@ -56,6 +79,8 @@ export interface Capsula {
     /** Invitados que el episodio nombra en su título o descripción. */
     guests?: string[];
   };
+  /** Esquema de la portada. Toda cápsula sin video debería tenerlo. */
+  cover?: CapsulaCover;
   /** Fecha de publicación de la cápsula en el sitio (YYYY-MM-DD). */
   datePublished: string;
   dateModified?: string;
@@ -80,6 +105,13 @@ export const CAPSULAS: Capsula[] = [
       'Cada uno tiene su lógica. El problema es que la empresa nunca dijo cuál es la suya, y el resultado depende de quién atiende.',
       'Esta cápsula propone cuatro pilares para revisar el criterio de tu empresa y una prueba simple para ver si todos deciden igual.',
     ],
+    cover: {
+      motif: 'bifurcacion',
+      caso: { eyebrow: 'Mismo caso', label: 'Cliente nuevo' },
+      a: { eyebrow: 'Vendedor A', label: 'Da descuento' },
+      b: { eyebrow: 'Vendedor B', label: 'No da descuento' },
+      nota: 'El resultado depende de quién atiende',
+    },
     datePublished: '2026-12-16',
     sections: [
       {
@@ -1173,6 +1205,31 @@ export function readingMinutes(c: Capsula): number {
   for (const f of c.faq) texts.push(f.q, f.a);
   const words = texts.join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
+}
+
+/** Ruta de la portada dibujada de una cápsula sin video. */
+export function capsulaCoverPath(slug: string) {
+  return `/portadas/capsulas/${slug}.png`;
+}
+
+/** Texto alternativo de la portada, armado con los textos del esquema. */
+export function capsulaCoverAlt(c: Capsula): string {
+  const cover = c.cover;
+  if (!cover) return `Portada de la cápsula: ${c.title}`;
+  const n = (x: CoverNode) => `${x.eyebrow}: ${x.label}`;
+  switch (cover.motif) {
+    case 'bifurcacion':
+      return `Esquema: ${n(cover.caso)}. Termina en dos decisiones: ${n(cover.a)} y ${n(cover.b)}.`;
+    case 'fuga':
+      return `Esquema: ${cover.pasos.map(n).join(', luego ')}. En el paso del medio se pierde algo: ${n(cover.perdida)}.`;
+    case 'puente':
+      return `Esquema: de ${n(cover.desde)} a ${n(cover.hacia)}, pasando por ${n(cover.puente)}.`;
+  }
+}
+
+/** Imagen principal: la miniatura del video o, si no hay video, la portada dibujada. */
+export function capsulaImage(c: Capsula): string {
+  return c.episode ? youtubeThumbnail(c.episode.youtubeId) : capsulaCoverPath(c.slug);
 }
 
 export function youtubeThumbnail(id: string) {
