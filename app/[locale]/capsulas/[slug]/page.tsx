@@ -8,6 +8,8 @@ import {
   CAPSULAS,
   CAPSULA_AREAS,
   type CapsulaBlock,
+  capsulaCoverAlt,
+  capsulaImage,
   getCapsula,
   readingMinutes,
   youtubeThumbnail,
@@ -34,8 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateSEOMetadata({
     title: capsula.title,
     description: capsula.description,
-    // Sin video, la imagen OG cae en la imagen por defecto del sitio.
-    image: capsula.episode ? youtubeThumbnail(capsula.episode.youtubeId) : undefined,
+    // Con video, la miniatura de YouTube; sin video, la portada dibujada.
+    image: capsulaImage(capsula),
     type: 'article',
     locale: 'es',
     url: `/es/capsulas/${capsula.slug}`,
@@ -94,12 +96,13 @@ export default async function CapsulaPage({ params }: Props) {
   const url = `/es/capsulas/${capsula.slug}`;
   const { episode } = capsula;
   const thumbnail = episode ? youtubeThumbnail(episode.youtubeId) : undefined;
+  const image = capsulaImage(capsula);
 
   const articleSchema = {
     ...generateArticleSchema({
       title: capsula.title,
       description: capsula.description,
-      image: thumbnail,
+      image,
       url,
       datePublished: capsula.datePublished,
       dateModified: capsula.dateModified ?? capsula.datePublished,
@@ -168,7 +171,17 @@ export default async function CapsulaPage({ params }: Props) {
             </p>
           </>
         ) : (
-          <p className="text-xs text-white/40">Cápsula de A:BRA · Lectura de {readingMinutes(capsula)} min</p>
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element -- portada generada en el build, 1200×630 */}
+            <img
+              src={image}
+              alt={capsulaCoverAlt(capsula)}
+              width={1200}
+              height={630}
+              className="w-full rounded-2xl border border-white/10"
+            />
+            <p className="mt-3 text-xs text-white/40">Cápsula de A:BRA · Lectura de {readingMinutes(capsula)} min</p>
+          </>
         )}
 
         <section aria-label="Resumen" className="mt-10 rounded-2xl border border-white/10 bg-surface/40 p-6 md:p-8">
