@@ -5,5 +5,5 @@ window.TERTULIA = {
   canal: 'noches-ia-abra-2026',
   linkedinMauricio: 'https://www.linkedin.com/in/mauricio-pardo-rojas',
   linkedinGerardo: 'https://www.linkedin.com/in/gerardoriarte/',
-  web: 'https://abralatam.com'
+  web: 'https://www.abralatam.com/es'
 };
