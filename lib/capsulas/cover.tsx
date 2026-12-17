@@ -17,8 +17,8 @@ import { CAPSULAS, CAPSULA_AREAS, readingMinutes, type Capsula, type CapsulaCove
 
 export type CoverStyle = 'futurista' | 'psicodelico';
 export const COVER_STYLES: CoverStyle[] = ['futurista', 'psicodelico'];
-/** Estilo que usa el sitio. */
-export const COVER_STYLE: CoverStyle = 'futurista';
+/** Estilo que usa el sitio (elegido por Gerardo, dic 2026). */
+export const COVER_STYLE: CoverStyle = 'psicodelico';
 
 export const COVER_SIZE = { width: 1200, height: 630 };
 const W = COVER_SIZE.width;
