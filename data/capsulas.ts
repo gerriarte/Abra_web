@@ -95,6 +95,128 @@ export interface Capsula {
 
 export const CAPSULAS: Capsula[] = [
   {
+    slug: 'vale-la-pena-pagarle-un-curso-de-ia-a-mi-equipo',
+    area: 'onboarding',
+    title: '¿Vale la pena pagarle un curso de IA a mi equipo?',
+    description:
+      'Un curso de IA no asegura que tu equipo trabaje mejor. Qué suele salir mal, cómo aprende de verdad un adulto que trabaja y con qué número decidir si funcionó.',
+    summary: [
+      'La escuela nos entrenó para memorizar, repetir y seguir instrucciones. La IA ya hace eso, y más rápido.',
+      'Lo que queda en manos de las personas es preguntar, pensar con criterio, crear y trabajar con otros. Nada de eso se aprende de memoria.',
+      'Gerardo Riarte y Mauricio Pardo llevan la discusión de los niños a los adultos que ya trabajan, y a lo que le toca hacer a la empresa.',
+    ],
+    episode: {
+      label: 'MultiAsking EP09',
+      title: 'Reiniciar la educación en tiempos de IA',
+      youtubeId: 'Wnpo--Rd5x8',
+      uploadDate: '2026-12-20',
+      duration: 'PT51M59S',
+      durationLabel: '52 min',
+      hosts: ['Gerardo Riarte', 'Mauricio Pardo'],
+    },
+    datePublished: '2026-12-21',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Se acerca el año nuevo y aparece la idea: pagarle a todo el equipo un curso de IA. Parece obvio. La herramienta está en todas partes y nadie quiere quedarse atrás.',
+          },
+          {
+            type: 'p',
+            text: 'El episodio arranca más atrás. El colegio se armó para formar gente que cumple: horario, timbre, fila y examen. Esa gente seguía instrucciones. Hoy la IA sigue instrucciones mejor que nosotros. Si el curso enseña a usarla igual, el equipo aprende a pedir y a copiar.',
+          },
+          {
+            type: 'p',
+            text: 'Con los adultos el cambio cuesta más. Nadie los obliga a actualizarse y traen años haciendo las cosas de una forma. Tienen que desaprender antes de aprender. Y ya no es opcional: el trabajo se lo va a exigir.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'La formación queda fuera del horario, como un extra. En el episodio se plantea lo contrario: aprender es parte del trabajo, y quien lidera acompaña.',
+              'Se mide por asistencia o por el certificado. La hoja de vida dice "sé manejar IA" y nadie pregunta qué hizo con ella.',
+              'Se entrega una herramienta nueva y el equipo sigue en Excel. Un informe que sale solo en cinco minutos pierde contra dos horas de planilla que la persona ya conoce.',
+              'La IA se usa como muleta. Se le pide la respuesta sin pensar antes y nadie revisa de dónde sale. Alguien arma un documento legal con IA y no sabe si las fuentes son confiables.',
+              'Se prohíbe la IA hasta "saber usarla". La gente la usa igual, pero sin reglas.',
+              'El equipo llega a preguntar qué tiene que hacer, en lugar de proponer.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Un curso para el equipo se decide como cualquier inversión: qué se compra, cuánto tiempo pide y con qué número sabes si funcionó. Si el número es cuántos lo terminaron, no te dice nada del negocio.',
+          },
+          {
+            type: 'p',
+            text: 'El episodio deja una regla simple: primero pienso yo, después la IA. Primero escribes qué quieres y cómo. Después usas la IA para mejorarlo, revisarlo o ir más rápido.',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: 'Un proyecto real',
+                text: 'Cada persona aprende construyendo algo que su trabajo necesita. Gerardo cuenta que aprendió cálculos financieros armando un cotizador con IA, y después validó las cuentas con profesionales.',
+              },
+              {
+                label: 'Una hora por semana',
+                text: 'Dentro de la jornada, para aprender algo nuevo. No algo del día a día: algo distinto.',
+              },
+              {
+                label: 'Dudar y verificar',
+                text: 'Todo lo que entrega la IA se revisa. De dónde salió el dato y si la fuente es confiable.',
+              },
+              {
+                label: 'Enseñar a otro',
+                text: 'Quien aprendió algo se lo muestra a un compañero. Y quien lidera celebra las buenas preguntas en vez de cortarlas.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El número que importa es qué hizo cada persona con lo que aprendió. Qué proceso cambió, qué tarea dejó de tomar horas, qué resolvió que antes no podía.',
+          },
+          {
+            type: 'p',
+            text: 'Y le pide algo a quien dirige. En el episodio lo llaman pasar de líder a potenciador: dejar de arrastrar al equipo y buscar lo que cada persona puede dar.',
+          },
+        ],
+      },
+    ],
+    question: 'En tu empresa, ¿qué construyó tu equipo con lo último que aprendió?',
+    faq: [
+      {
+        q: '¿Sirve un curso general de IA para mi equipo?',
+        a: 'Sirve poco si solo enseña a hacer consultas. En el episodio se propone aprender con proyectos del propio trabajo, porque así lo aprendido se usa al día siguiente.',
+      },
+      {
+        q: '¿Conviene prohibir la IA hasta que el equipo sepa usarla?',
+        a: 'En el episodio se plantea que no. Prohibirla no frena su uso. Funciona mejor dar reglas claras: pensar antes de pedir, verificar lo que entrega y saber de dónde sale cada dato.',
+      },
+      {
+        q: '¿Cuánto tiempo hay que dedicarle?',
+        a: 'La propuesta del episodio para adultos que trabajan es mínimo una hora a la semana para aprender algo nuevo, dentro del horario laboral.',
+      },
+      {
+        q: '¿Cómo sé si alguien de verdad sabe usar IA?',
+        a: 'Pregúntale qué hizo con ella: qué construyó o qué proceso cambió. Que diga que la maneja no alcanza. Lo que cuenta es el resultado.',
+      },
+    ],
+    cta: {
+      title: '¿Tu equipo aprende o solo consulta?',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, qué reglas aplica y dónde la IA puede ayudar. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
     slug: 'por-que-dos-gerentes-deciden-distinto-ante-el-mismo-caso',
     area: 'operaciones',
     title: '¿Por qué dos gerentes deciden distinto ante el mismo caso?',

@@ -13,6 +13,7 @@
 ## Cápsulas
 Problemas de empresa explicados con resumen y preguntas frecuentes. La mayoría parte del podcast MultiAsking y trae el video.
 - [Índice de cápsulas](https://www.abralatam.com/es/capsulas)
+- [¿Vale la pena pagarle un curso de IA a mi equipo?](https://www.abralatam.com/es/capsulas/vale-la-pena-pagarle-un-curso-de-ia-a-mi-equipo): formación en IA para adultos que trabajan, aprender con proyectos y cómo medirlo
 - [¿Por qué dos gerentes deciden distinto ante el mismo caso?](https://www.abralatam.com/es/capsulas/por-que-dos-gerentes-deciden-distinto-ante-el-mismo-caso): criterio parejo en ventas, CRM, inversión y atención
 - [Mi equipo ya usa IA, ¿por qué mi empresa no avanza?](https://www.abralatam.com/es/capsulas/mi-equipo-usa-ia-pero-mi-empresa-no-avanza): uso personal frente a adopción de IA en la empresa
 - [¿Por qué pierdo clientes que ya me escribieron?](https://www.abralatam.com/es/capsulas/por-que-pierdo-clientes-que-ya-me-escribieron): velocidad de respuesta, calificación de contactos e IA en ventas
