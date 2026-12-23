@@ -32,24 +32,37 @@ export type CapsulaBlock =
 export interface CoverNode {
   /** 1 a 3 palabras, se muestra en mayúsculas. */
   eyebrow: string;
-  /** 1 a 4 palabras. */
+  /** 1 a 4 palabras, hasta unos 22 caracteres para que la etiqueta entre. */
   label: string;
 }
 
 /**
  * Portada de las cápsulas sin video. Se dibuja sola (1200×630) en
- * /portadas/capsulas/<slug>.png con el título, el área y un esquema simple.
- * Elegí el motivo que mejor cuente el problema y escribí los textos solo con
- * lo que dice la cápsula (sin cifras ni clientes que no estén en el texto):
- * - bifurcacion: un mismo caso termina en dos decisiones distintas.
- * - fuga: un proceso de tres pasos donde algo se pierde en el del medio.
- * - puente: algo tiene que pasar de un lado a otro y alguien lo traduce.
- * `nota` es una línea corta bajo el esquema (frase de la cápsula, sin punto final).
+ * /portadas/capsulas/<slug>.png con el título, el área y una ilustración del
+ * tema en estilo psicodélico (lib/capsulas/escenas.tsx).
+ *
+ * Cada cápsula usa una escena que ninguna otra cápsula use (el build falla si
+ * se repite), para que cada portada se vea distinta y cuente su tema de un
+ * vistazo. Elegí la metáfora que mejor represente el problema de la cápsula:
+ * - prisma: un mismo caso entra como un haz y sale partido en dos decisiones (entra, a, b).
+ * - puerta: alguien nuevo entra por una puerta y del otro lado alguien espera (entra, falta, espera).
+ * - embudo: entra mucho, sale poco y algo se escapa por una grieta (entra, sale, fuga).
+ * - reloj: reloj de arena, lo que llega pierde valor mientras espera (llega, espera, pierde).
+ * - balanza: dos opciones en los platos, dónde poner plata o esfuerzo (a, b, decide).
+ * - iceberg: lo que se ve es poco y lo que no queda a la vista es enorme (seVe, noSeVe).
+ * Si ninguna representa el tema con claridad, sumá una escena nueva: su
+ * variante acá, su texto en `capsulaCoverAlt` y su dibujo en escenas.tsx.
+ * Los textos salen solo de la cápsula (sin cifras ni clientes que no estén en
+ * el texto). `nota` es una línea corta bajo el título (frase de la cápsula,
+ * sin punto final).
  */
 export type CapsulaCover =
-  | { motif: 'bifurcacion'; caso: CoverNode; a: CoverNode; b: CoverNode; nota?: string }
-  | { motif: 'fuga'; pasos: [CoverNode, CoverNode, CoverNode]; perdida: CoverNode; nota?: string }
-  | { motif: 'puente'; desde: CoverNode; puente: CoverNode; hacia: CoverNode; nota?: string };
+  | { escena: 'prisma'; entra: CoverNode; a: CoverNode; b: CoverNode; nota?: string }
+  | { escena: 'puerta'; entra: CoverNode; falta: CoverNode; espera: CoverNode; nota?: string }
+  | { escena: 'embudo'; entra: CoverNode; sale: CoverNode; fuga: CoverNode; nota?: string }
+  | { escena: 'reloj'; llega: CoverNode; espera: CoverNode; pierde: CoverNode; nota?: string }
+  | { escena: 'balanza'; a: CoverNode; b: CoverNode; decide: CoverNode; nota?: string }
+  | { escena: 'iceberg'; seVe: CoverNode; noSeVe: CoverNode; nota?: string };
 
 export interface CapsulaSection {
   heading: string;
@@ -106,10 +119,10 @@ export const CAPSULAS: Capsula[] = [
       'Esta cápsula muestra qué suele faltar en el onboarding y cómo armar uno que le enseñe a la persona nueva a decidir, además de hacer las tareas.',
     ],
     cover: {
-      motif: 'puente',
-      desde: { eyebrow: 'Tu equipo', label: 'Sabe qué aprobar' },
-      puente: { eyebrow: 'Onboarding', label: 'Casos y su porqué' },
-      hacia: { eyebrow: 'Persona nueva', label: 'Atiende sola' },
+      escena: 'puerta',
+      entra: { eyebrow: 'Persona nueva', label: 'Sabe las tareas' },
+      falta: { eyebrow: 'Nadie le explicó', label: 'Qué puede aprobar' },
+      espera: { eyebrow: 'Cliente', label: 'Espera respuesta' },
       nota: 'El cliente nota lo que nadie le explicó',
     },
     datePublished: '2026-12-23',
@@ -348,8 +361,8 @@ export const CAPSULAS: Capsula[] = [
       'Esta cápsula propone cuatro pilares para revisar el criterio de tu empresa y una prueba simple para ver si todos deciden igual.',
     ],
     cover: {
-      motif: 'bifurcacion',
-      caso: { eyebrow: 'Mismo caso', label: 'Cliente nuevo' },
+      escena: 'prisma',
+      entra: { eyebrow: 'Mismo caso', label: 'Cliente nuevo' },
       a: { eyebrow: 'Vendedor A', label: 'Da descuento' },
       b: { eyebrow: 'Vendedor B', label: 'No da descuento' },
       nota: 'El resultado depende de quién atiende',
@@ -1454,19 +1467,38 @@ export function capsulaCoverPath(slug: string) {
   return `/portadas/capsulas/${slug}.png`;
 }
 
-/** Texto alternativo de la portada, armado con los textos del esquema. */
+/** Texto alternativo de la portada: qué muestra la ilustración y sus textos. */
 export function capsulaCoverAlt(c: Capsula): string {
   const cover = c.cover;
   if (!cover) return `Portada de la cápsula: ${c.title}`;
   const n = (x: CoverNode) => `${x.eyebrow}: ${x.label}`;
-  switch (cover.motif) {
-    case 'bifurcacion':
-      return `Esquema: ${n(cover.caso)}. Termina en dos decisiones: ${n(cover.a)} y ${n(cover.b)}.`;
-    case 'fuga':
-      return `Esquema: ${cover.pasos.map(n).join(', luego ')}. En el paso del medio se pierde algo: ${n(cover.perdida)}.`;
-    case 'puente':
-      return `Esquema: de ${n(cover.desde)} a ${n(cover.hacia)}, pasando por ${n(cover.puente)}.`;
+  switch (cover.escena) {
+    case 'prisma':
+      return `Ilustración de un prisma. Entra un solo haz de luz (${n(cover.entra)}) y sale partido en dos: ${n(cover.a)} y ${n(cover.b)}.`;
+    case 'puerta':
+      return `Ilustración de una persona en una puerta abierta (${n(cover.entra)}). Arriba, ${n(cover.falta)}. Del otro lado, una burbuja de chat en espera: ${n(cover.espera)}.`;
+    case 'embudo':
+      return `Ilustración de un embudo. Arriba entra mucho (${n(cover.entra)}), abajo sale poco (${n(cover.sale)}) y por una grieta se escapa algo: ${n(cover.fuga)}.`;
+    case 'reloj':
+      return `Ilustración de un reloj de arena. Arriba, ${n(cover.llega)}. En el medio, ${n(cover.espera)}. Abajo, ${n(cover.pierde)}.`;
+    case 'balanza':
+      return `Ilustración de una balanza. En un plato, ${n(cover.a)}. En el otro, ${n(cover.b)}. En el centro, ${n(cover.decide)}.`;
+    case 'iceberg':
+      return `Ilustración de un iceberg. Arriba del agua, ${n(cover.seVe)}. Debajo, mucho más grande, ${n(cover.noSeVe)}.`;
   }
+}
+
+/** Cápsulas que repiten escena de portada. Debe quedar vacío: cada portada tiene su propia ilustración. */
+export function capsulaCoverDuplicates(): string[] {
+  const seen = new Map<string, string>();
+  const dup: string[] = [];
+  for (const c of CAPSULAS) {
+    if (!c.cover) continue;
+    const prev = seen.get(c.cover.escena);
+    if (prev) dup.push(`"${c.slug}" repite la escena "${c.cover.escena}" de "${prev}"`);
+    else seen.set(c.cover.escena, c.slug);
+  }
+  return dup;
 }
 
 /** Imagen principal: la miniatura del video o, si no hay video, la portada dibujada. */
