@@ -95,6 +95,126 @@ export interface Capsula {
 
 export const CAPSULAS: Capsula[] = [
   {
+    slug: 'por-que-mis-clientes-notan-cuando-entra-alguien-nuevo',
+    area: 'onboarding',
+    title: '¿Por qué mis clientes notan cuando entra alguien nuevo al equipo?',
+    description:
+      'En servicios, la persona nueva aprende las tareas pero no qué puede aprobar sola. Mientras pregunta, el cliente espera. Cómo armar un onboarding que lo evite.',
+    summary: [
+      'En una empresa de servicios, lo que el cliente compra es cómo lo atienden. Y lo atiende la persona que esté ese día, aunque haya entrado hace dos semanas.',
+      'Esa persona aprende rápido las tareas. Lo que no sabe es qué puede aprobar sola, qué cliente necesita otro trato y cuándo tiene que consultar. Mientras pregunta, el cliente espera.',
+      'Esta cápsula muestra qué suele faltar en el onboarding y cómo armar uno que le enseñe a la persona nueva a decidir, además de hacer las tareas.',
+    ],
+    cover: {
+      motif: 'puente',
+      desde: { eyebrow: 'Tu equipo', label: 'Sabe qué aprobar' },
+      puente: { eyebrow: 'Onboarding', label: 'Casos y su porqué' },
+      hacia: { eyebrow: 'Persona nueva', label: 'Atiende sola' },
+      nota: 'El cliente nota lo que nadie le explicó',
+    },
+    datePublished: '2026-12-23',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'En una empresa de servicios no hay una caja que el cliente pueda abrir y revisar. Lo que compra es cómo lo atienden: qué tan rápido le responden, si le resuelven y si le dicen lo mismo que la vez anterior. Para ese cliente, la persona que le contesta es la empresa entera.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando entra alguien nuevo, el onboarding suele cubrir lo de siempre: las herramientas, el organigrama, los procesos escritos y unos días al lado de un compañero. Con eso aprende a hacer las tareas. Lo que no aprende es lo que nadie escribió: qué puede aprobar sin preguntar.',
+          },
+          {
+            type: 'p',
+            text: 'En una agencia, un cliente pide una ronda más de cambios en una pieza que ya estaba cerrada. En una firma contable, un cliente pide adelantar un informe una semana. En una empresa de mantenimiento, un cliente llama un sábado por una falla que el contrato no trata como urgente. La persona con experiencia sabe qué responder en cada caso. La persona nueva no.',
+          },
+          {
+            type: 'p',
+            text: 'Entonces pasa una de dos cosas. Pregunta todo, y el cliente espera una respuesta que antes le llegaba en minutos. O decide sola para no molestar, y promete algo que la empresa no puede cumplir o regala trabajo que nadie va a cobrar. En los dos casos, el cliente lo nota antes que el jefe.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'El onboarding enseña herramientas y procesos, pero no los casos que se salen de la regla.',
+              'Se le dice a la persona nueva "pregunta lo que necesites", sin decirle a quién ni qué puede resolver sola.',
+              'Se le asignan clientes desde el primer día sin contarle cuáles necesitan un trato especial.',
+              'Lo que aprende al lado de un compañero depende de ese compañero. Con otro compañero, aprendería otra forma de atender.',
+              'Nadie revisa sus primeras respuestas. Los errores aparecen semanas después, cuando el cliente reclama.',
+              'El onboarding se mide por cuántas capacitaciones hizo la persona y no por cuándo empezó a atender sin ayuda.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Para nosotros, un buen onboarding no termina cuando la persona sabe hacer las tareas. Termina cuando puede atender a un cliente sola y decidir como lo haría alguien con experiencia en tu empresa. Eso se puede preparar antes de que llegue. Lo hacemos en cinco pasos:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Junta los pedidos que se salen de la regla',
+                text: 'Pídele a tu equipo que anote, durante dos semanas, cada pedido de un cliente que no tenía una respuesta obvia: qué pidió, qué se respondió y quién decidió.',
+              },
+              {
+                label: '2. Separa lo que puede resolver sola',
+                text: 'Para cada tipo de pedido, define qué puede responder la persona nueva sin preguntar, qué tiene que consultar y con quién. Un cambio menor quizá lo aprueba sola. Adelantar una entrega, no.',
+              },
+              {
+                label: '3. Escribe el porqué',
+                text: 'Junto a cada regla, anota qué se mira para decidir: cuánto cuesta aceptar, qué dice el contrato y qué historia tiene ese cliente. Con el porqué, la persona puede resolver un caso parecido que no está en la lista.',
+              },
+              {
+                label: '4. Revisa sus primeras respuestas',
+                text: 'Durante el primer mes, alguien con experiencia revisa una vez por semana lo que la persona nueva respondió. Así se ajusta a tiempo, antes de que el cliente reclame.',
+              },
+              {
+                label: '5. Mide cuándo atiende sola',
+                text: 'El número que importa es cuántas semanas tarda en atender a un cliente sin pedir ayuda. Si cada persona nueva tarda lo mismo o más, el problema está en el onboarding y no en la persona.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Con esto, la persona nueva llega con una guía de casos reales y el cliente recibe la misma respuesta, lo atienda quien lo atienda. También sirve para la IA: un asistente puede ayudarle a la persona nueva a encontrar la respuesta en segundos, siempre que la empresa haya escrito qué se puede aprobar y por qué. Si esa guía no existe, la IA no la inventa. En A:BRA lo decimos así: la IA ejecuta, el criterio decide.',
+          },
+        ],
+      },
+    ],
+    question: 'Si mañana entra alguien nuevo a tu equipo y un cliente le pide algo fuera de lo normal, ¿sabe qué puede responder sin preguntar?',
+    faq: [
+      {
+        q: '¿Qué debería incluir el onboarding en una empresa de servicios?',
+        a: 'Además de las herramientas y los procesos, los casos que se salen de la regla: qué puede aprobar la persona nueva sola, qué tiene que consultar, con quién y por qué se decide así.',
+      },
+      {
+        q: '¿Cuánto debería durar el onboarding?',
+        a: 'Depende del rol. Más útil que fijar una duración es medir cuándo la persona empieza a atender clientes sin ayuda y revisar qué la frenó.',
+      },
+      {
+        q: '¿Alcanza con que la persona nueva acompañe a un compañero con experiencia?',
+        a: 'Ayuda, pero lo que aprende depende de ese compañero. Si los casos y las reglas están escritos, todas las personas nuevas aprenden la misma forma de atender.',
+      },
+      {
+        q: '¿Cómo ayuda la IA en el onboarding?',
+        a: 'Puede responder las dudas del día a día y mostrar casos parecidos, siempre que la empresa haya escrito sus reglas y su porqué. Sin eso, la IA no tiene de dónde sacar la respuesta.',
+      },
+    ],
+    cta: {
+      title: '¿Tu persona nueva sabe qué puede aprobar sola?',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, dónde se separan los criterios y qué falta definir para que alguien nuevo atienda igual. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
     slug: 'vale-la-pena-pagarle-un-curso-de-ia-a-mi-equipo',
     area: 'onboarding',
     title: '¿Vale la pena pagarle un curso de IA a mi equipo?',
