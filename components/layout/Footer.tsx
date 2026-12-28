@@ -108,6 +108,24 @@ export default function Footer() {
             © {new Date().getFullYear()} A:BRA Latam
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
+            {/* Insignia de verificación de TechBehemoths: el enlace tiene que ser follow para que verifiquen el perfil */}
+            <a
+              href="https://techbehemoths.com/company/abra-latam"
+              target="_blank"
+              rel="noopener"
+              data-techbehemoths-verification
+              className="inline-flex items-center opacity-80 hover:opacity-100 transition-opacity"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                alt="TechBehemoths Verification"
+                width={110}
+                height={32}
+                loading="lazy"
+                className="h-8 w-auto"
+              />
+            </a>
             <Link
               href={`/${locale}/privacy`}
               className="link-underline text-[10px] text-white/60 hover:text-primary transition-colors uppercase tracking-widest font-light"
