@@ -381,6 +381,78 @@ function iceberg(c: CoverDe<'iceberg'>): Escena {
   };
 }
 
+/* ----------------------------- Camino ----------------------------- */
+/* Un camino que deja atrás una etapa y llega a un sol que sale en el horizonte. */
+
+function camino(c: CoverDe<'camino'>): Escena {
+  const fx = 930;
+  const hz = 262;
+  const r = 96;
+  const borde = `M690 630 L${fx - 12} ${hz} M${fx + 12} ${hz} L1170 630`;
+  const ruta = `M690 630 L${fx - 12} ${hz} L${fx + 12} ${hz} L1170 630 Z`;
+  const sol = `M${fx - r} ${hz} A${r} ${r} 0 0 1 ${fx + r} ${hz} Z`;
+  const contorno = `M690 630 L${fx - 12} ${hz} L${fx - r} ${hz} A${r} ${r} 0 0 1 ${fx + r} ${hz} L${fx + 12} ${hz} L1170 630 Z`;
+  // Rayas del centro: más largas y separadas cuanto más cerca.
+  const rayas = [0.12, 0.24, 0.39, 0.57, 0.8].map((t) => {
+    const y0 = hz + (630 - hz) * t;
+    const y1 = hz + (630 - hz) * Math.min(1, t + 0.04 + t * 0.12);
+    return `M${fx} ${y0.toFixed(1)} L${fx} ${y1.toFixed(1)}`;
+  });
+  const rayos = Array.from({ length: 9 }, (_, i) => {
+    const a = Math.PI * (0.1 + (0.8 * i) / 8);
+    const x0 = fx - Math.cos(a) * (r + 18);
+    const y0 = hz - Math.sin(a) * (r + 18);
+    const x1 = fx - Math.cos(a) * (r + 58);
+    const y1 = hz - Math.sin(a) * (r + 58);
+    return `M${pt(x0, y0)} L${pt(x1, y1)}`;
+  });
+  // Mojón al costado del camino, a mitad de recorrido.
+  const mx = 1072;
+  const my = 470;
+
+  const art = (
+    <g>
+      <defs>
+        <linearGradient id="caminoSol" x1="0" y1={hz - r} x2="0" y2={hz} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={PALE} stopOpacity="1" />
+          <stop offset="0.5" stopColor={WARM} stopOpacity="0.95" />
+          <stop offset="1" stopColor={WARM} stopOpacity="0.6" />
+        </linearGradient>
+        <linearGradient id="caminoRuta" x1="0" y1={hz} x2="0" y2="630" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={WARM} stopOpacity="0.45" />
+          <stop offset="0.4" stopColor={AQUA} stopOpacity="0.25" />
+          <stop offset="1" stopColor={PROFUNDO} stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      {/* Sol que sale en el horizonte */}
+      <circle cx={fx} cy={hz} r={r + 30} fill={WARM} opacity="0.35" filter="url(#soft)" />
+      <path d={sol} fill="url(#caminoSol)" />
+      {rayos.map((d, i) => luz(`rayo${i}`, d, WARM, 3))}
+      {/* Línea del horizonte */}
+      {luz('horizonte', `M620 ${hz} L1200 ${hz}`, AQUA_BRIGHT, 2.5)}
+      {/* El camino */}
+      <path d={ruta} fill="url(#caminoRuta)" />
+      {luz('bordes', borde, AQUA_BRIGHT, 3.5)}
+      {rayas.map((d, i) => luz(`raya${i}`, d, PALE, 2 + i * 0.8))}
+      {/* Mojón */}
+      <path d={`M${mx - 16} ${my + 70} L${mx - 16} ${my + 10} Q${mx} ${my - 8} ${mx + 16} ${my + 10} L${mx + 16} ${my + 70} Z`} fill={NIGHT} fillOpacity="0.9" />
+      {luz('mojon', `M${mx - 16} ${my + 70} L${mx - 16} ${my + 10} Q${mx} ${my - 8} ${mx + 16} ${my + 10} L${mx + 16} ${my + 70} Z`, AQUA_BRIGHT, 2.5)}
+      <circle cx={mx} cy={my + 24} r="5" fill={WARM} />
+    </g>
+  );
+
+  return {
+    centro: { x: fx, y: 380 },
+    halo: contorno,
+    art,
+    tags: [
+      { x: 1176, y: 104, align: 'right', node: c.horizonte, color: WARM },
+      { x: 1176, y: my + 92, align: 'right', node: c.mojon, color: AQUA_BRIGHT },
+      { x: 640, y: 548, align: 'left', node: c.atras, color: PALE },
+    ],
+  };
+}
+
 /* ----------------------------- Registro ----------------------------- */
 
 const ESCENAS: { [K in EscenaId]: (c: CoverDe<K>) => Escena } = {
@@ -390,6 +462,7 @@ const ESCENAS: { [K in EscenaId]: (c: CoverDe<K>) => Escena } = {
   reloj,
   balanza,
   iceberg,
+  camino,
 };
 
 export function escena(cover: CapsulaCover): Escena {

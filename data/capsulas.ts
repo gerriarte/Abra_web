@@ -50,6 +50,8 @@ export interface CoverNode {
  * - reloj: reloj de arena, lo que llega pierde valor mientras espera (llega, espera, pierde).
  * - balanza: dos opciones en los platos, dónde poner plata o esfuerzo (a, b, decide).
  * - iceberg: lo que se ve es poco y lo que no queda a la vista es enorme (seVe, noSeVe).
+ * - camino: un camino que va de lo que quedó atrás a un sol que sale en el horizonte,
+ *   con un mojón a mitad de camino (atras, mojon, horizonte). Sirve para un cambio de año o de etapa.
  * Si ninguna representa el tema con claridad, sumá una escena nueva: su
  * variante acá, su texto en `capsulaCoverAlt` y su dibujo en escenas.tsx.
  * Los textos salen solo de la cápsula (sin cifras ni clientes que no estén en
@@ -62,7 +64,8 @@ export type CapsulaCover =
   | { escena: 'embudo'; entra: CoverNode; sale: CoverNode; fuga: CoverNode; nota?: string }
   | { escena: 'reloj'; llega: CoverNode; espera: CoverNode; pierde: CoverNode; nota?: string }
   | { escena: 'balanza'; a: CoverNode; b: CoverNode; decide: CoverNode; nota?: string }
-  | { escena: 'iceberg'; seVe: CoverNode; noSeVe: CoverNode; nota?: string };
+  | { escena: 'iceberg'; seVe: CoverNode; noSeVe: CoverNode; nota?: string }
+  | { escena: 'camino'; atras: CoverNode; mojon: CoverNode; horizonte: CoverNode; nota?: string };
 
 export interface CapsulaSection {
   heading: string;
@@ -107,6 +110,199 @@ export interface Capsula {
 }
 
 export const CAPSULAS: Capsula[] = [
+  {
+    slug: 'que-cambio-la-ia-en-2026-y-como-preparo-mi-empresa-para-2027',
+    area: 'ia',
+    title: '¿Qué cambió la IA en 2026 y cómo preparo mi empresa para 2027?',
+    description:
+      'Lo que pasó con la IA en 2026 que toca a cualquier empresa, lo que creemos que viene en 2027 y cinco pasos para empezar el año con tu empresa preparada.',
+    summary: [
+      'En 2026 casi todas las empresas ya usaban IA. Muy pocas lograron que eso se notara en sus resultados.',
+      'Los agentes salieron del demo y empezaron a comprar, cotizar y hacer trabajo de oficina. Tus clientes empezaron a leer una respuesta de IA antes de llegar a tu web.',
+      'Esta cápsula repasa los hechos del año con fuentes, propone cinco hipótesis para 2027 y cinco pasos para preparar tu empresa en enero.',
+    ],
+    cover: {
+      escena: 'camino',
+      atras: { eyebrow: '2026', label: 'Todos usan IA' },
+      mojon: { eyebrow: 'Lo que falta', label: 'Criterio escrito' },
+      horizonte: { eyebrow: '2027', label: 'Agentes que deciden' },
+      nota: 'La herramienta ya llegó, falta el criterio',
+    },
+    datePublished: '2026-12-28',
+    sections: [
+      {
+        heading: 'Lo que pasó en 2026',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Fue un año con mucho ruido: un modelo nuevo cada semana y una promesa nueva cada día. Si dejamos de lado los anuncios, quedan seis hechos que tocan a cualquier empresa, venda lo que venda.',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: 'Casi todos usan IA, pocos ganan con ella',
+                text: 'En la encuesta global de McKinsey de 2026, casi nueve de cada diez empresas dicen usar IA en al menos un área. Solo el 37% ve algún efecto en su utilidad operativa, y las que sacan mucho valor siguen siendo cerca del 6%, igual que en 2025.',
+              },
+              {
+                label: 'Los agentes pasaron del demo al trabajo',
+                text: 'Un agente no solo responde: hace la tarea. Llena el formulario, busca el dato, manda el correo. En la misma encuesta, unas dos de cada diez empresas dicen que ya los usan en toda la organización. Entre las grandes, cuatro de cada diez.',
+              },
+              {
+                label: 'Se puso en duda pagar por usuario',
+                text: 'En febrero aparecieron agentes que hacen trabajo de oficina y las acciones de las empresas de software cayeron cerca de 25% desde sus máximos. La pregunta de fondo: si un agente hace parte del trabajo de varias personas, ¿cuántas licencias necesita una empresa?',
+              },
+              {
+                label: 'Los agentes empezaron a comprar',
+                text: 'En enero, el buscador más usado del mundo, junto con grandes cadenas de venta y redes de tarjetas, presentó un estándar abierto para que un agente busque, compare y pague a nombre de una persona.',
+              },
+              {
+                label: 'Tu cliente lee una respuesta antes de llegar a ti',
+                text: 'En Estados Unidos, el 59% de los adultos ya ve resúmenes de IA en sus búsquedas a menudo, contra 45% un año antes. Y el 58% confía al menos algo en lo que dicen. Lo primero que el cliente lee de tu categoría ya no lo escribiste tú.',
+              },
+              {
+                label: 'La regulación se movió más lento de lo anunciado',
+                text: 'Europa postergó las reglas para los usos de alto riesgo hasta diciembre de 2027 y agosto de 2028, pero desde agosto de 2026 exige avisar cuando alguien habla con una IA y marcar el contenido generado. En Colombia, el proyecto de ley del gobierno se archivó sin debate y uno nuevo, radicado en julio, espera su primer debate. En América Latina también nació Latam-GPT, un modelo abierto entrenado con datos de la región.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Si se juntan los seis, la herramienta dejó de ser el problema. Está en todas partes y cada vez cuesta menos. Lo que separa a la empresa que gana de la que solo gasta es otra cosa: si tiene claro qué es un cliente para ella, cómo decide y quién responde cuando decide una máquina.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que creemos que viene en 2027',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Lo que sigue no son hechos. Son hipótesis nuestras, armadas con lo que vimos este año en empresas de la región. Las vamos a revisar en diciembre de 2027.',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Te van a elegir antes de que te enteres',
+                text: 'El cliente le va a pedir a una IA que compare proveedores y va a llegar con dos o tres nombres. Si tu oferta, tus precios de referencia y tus condiciones no están claros y a la vista, no entras en esa lista. Y no hay forma de saber que la perdiste.',
+              },
+              {
+                label: '2. Un agente te va a pedir cotización',
+                text: 'Primero en compras que se repiten: insumos, repuestos, viajes, servicios de mantenimiento. Gana el que responde rápido y completo. Del otro lado, vas a tener que decidir qué puede aceptar tu propio agente sin que lo vea una persona: qué descuento, qué plazo, qué cliente.',
+              },
+              {
+                label: '3. Te van a preguntar quién responde',
+                text: 'Cuando un agente da un descuento, mueve presupuesto de pauta o rechaza un reclamo, el cliente va a querer saber quién tomó la decisión y por qué. Esa pregunta va a empezar a aparecer en contratos y propuestas, sobre todo en agencias y consultoras.',
+              },
+              {
+                label: '4. Cobrar por persona o por hora va a pesar menos',
+                text: 'Si el software deja de cobrarse por usuario, los servicios van por el mismo camino. Vas a ver más precios por uso o por resultado. Revisa lo que pagas en licencias y piensa cómo cobras tú, antes de que tu cliente te lo pregunte.',
+              },
+              {
+                label: '5. Muchos pilotos se van a cerrar',
+                text: 'Gartner predijo en 2025 que más del 40% de los proyectos de agentes se cancelarán antes de que termine 2027, por costos que suben, valor poco claro o riesgos mal controlados. Creemos que van a sobrevivir los que tienen un número de negocio y una persona a cargo, no los que tienen la mejor herramienta.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo prepararte en enero',
+        blocks: [
+          {
+            type: 'p',
+            text: 'No hace falta comprar otra herramienta. Hace falta ordenar lo que la IA no puede adivinar de tu empresa. Lo hacemos en cinco pasos:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Haz la lista de dónde ya se usa IA',
+                text: 'Pregunta área por área quién la usa, para qué tarea y con qué datos de clientes. Casi siempre aparece más uso del que el dueño cree, y sin reglas.',
+              },
+              {
+                label: '2. Escribe cómo decide tu empresa en un área',
+                text: 'Elige uno de los cuatro pilares: cómo se vende, cómo se registra en el CRM, dónde se invierte o cómo se atiende. Anota qué se mira, quién decide y qué excepciones se aceptan. Eso es lo que un agente va a necesitar para trabajar bien.',
+              },
+              {
+                label: '3. Mira qué dice una IA de tu empresa',
+                text: 'Hazle a dos o tres asistentes las preguntas que haría tu cliente, como quién vende lo que tú vendes en tu ciudad. Fíjate si apareces y si lo que dicen es correcto. Después corrige tu web, tus condiciones y tus fichas.',
+              },
+              {
+                label: '4. Define qué puede decidir una máquina',
+                text: 'Para cada uso, pon límites claros: hasta qué monto, con qué tipo de cliente y en qué casos tiene que consultar. Que cada decisión quede registrada y que haya una persona con nombre que responda por ella.',
+              },
+              {
+                label: '5. Ponle un número de negocio a cada uso',
+                text: 'No horas ahorradas en general. Tiempo de respuesta al cliente, ventas cerradas, errores en facturas. Si en 90 días el número no se mueve, ese uso se cierra y la plata va a otro.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Las empresas que en 2027 deleguen más en la IA no van a ser las que compraron más licencias. Van a ser las que escribieron cómo deciden. En A:BRA lo decimos así: la IA ejecuta, el criterio decide.',
+          },
+        ],
+      },
+    ],
+    question: 'De todo lo que tu empresa decide cada semana, ¿qué le podrías dejar a una IA en 2027 porque ya tienes escrito cómo se decide?',
+    faq: [
+      {
+        q: '¿Qué fue lo más importante de la IA en 2026 para una empresa?',
+        a: 'Que el uso se volvió casi general y el resultado no. La mayoría de las empresas usa IA, pero pocas la ven en sus números. La diferencia está en lo que la empresa tiene definido: cómo decide y quién responde.',
+      },
+      {
+        q: '¿Qué es un agente de IA?',
+        a: 'Un sistema que no solo responde preguntas sino que hace tareas: busca información, llena formularios, manda mensajes o compra. Por eso necesita límites claros sobre qué puede decidir solo.',
+      },
+      {
+        q: '¿Ya hay una ley de IA en Colombia?',
+        a: 'A diciembre de 2026, no. Hay un proyecto de ley en la Cámara que espera su primer debate. Mientras tanto, si la IA usa datos personales de tus clientes, aplican las reglas de protección de datos que ya existen.',
+      },
+      {
+        q: '¿Por dónde empiezo en enero?',
+        a: 'Por la lista de dónde ya se usa IA en tu empresa y por escribir cómo se decide en un área. Con eso sabes qué puedes delegar y qué número vas a mirar.',
+      },
+    ],
+    sources: [
+      {
+        label: 'McKinsey: The state of AI in 2026, encuesta global (agosto de 2026)',
+        url: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai',
+      },
+      {
+        label: "Bain & Company: Why SaaS stocks have dropped and what it signals for software's next chapter (febrero de 2026)",
+        url: 'https://bain.com/insights/why-saas-stocks-have-dropped-and-what-it-signals-for-softwares-next-chapter',
+      },
+      {
+        label: 'Google: herramientas y protocolo para el comercio con agentes, Universal Commerce Protocol (enero de 2026)',
+        url: 'https://blog.google/products/ads-commerce/agentic-commerce-ai-tools-protocol-retailers-platforms/',
+      },
+      {
+        label: 'Pew Research Center: Americans increasingly say they see AI summaries in search results (diciembre de 2026)',
+        url: 'https://www.pewresearch.org/short-reads/2026/12/07/americans-increasingly-say-they-see-ai-summaries-in-search-results/',
+      },
+      {
+        label: 'EUR-Lex: Reglamento (UE) 2026/1744, Ómnibus digital sobre IA (julio de 2026)',
+        url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj',
+      },
+      {
+        label: 'Cámara de Representantes de Colombia: Proyecto de Ley 025 de 2026, regulación de la IA',
+        url: 'https://www.camara.gov.co/inteligencia-artificial-2/',
+      },
+      {
+        label: 'Radio Universidad de Chile: lanzamiento de Latam-GPT (febrero de 2026)',
+        url: 'https://radio.uchile.cl/2026/02/10/gobierno-lanza-latam-gpt-el-primer-gran-modelo-de-lenguaje-abierto-de-america-latina/',
+      },
+      {
+        label: 'Gartner: más del 40% de los proyectos de IA agéntica se cancelarán a fines de 2027 (junio de 2025)',
+        url: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027',
+      },
+    ],
+    cta: {
+      title: '¿Sabes qué decisiones de tu empresa están listas para la IA?',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, qué reglas aplica y qué falta escribir antes de delegar en un agente. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
   {
     slug: 'por-que-mis-clientes-notan-cuando-entra-alguien-nuevo',
     area: 'onboarding',
@@ -1485,6 +1681,8 @@ export function capsulaCoverAlt(c: Capsula): string {
       return `Ilustración de una balanza. En un plato, ${n(cover.a)}. En el otro, ${n(cover.b)}. En el centro, ${n(cover.decide)}.`;
     case 'iceberg':
       return `Ilustración de un iceberg. Arriba del agua, ${n(cover.seVe)}. Debajo, mucho más grande, ${n(cover.noSeVe)}.`;
+    case 'camino':
+      return `Ilustración de un camino que se pierde en el horizonte. Atrás, ${n(cover.atras)}. A mitad de camino, un mojón: ${n(cover.mojon)}. En el horizonte sale el sol: ${n(cover.horizonte)}.`;
   }
 }
 
