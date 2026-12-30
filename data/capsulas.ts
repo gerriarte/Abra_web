@@ -32,32 +32,51 @@ export type CapsulaBlock =
 /**
  * Figuras: diagramas en el medio del texto para mostrar procesos, flujos y
  * caminos esperados. Se dibujan solas en el build (lib/capsulas/figuras.tsx)
- * en el estilo de las portadas, en dos formatos: ancho para pantalla grande y
- * alto para el celular, en /figuras/capsulas/<slug>--<id>-<ancho|alto>.png.
+ * con la gramática de abra-diagramas: la forma dice qué es cada cosa (óvalo =
+ * inicio o final, rombo = decisión, caja = acción, caja punteada = causa) y el
+ * color tiene un solo significado (aqua = camino esperado, cálido = camino que
+ * sale mal). Dos formatos: ancho para pantalla grande y alto para el celular,
+ * en /figuras/capsulas/<slug>--<id>-<ancho|alto>.png.
  *
  * Tipos:
- * - decision: un pedido entra y pasa por preguntas en orden. Cada pregunta
- *   tiene una salida al costado (cuándo se sale y qué pasa) y, si sigue, una
- *   etiqueta corta en la flecha (`sigue`). Lo que pasa todas llega a `final`.
- * - caminos: un mismo punto de partida y dos caminos lado a lado, uno que
- *   sale mal y otro que sale bien, cada uno con sus pasos y su resultado.
+ * - decision: un pedido entra, pasa por preguntas (rombos) y lo que pasa todas
+ *   llega a `final`. Cada pregunta tiene una salida al costado: `sale` dice si
+ *   se sale con SÍ o con NO, y `salida` qué pasa. `foco` marca la pregunta que
+ *   más importa (una sola).
+ * - caminos: un punto de partida, una causa opcional y dos caminos lado a lado
+ *   (uno que sale mal y uno esperado), cada uno con 1 a 3 acciones y su final.
+ *   `titulo` del camino va como rótulo corto en la flecha.
  *
- * Los textos salen solo de la cápsula, sin cifras ni clientes nuevos. Textos
- * cortos: una pregunta o paso en una o dos líneas. `id` es único dentro de la
- * cápsula y forma parte del nombre del archivo.
+ * Lectura en 3 segundos: 2 a 5 palabras por nodo, sin rótulos de relleno.
+ * Los textos salen solo de la cápsula, sin cifras ni clientes nuevos. `id` es
+ * único dentro de la cápsula y forma parte del nombre del archivo. `remate` es
+ * la idea en una línea que va al pie de la figura.
  */
 export type CapsulaFigura =
   | {
       tipo: 'decision';
       id: string;
+      /** Rótulo corto en mayúsculas de la cabecera, como "TRES PREGUNTAS". */
+      etiqueta: string;
       titulo: string;
       entrada: string;
-      pasos: Array<{ pregunta: string; cuando: string; salida: string; sigue?: string }>;
+      pasos: Array<{ pregunta: string; sale: 'si' | 'no'; salida: string; foco?: boolean }>;
       final: string;
+      remate?: string;
     }
-  | { tipo: 'caminos'; id: string; titulo: string; inicio: string; caminos: [FiguraCamino, FiguraCamino] };
+  | {
+      tipo: 'caminos';
+      id: string;
+      etiqueta: string;
+      titulo: string;
+      inicio: string;
+      causa?: string;
+      caminos: [FiguraCamino, FiguraCamino];
+      remate?: string;
+    };
 
 export interface FiguraCamino {
+  /** Rótulo corto en la flecha, 2 o 3 palabras. */
   titulo: string;
   /** mal: el camino que suele pasar y no resuelve. bien: el camino esperado. */
   tono: 'mal' | 'bien';
@@ -191,22 +210,25 @@ export const CAPSULAS: Capsula[] = [
             figura: {
               tipo: 'caminos',
               id: 'dos-caminos',
-              titulo: 'El mismo mensaje del viernes, dos caminos',
-              inicio: 'Un cliente pregunta precio y stock',
+              etiqueta: 'Dos caminos',
+              titulo: 'El mismo hueco, dos arreglos',
+              inicio: 'Un cliente escribe el viernes',
+              causa: 'Nadie tiene asignado el canal',
               caminos: [
                 {
-                  titulo: 'Un chatbot encima del hueco',
+                  titulo: 'Chatbot encima',
                   tono: 'mal',
-                  pasos: ['El chatbot contesta en segundos', '"Un asesor te va a escribir"', 'Nadie tiene asignado el canal'],
-                  resultado: 'El cliente sigue esperando',
+                  pasos: ['El chatbot contesta', '"Un asesor te escribe"'],
+                  resultado: 'Sigue esperando',
                 },
                 {
                   titulo: 'Primero el proceso',
                   tono: 'bien',
-                  pasos: ['Responde el responsable del turno', 'Usa la respuesta que ya está escrita', 'Da el descuento que puede dar sin preguntar'],
-                  resultado: 'El cliente tiene su respuesta',
+                  pasos: ['Se asigna un responsable', 'Responde con lo escrito'],
+                  resultado: 'Tiene su respuesta',
                 },
               ],
+              remate: 'Arreglar el proceso cuesta menos que taparlo.',
             },
             caption: 'Si la demora viene de un hueco en el proceso, el chatbot lo hereda. Arreglar el proceso primero cuesta menos y muchas veces alcanza.',
           },
@@ -257,29 +279,16 @@ export const CAPSULAS: Capsula[] = [
             figura: {
               tipo: 'decision',
               id: 'tres-preguntas',
-              titulo: 'Tres preguntas antes de aprobar el gasto',
-              entrada: '"Queremos un chatbot"',
+              etiqueta: 'Tres preguntas',
+              titulo: 'Antes de aprobar el gasto',
+              entrada: 'Queremos un chatbot',
               pasos: [
-                {
-                  pregunta: '¿Qué tiene que cambiar y cómo se ve hoy?',
-                  cuando: 'Nadie lo puede escribir',
-                  salida: 'Todavía no hay proyecto',
-                  sigue: 'Está escrito',
-                },
-                {
-                  pregunta: '¿Se arregla con una regla o un proceso?',
-                  cuando: 'La demora baja',
-                  salida: 'Te ahorraste un desarrollo',
-                  sigue: 'No baja',
-                },
-                {
-                  pregunta: '¿La IA tiene con qué responder?',
-                  cuando: 'El criterio no está escrito',
-                  salida: 'El chatbot va a adivinar',
-                  sigue: 'Sí tiene',
-                },
+                { pregunta: '¿Se puede medir hoy?', sale: 'no', salida: 'Todavía no hay proyecto' },
+                { pregunta: '¿Alcanza una regla?', sale: 'si', salida: 'Se resuelve sin IA', foco: true },
+                { pregunta: '¿Hay con qué responder?', sale: 'no', salida: 'La IA adivinaría' },
               ],
-              final: 'Construir, con el punto de partida medido',
+              final: 'Construir con IA',
+              remate: 'La IA ejecuta, el criterio decide.',
             },
             caption: 'Cada pregunta puede frenar el pedido o resolverlo sin IA. Lo que pasa las tres llega a construirse con lo que el proveedor necesita para hacerlo bien.',
           },
@@ -2054,13 +2063,14 @@ export function capsulaFiguraAlt(f: CapsulaFigura): string {
   switch (f.tipo) {
     case 'decision': {
       const pasos = f.pasos
-        .map((p, i) => `Pregunta ${i + 1}: ${p.pregunta} ${p.cuando}: ${p.salida}.${p.sigue ? ` Si no, sigue (${p.sigue}).` : ''}`)
+        .map((p, i) => `Pregunta ${i + 1}: ${p.pregunta} Si la respuesta es ${p.sale === 'si' ? 'sí' : 'no'}: ${p.salida}.`)
         .join(' ');
-      return `Diagrama de decisión: ${f.titulo}. Entra: ${f.entrada}. ${pasos} Lo que pasa todas las preguntas: ${f.final}.`;
+      return `Diagrama de decisión: ${f.titulo}. Entra: ${f.entrada}. ${pasos} Si pasa todas: ${f.final}.`;
     }
     case 'caminos': {
-      const camino = (c: FiguraCamino) => `${c.titulo}: ${c.pasos.join(', luego ')}. Resultado: ${c.resultado}.`;
-      return `Diagrama de dos caminos: ${f.titulo}. Los dos parten de: ${f.inicio}. ${camino(f.caminos[0])} ${camino(f.caminos[1])}`;
+      const camino = (c: FiguraCamino) => `Camino "${c.titulo}": ${c.pasos.join(', luego ')}. Termina en: ${c.resultado}.`;
+      const causa = f.causa ? ` La causa: ${f.causa}.` : '';
+      return `Diagrama de dos caminos: ${f.titulo}. Parte de: ${f.inicio}.${causa} ${camino(f.caminos[0])} ${camino(f.caminos[1])}`;
     }
   }
 }
