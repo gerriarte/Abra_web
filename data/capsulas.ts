@@ -111,6 +111,118 @@ export interface Capsula {
 
 export const CAPSULAS: Capsula[] = [
   {
+    slug: 'mi-empresa-necesita-un-chatbot-o-responder-mas-rapido',
+    area: 'ia',
+    title: '¿Mi empresa necesita un chatbot o necesita responder más rápido?',
+    description:
+      'Antes de pagar un chatbot, revisa por qué tu empresa responde lento. Muchas veces se arregla con una regla o un proceso. Tres preguntas para decidir.',
+    summary: [
+      'Llega la queja de siempre: los clientes esperan demasiado una respuesta. Y la primera solución que aparece es "pongamos un chatbot".',
+      'Muchas veces la demora no viene de que falte IA. Viene de que nadie es dueño del canal, de que las respuestas no están escritas o de que todo espera una aprobación.',
+      'Esta cápsula te da tres preguntas para saber si tu problema merece IA antes de pagar un desarrollo, y qué pedirle a quien te lo propone.',
+    ],
+    cover: {
+      escena: 'embudo',
+      entra: { eyebrow: 'El pedido', label: 'Queremos un chatbot' },
+      sale: { eyebrow: 'Pasa el filtro', label: 'Lo que pide IA' },
+      fuga: { eyebrow: 'Se resuelve', label: 'Con una regla' },
+      nota: 'Primero mira por qué se tarda la respuesta',
+    },
+    datePublished: '2026-12-30',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Un cliente escribe por WhatsApp un viernes en la tarde. Pregunta un precio, si hay stock o cómo va su pedido. La respuesta llega el lunes, o no llega. El dueño se entera por una queja, o porque el cliente terminó comprándole a otro.',
+          },
+          {
+            type: 'p',
+            text: 'La reacción es entendible: "necesitamos un chatbot". Alguien pide una cotización, el proveedor muestra una demo que contesta en segundos y el proyecto arranca. Casi nadie pregunta antes por qué se tardaba la respuesta.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando se revisa, la causa pocas veces es que faltaba alguien que escribiera rápido. Nadie tenía asignado el canal. Las preguntas que más llegan no tenían una respuesta escrita en ningún lado. El precio dependía de que el gerente aprobara un descuento. El estado del pedido estaba en un sistema que el vendedor no podía ver.',
+          },
+          {
+            type: 'p',
+            text: 'Si le pones un chatbot encima a eso, el chatbot hereda los mismos huecos. Contesta rápido, pero contesta "un asesor te va a escribir" y el asesor sigue sin aparecer. O peor: inventa una respuesta porque nadie le dio la correcta. Pagaste un desarrollo y el cliente sigue esperando.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Se pide "IA" antes de describir el problema. El pedido es la herramienta, no lo que tiene que cambiar.',
+              'Nadie midió cuánto se tarda hoy en responder ni dónde se traba. Sin ese punto de partida, no hay forma de saber si el chatbot mejoró algo.',
+              'Las buenas respuestas viven en la cabeza de dos o tres personas. El chatbot no las puede leer.',
+              'Las preguntas que más llegan necesitan un dato de otro sistema, como el inventario o los pedidos, y nadie conectó ese sistema.',
+              'La demo se hace con preguntas fáciles. Las difíciles, como reclamos, excepciones o negociaciones, son las que más tiempo le quitan al equipo.',
+              'Se acuerda qué se va a construir, pero no qué tiene que pasar para decir que funcionó.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cuando alguien en tu empresa pide IA, en realidad está proponiendo una apuesta: "si tuviéramos esto, pasaría tal cosa". Antes de construir, hay que ver si la apuesta se sostiene. Para un dueño, eso se resume en tres preguntas que puedes hacerle a tu equipo o a tu proveedor antes de aprobar el gasto:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. ¿Qué tiene que cambiar y cómo lo vamos a ver?',
+                text: 'Pide que el problema se escriba sin nombrar la herramienta. No "queremos un chatbot", sino "los clientes esperan hasta el día siguiente para saber si hay stock". Y que diga cómo se mide hoy: cuánto tarda la primera respuesta y cuántas consultas quedan sin contestar. Si nadie puede escribir eso, todavía no hay proyecto.',
+              },
+              {
+                label: '2. ¿Se arregla con una regla o un proceso?',
+                text: 'Prueba primero lo barato. Asigna un responsable por turno, escribe las respuestas a las preguntas que más se repiten y define qué descuento puede dar el vendedor sin preguntar. Si con eso la demora baja, te ahorraste un desarrollo. Si no baja, ya sabes que el problema está en otro lado.',
+              },
+              {
+                label: '3. ¿La IA tiene con qué responder?',
+                text: 'La IA ayuda cuando llegan muchas consultas, se parecen entre sí y la respuesta correcta existe en algún lado: un catálogo, una política escrita, el sistema de pedidos. Si la respuesta depende de que alguien decida caso por caso y ese criterio no está escrito, el chatbot va a adivinar.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Si el pedido pasa las tres preguntas, ahí sí tiene sentido construir. Y llegas con lo que cualquier proveedor necesita para hacerlo bien: el problema escrito, cómo se mide hoy y las respuestas que el asistente tiene que dar. Ese punto de partida también es lo que vas a necesitar después, cuando te entreguen el asistente y tengas que decidir si funciona bien. Sin él, esa pregunta no tiene respuesta. En A:BRA lo decimos así: la IA ejecuta, el criterio decide.',
+          },
+        ],
+      },
+    ],
+    question: 'La última vez que alguien en tu empresa pidió "meterle IA" a algo, ¿pudo decir qué iba a cambiar y cómo se veía eso antes de empezar?',
+    faq: [
+      {
+        q: '¿Cuándo sí conviene un chatbot?',
+        a: 'Cuando llegan muchas consultas parecidas, las respuestas están escritas o salen de un sistema y el cliente necesita respuesta fuera del horario del equipo. Funciona mejor si además sabe cuándo pasarle la conversación a una persona.',
+      },
+      {
+        q: '¿Qué le pido a un proveedor antes de aprobar un desarrollo con IA?',
+        a: 'Que describa el problema sin nombrar la herramienta, que diga cómo se mide hoy y qué tiene que mejorar para darlo por bueno, y qué información de tu empresa necesita para responder bien. Si solo trae una demo, falta lo más importante.',
+      },
+      {
+        q: '¿Y si mi equipo responde bien pero no da abasto?',
+        a: 'Ahí la IA puede ayudar: contesta las preguntas repetidas y le deja a la gente las difíciles. Igual conviene escribir antes esas respuestas y decidir qué casos tienen que pasar siempre a una persona.',
+      },
+      {
+        q: '¿Un chatbot puede reemplazar al equipo de atención?',
+        a: 'Puede encargarse de lo repetido. Los reclamos, las excepciones y las negociaciones siguen necesitando a alguien con criterio. Un buen diseño define desde el principio qué casos pasan a una persona y en qué momento.',
+      },
+    ],
+    cta: {
+      title: '¿Sabes qué problemas de tu empresa merecen IA y cuáles no?',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, qué reglas faltan escribir y dónde la IA ayudaría de verdad. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
     slug: 'cuando-doy-por-perdida-una-oportunidad',
     area: 'ventas',
     title: '¿Cuándo doy por perdida una oportunidad?',
