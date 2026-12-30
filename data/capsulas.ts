@@ -26,7 +26,44 @@ export type CapsulaBlock =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'steps'; items: Array<{ label: string; text: string }> }
-  | { type: 'quote'; text: string; source?: string };
+  | { type: 'quote'; text: string; source?: string }
+  | { type: 'figura'; figura: CapsulaFigura; caption: string };
+
+/**
+ * Figuras: diagramas en el medio del texto para mostrar procesos, flujos y
+ * caminos esperados. Se dibujan solas en el build (lib/capsulas/figuras.tsx)
+ * en el estilo de las portadas, en dos formatos: ancho para pantalla grande y
+ * alto para el celular, en /figuras/capsulas/<slug>--<id>-<ancho|alto>.png.
+ *
+ * Tipos:
+ * - decision: un pedido entra y pasa por preguntas en orden. Cada pregunta
+ *   tiene una salida al costado (cuándo se sale y qué pasa) y, si sigue, una
+ *   etiqueta corta en la flecha (`sigue`). Lo que pasa todas llega a `final`.
+ * - caminos: un mismo punto de partida y dos caminos lado a lado, uno que
+ *   sale mal y otro que sale bien, cada uno con sus pasos y su resultado.
+ *
+ * Los textos salen solo de la cápsula, sin cifras ni clientes nuevos. Textos
+ * cortos: una pregunta o paso en una o dos líneas. `id` es único dentro de la
+ * cápsula y forma parte del nombre del archivo.
+ */
+export type CapsulaFigura =
+  | {
+      tipo: 'decision';
+      id: string;
+      titulo: string;
+      entrada: string;
+      pasos: Array<{ pregunta: string; cuando: string; salida: string; sigue?: string }>;
+      final: string;
+    }
+  | { tipo: 'caminos'; id: string; titulo: string; inicio: string; caminos: [FiguraCamino, FiguraCamino] };
+
+export interface FiguraCamino {
+  titulo: string;
+  /** mal: el camino que suele pasar y no resuelve. bien: el camino esperado. */
+  tono: 'mal' | 'bien';
+  pasos: string[];
+  resultado: string;
+}
 
 /** Un nodo del dibujo de portada: etiqueta corta en mayúsculas y texto breve. */
 export interface CoverNode {
@@ -149,6 +186,30 @@ export const CAPSULAS: Capsula[] = [
             type: 'p',
             text: 'Si le pones un chatbot encima a eso, el chatbot hereda los mismos huecos. Contesta rápido, pero contesta "un asesor te va a escribir" y el asesor sigue sin aparecer. O peor: inventa una respuesta porque nadie le dio la correcta. Pagaste un desarrollo y el cliente sigue esperando.',
           },
+          {
+            type: 'figura',
+            figura: {
+              tipo: 'caminos',
+              id: 'dos-caminos',
+              titulo: 'El mismo mensaje del viernes, dos caminos',
+              inicio: 'Un cliente pregunta precio y stock',
+              caminos: [
+                {
+                  titulo: 'Un chatbot encima del hueco',
+                  tono: 'mal',
+                  pasos: ['El chatbot contesta en segundos', '"Un asesor te va a escribir"', 'Nadie tiene asignado el canal'],
+                  resultado: 'El cliente sigue esperando',
+                },
+                {
+                  titulo: 'Primero el proceso',
+                  tono: 'bien',
+                  pasos: ['Responde el responsable del turno', 'Usa la respuesta que ya está escrita', 'Da el descuento que puede dar sin preguntar'],
+                  resultado: 'El cliente tiene su respuesta',
+                },
+              ],
+            },
+            caption: 'Si la demora viene de un hueco en el proceso, el chatbot lo hereda. Arreglar el proceso primero cuesta menos y muchas veces alcanza.',
+          },
         ],
       },
       {
@@ -190,6 +251,37 @@ export const CAPSULAS: Capsula[] = [
                 text: 'La IA ayuda cuando llegan muchas consultas, se parecen entre sí y la respuesta correcta existe en algún lado: un catálogo, una política escrita, el sistema de pedidos. Si la respuesta depende de que alguien decida caso por caso y ese criterio no está escrito, el chatbot va a adivinar.',
               },
             ],
+          },
+          {
+            type: 'figura',
+            figura: {
+              tipo: 'decision',
+              id: 'tres-preguntas',
+              titulo: 'Tres preguntas antes de aprobar el gasto',
+              entrada: '"Queremos un chatbot"',
+              pasos: [
+                {
+                  pregunta: '¿Qué tiene que cambiar y cómo se ve hoy?',
+                  cuando: 'Nadie lo puede escribir',
+                  salida: 'Todavía no hay proyecto',
+                  sigue: 'Está escrito',
+                },
+                {
+                  pregunta: '¿Se arregla con una regla o un proceso?',
+                  cuando: 'La demora baja',
+                  salida: 'Te ahorraste un desarrollo',
+                  sigue: 'No baja',
+                },
+                {
+                  pregunta: '¿La IA tiene con qué responder?',
+                  cuando: 'El criterio no está escrito',
+                  salida: 'El chatbot va a adivinar',
+                  sigue: 'Sí tiene',
+                },
+              ],
+              final: 'Construir, con el punto de partida medido',
+            },
+            caption: 'Cada pregunta puede frenar el pedido o resolverlo sin IA. Lo que pasa las tres llega a construirse con lo que el proveedor necesita para hacerlo bien.',
           },
           {
             type: 'p',
@@ -1881,6 +1973,7 @@ export function readingMinutes(c: Capsula): number {
     texts.push(section.heading);
     for (const b of section.blocks) {
       if (b.type === 'p' || b.type === 'quote') texts.push(b.text);
+      else if (b.type === 'figura') texts.push(b.caption);
       else if (b.type === 'list') texts.push(...b.items);
       else texts.push(...b.items.map((i) => `${i.label} ${i.text}`));
     }
@@ -1929,6 +2022,47 @@ export function capsulaCoverDuplicates(): string[] {
     else seen.set(c.cover.escena, c.slug);
   }
   return dup;
+}
+
+export type FiguraFormato = 'ancho' | 'alto';
+
+/** Figuras de una cápsula, en el orden en que aparecen. */
+export function capsulaFiguras(c: Capsula): CapsulaFigura[] {
+  return c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'figura' ? [b.figura] : [])));
+}
+
+/** Ruta de una figura dibujada. */
+export function capsulaFiguraPath(slug: string, id: string, formato: FiguraFormato) {
+  return `/figuras/capsulas/${slug}--${id}-${formato}.png`;
+}
+
+/** Figuras con `id` repetido dentro de su cápsula. Debe quedar vacío. */
+export function capsulaFiguraDuplicates(): string[] {
+  const dup: string[] = [];
+  for (const c of CAPSULAS) {
+    const seen = new Set<string>();
+    for (const f of capsulaFiguras(c)) {
+      if (seen.has(f.id)) dup.push(`"${c.slug}" repite la figura "${f.id}"`);
+      seen.add(f.id);
+    }
+  }
+  return dup;
+}
+
+/** Texto alternativo de una figura: todo lo que dice el diagrama, en orden. */
+export function capsulaFiguraAlt(f: CapsulaFigura): string {
+  switch (f.tipo) {
+    case 'decision': {
+      const pasos = f.pasos
+        .map((p, i) => `Pregunta ${i + 1}: ${p.pregunta} ${p.cuando}: ${p.salida}.${p.sigue ? ` Si no, sigue (${p.sigue}).` : ''}`)
+        .join(' ');
+      return `Diagrama de decisión: ${f.titulo}. Entra: ${f.entrada}. ${pasos} Lo que pasa todas las preguntas: ${f.final}.`;
+    }
+    case 'caminos': {
+      const camino = (c: FiguraCamino) => `${c.titulo}: ${c.pasos.join(', luego ')}. Resultado: ${c.resultado}.`;
+      return `Diagrama de dos caminos: ${f.titulo}. Los dos parten de: ${f.inicio}. ${camino(f.caminos[0])} ${camino(f.caminos[1])}`;
+    }
+  }
 }
 
 /** Imagen principal: la miniatura del video o, si no hay video, la portada dibujada. */

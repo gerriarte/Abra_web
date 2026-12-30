@@ -28,7 +28,7 @@ const SANS = 'Inter';
 
 const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 
-async function loadFonts() {
+export async function loadFonts() {
   const dir = path.join(process.cwd(), 'assets/fonts');
   const file = (name: string) => readFile(path.join(dir, name));
   const [light, regular, medium, mono, monoBold] = await Promise.all([
@@ -47,7 +47,7 @@ async function loadFonts() {
   ];
 }
 
-async function loadLogo() {
+export async function loadLogo() {
   const png = await readFile(path.join(process.cwd(), 'abra-blanco.png'));
   return `data:image/png;base64,${png.toString('base64')}`;
 }

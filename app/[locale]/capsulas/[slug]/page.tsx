@@ -9,6 +9,8 @@ import {
   CAPSULA_AREAS,
   type CapsulaBlock,
   capsulaCoverAlt,
+  capsulaFiguraAlt,
+  capsulaFiguraPath,
   capsulaImage,
   getCapsula,
   readingMinutes,
@@ -21,6 +23,7 @@ import {
   generateFAQSchema,
   generateSEOMetadata,
 } from '@/lib/utils/seo';
+import { figuraSize } from '@/lib/capsulas/figuras';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -48,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const h2 = 'text-xl md:text-2xl font-light text-text-primary tracking-tight';
 const body = 'text-base md:text-lg text-text-secondary font-light leading-relaxed';
 
-function Block({ block }: { block: CapsulaBlock }) {
+function Block({ block, slug }: { block: CapsulaBlock; slug: string }) {
   switch (block.type) {
     case 'p':
       return <p className={body}>{block.text}</p>;
@@ -76,6 +79,33 @@ function Block({ block }: { block: CapsulaBlock }) {
           ))}
         </ol>
       );
+    case 'figura': {
+      const { figura } = block;
+      const ancho = figuraSize(figura, 'ancho');
+      const alto = figuraSize(figura, 'alto');
+      return (
+        <figure className="py-2">
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcSet={capsulaFiguraPath(slug, figura.id, 'ancho')}
+              width={ancho.width}
+              height={ancho.height}
+            />
+            <img
+              src={capsulaFiguraPath(slug, figura.id, 'alto')}
+              alt={capsulaFiguraAlt(figura)}
+              width={alto.width}
+              height={alto.height}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-2xl border border-white/10"
+            />
+          </picture>
+          <figcaption className="mt-3 text-sm font-light leading-relaxed text-white/50">{block.caption}</figcaption>
+        </figure>
+      );
+    }
     case 'quote':
       return (
         <blockquote className="border-l-2 border-aqua pl-5">
@@ -201,7 +231,7 @@ export default async function CapsulaPage({ params }: Props) {
             <section key={section.heading} className="space-y-5">
               <h2 className={h2}>{section.heading}</h2>
               {section.blocks.map((block, i) => (
-                <Block key={i} block={block} />
+                <Block key={i} block={block} slug={capsula.slug} />
               ))}
             </section>
           ))}
