@@ -13,6 +13,7 @@
 ## Cápsulas
 Problemas de empresa explicados con resumen y preguntas frecuentes. La mayoría parte del podcast MultiAsking y trae el video.
 - [Índice de cápsulas](https://www.abralatam.com/es/capsulas)
+- [¿Cuándo doy por perdida una oportunidad?](https://www.abralatam.com/es/capsulas/cuando-doy-por-perdida-una-oportunidad): cuándo cerrar una oportunidad como perdida en el CRM, plazos por etapa y motivos de pérdida
 - [¿Qué cambió la IA en 2026 y cómo preparo mi empresa para 2027?](https://www.abralatam.com/es/capsulas/que-cambio-la-ia-en-2026-y-como-preparo-mi-empresa-para-2027): resumen de la IA en 2026 con fuentes, hipótesis para 2027 y cómo preparar la empresa
 - [¿Por qué mis clientes notan cuando entra alguien nuevo al equipo?](https://www.abralatam.com/es/capsulas/por-que-mis-clientes-notan-cuando-entra-alguien-nuevo): onboarding en empresas de servicios, qué puede aprobar la persona nueva y cómo medirlo
 - [¿Vale la pena pagarle un curso de IA a mi equipo?](https://www.abralatam.com/es/capsulas/vale-la-pena-pagarle-un-curso-de-ia-a-mi-equipo): formación en IA para adultos que trabajan, aprender con proyectos y cómo medirlo

@@ -111,6 +111,126 @@ export interface Capsula {
 
 export const CAPSULAS: Capsula[] = [
   {
+    slug: 'cuando-doy-por-perdida-una-oportunidad',
+    area: 'ventas',
+    title: '¿Cuándo doy por perdida una oportunidad?',
+    description:
+      'Un CRM lleno de oportunidades que nadie cierra infla el pronóstico y esconde por qué pierdes ventas. Cómo definir cuándo una oportunidad está perdida.',
+    summary: [
+      'En casi todos los CRM hay oportunidades que llevan meses en "negociación". El cliente no contesta, pero nadie la marca como perdida.',
+      'Cada vendedor decide a su manera cuándo cerrarla, y casi siempre escribe "precio" u "otro" como motivo. El pronóstico se ve lleno y no sirve para planear.',
+      'Esta cápsula muestra cómo poner una regla clara para dar por perdida una oportunidad y cómo registrarla para aprender de cada venta que no se hizo.',
+    ],
+    cover: {
+      escena: 'balanza',
+      a: { eyebrow: 'Seguir', label: 'Insistir otro mes' },
+      b: { eyebrow: 'Cerrar', label: 'Darla por perdida' },
+      decide: { eyebrow: 'Decide', label: 'Una regla escrita' },
+      nota: 'Una oportunidad muerta también ocupa lugar',
+    },
+    datePublished: '2026-12-30',
+    sections: [
+      {
+        heading: 'El problema',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Abre tu CRM y busca las oportunidades que llevan más de tres meses en la misma etapa. En la mayoría de las empresas aparece una lista larga: cotizaciones enviadas que nadie respondió, reuniones que se iban a reagendar, clientes que dijeron "lo vemos el próximo trimestre" hace dos trimestres.',
+          },
+          {
+            type: 'p',
+            text: 'Ninguna está cerrada. Siguen sumando en el pronóstico de ventas como si fueran a entrar. El gerente comercial presenta un embudo lleno, el dueño planea compras y contrataciones con ese número, y a fin de mes la plata no llega.',
+          },
+          {
+            type: 'p',
+            text: 'Nadie las cierra por razones entendibles. Al vendedor le cuesta admitir que perdió una venta. A veces su meta mide cuánto tiene en el embudo y no cuánto vende. Y como no hay una regla, cada uno decide cuándo rendirse: uno cierra a las dos semanas sin respuesta, otro espera seis meses por si acaso.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando por fin la cierra, en el motivo pone "precio" o "otro". Ese dato no sirve para nada. No dice si perdiste contra un competidor, si el cliente no tenía presupuesto, si llegaste tarde o si nunca fue un cliente para tu empresa. Pierdes la venta y también lo que podías aprender de ella.',
+          },
+        ],
+      },
+      {
+        heading: 'Lo que suele salir mal',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'No hay una definición de "perdida". Cada vendedor la cierra cuando le parece.',
+              'Las etapas del CRM no tienen un tiempo máximo. Una oportunidad puede quedarse quieta un año sin que nadie lo note.',
+              'Los motivos de pérdida son texto libre, o una lista donde "otro" es la opción más elegida.',
+              'Se confunde una oportunidad en pausa con una perdida. El cliente que dijo "en marzo" queda igual que el que dejó de contestar.',
+              'Las oportunidades perdidas no se revisan nunca. Se cierran y se olvidan.',
+              'Al vendedor se le reprocha cada venta perdida, así que aprende a no cerrarlas.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Cómo lo leemos con criterio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Para nosotros, dar por perdida una oportunidad no es un fracaso del vendedor. Es una decisión que la empresa tiene que tomar igual cada vez, con las mismas señales, y dejar registrada. Lo armamos en cinco pasos:',
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                label: '1. Escribe qué cuenta como perdida',
+                text: 'Junta a tus vendedores y acuerden las señales concretas. Por ejemplo: el cliente compró a otro, dijo que no de forma clara, no tiene presupuesto este año o no respondió a varios contactos seguidos en un plazo que ustedes definan. Si pasa una de esas cosas, la oportunidad se cierra.',
+              },
+              {
+                label: '2. Ponle un tiempo máximo a cada etapa',
+                text: 'Define cuánto puede quedarse una oportunidad en cada etapa antes de revisarla. Cuando se pasa del plazo, el vendedor tiene que moverla: avanza, se pone en pausa con fecha o se da por perdida. No puede quedar donde está.',
+              },
+              {
+                label: '3. Separa "en pausa" de "perdida"',
+                text: 'Si el cliente pidió retomar más adelante, la oportunidad va a pausa con una fecha y una persona responsable de volver a llamar. Así no infla el pronóstico de este mes y tampoco se olvida.',
+              },
+              {
+                label: '4. Usa una lista corta de motivos',
+                text: 'Entre cinco y siete motivos que tu equipo entienda igual, sin "otro". Por ejemplo: perdimos contra un competidor, no tenía presupuesto, llegamos tarde, no era el cliente para nosotros, el cliente dejó de responder. Si un motivo nuevo aparece seguido, se suma a la lista.',
+              },
+              {
+                label: '5. Revisa las perdidas una vez al mes',
+                text: 'En la reunión comercial, mira las oportunidades cerradas como perdidas y sus motivos. Si la mayoría se pierde por llegar tarde, el problema está en la respuesta. Si se pierden por "no era el cliente", el problema está en a quién le estás vendiendo.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Con esta regla, el pronóstico muestra lo que de verdad puede entrar y las ventas perdidas te dicen qué corregir. También prepara el terreno para la IA: un asistente puede avisarte qué oportunidades se pasaron del plazo o proponer el motivo según la conversación con el cliente, pero solo si la empresa escribió antes qué cuenta como perdida y por qué. Sin esa regla, la IA no tiene con qué decidir. En A:BRA lo decimos así: la IA ejecuta, el criterio decide.',
+          },
+        ],
+      },
+    ],
+    question: 'Si hoy filtras tu CRM por las oportunidades que no se movieron en tres meses, ¿cuántas siguen contando en tu pronóstico de ventas?',
+    faq: [
+      {
+        q: '¿Cuánto tiempo hay que esperar para dar por perdida una oportunidad?',
+        a: 'Depende de cuánto dura tu venta normal. Una venta que se cierra en dos semanas no puede esperar lo mismo que una que tarda seis meses. Lo importante es que el plazo esté escrito y sea igual para todo el equipo.',
+      },
+      {
+        q: '¿Qué motivos de pérdida debería tener el CRM?',
+        a: 'Una lista corta y cerrada, de cinco a siete opciones, que todos entiendan igual. Evita "otro" y "precio" a secas: pide que se diga si se perdió contra un competidor, por presupuesto, por tiempo o porque no era un buen cliente para tu empresa.',
+      },
+      {
+        q: '¿Una oportunidad perdida se puede volver a abrir?',
+        a: 'Sí. Si el cliente vuelve, se abre una oportunidad nueva o se reactiva la anterior con fecha. Lo que no conviene es dejarla abierta por si acaso, porque infla el pronóstico.',
+      },
+      {
+        q: '¿Cómo ayuda la IA a mantener el CRM al día?',
+        a: 'Puede avisar qué oportunidades se pasaron del plazo, resumir la última conversación con el cliente y sugerir un motivo de pérdida. Para eso la empresa tiene que haber definido antes las reglas y los motivos.',
+      },
+    ],
+    cta: {
+      title: '¿Tu equipo comercial decide igual cuándo una venta está perdida?',
+      text: 'El Judgment Audit revisa en 5 días hábiles cómo decide un área: qué mira cada persona, dónde se separan los criterios y qué falta escribir para que el CRM muestre lo que de verdad pasa. Terminas con un plan de 3 a 5 iniciativas priorizadas.',
+    },
+  },
+  {
     slug: 'que-cambio-la-ia-en-2026-y-como-preparo-mi-empresa-para-2027',
     area: 'ia',
     title: '¿Qué cambió la IA en 2026 y cómo preparo mi empresa para 2027?',
